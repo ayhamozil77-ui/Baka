@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>exregrad | معاينة محاسبة – 15 سؤال</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,'Segoe UI',Tahoma,Arial,sans-serif;background:linear-gradient(160deg,#062a3a,#0b4f5c 55%,#0e7c86);color:#102a33;min-height:100vh}
+.wrap{max-width:720px;margin:auto;padding:18px 14px 40px}
+header{text-align:center;color:#fff;padding:18px 0 8px}.logo{font-size:44px;font-weight:900;color:#2dd4bf;line-height:1}.brand{font-size:28px;font-weight:800;letter-spacing:1px}
+.badge{display:inline-block;background:#f5c451;color:#5b4300;font-weight:800;border-radius:999px;padding:6px 16px;margin-top:10px}
+.card{background:#fff;border-radius:20px;padding:22px;box-shadow:0 18px 45px rgba(0,0,0,.28);margin-top:16px}
+.bar{height:10px;background:#e2eef0;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#0e7c86,#2dd4bf);transition:.3s}
+.meta{display:flex;justify-content:space-between;color:#52707a;font-weight:700;margin:12px 0}.cat{color:#0e7c86}
+h1{font-size:21px;line-height:1.7;margin:8px 0 18px}
+.opt{display:block;width:100%;text-align:right;background:#f4f9fa;border:2px solid #d7e7ea;border-radius:14px;padding:14px 16px;margin:10px 0;font-size:17px;cursor:pointer;font-family:inherit}
+.opt:hover{border-color:#0e7c86}.opt.ok{background:#e6f7ee;border-color:#1da35c}.opt.bad{background:#fdecec;border-color:#d64545}.opt:disabled{cursor:default;color:#102a33}
+.exp{display:none;background:#fff8e6;border:1px solid #f0d48a;border-radius:14px;padding:14px;line-height:1.8;margin-top:14px}
+.next{display:none;width:100%;margin-top:16px;background:#0e7c86;color:#fff;border:0;border-radius:14px;padding:15px;font-size:18px;font-weight:800;cursor:pointer;font-family:inherit}
+.score{text-align:center}.score b{font-size:56px;color:#0e7c86}
+a.wa{display:block;text-align:center;background:#1da35c;color:#fff;text-decoration:none;border-radius:14px;padding:15px;font-size:18px;font-weight:800;margin-top:14px}
+.note{color:#52707a;line-height:1.8;text-align:center}
+</style></head><body><div class="wrap">
+<header><div class="logo">✕</div><div class="brand">exregrad</div><div class="badge">نسخة معاينة – 15 سؤال محاسبة</div></header>
+<div class="card" id="quiz">
+<div class="bar"><i id="bar" style="width:0%"></i></div>
+<div class="meta"><span id="prog"></span><span class="cat" id="cat"></span><span id="sc"></span></div>
+<h1 id="q"></h1><div id="opts"></div><div class="exp" id="exp"></div>
+<button class="next" id="next" onclick="nextQ()">السؤال التالي</button>
+</div>
+<div class="card score" id="done" style="display:none">
+<h1>انتهت المعاينة</h1><b id="final"></b>
+<p class="note">هذه معاينة من 15 سؤالاً. النسخة الكاملة فيها <b>500 سؤال</b> مع شرح لكل سؤال وامتحان تجريبي 60 سؤالاً بـ60 دقيقة وتحليل نقاط الضعف.</p>
+<a class="wa" href="https://wa.me/962780380449">اطلب النسخة الكاملة واتساب 0780380449</a>
+<button class="next" style="display:block" onclick="location.reload()">إعادة المعاينة</button>
+</div></div>
+<script>
+const Q=[{"cat": "محاسبة مالية", "q": "أي مما يلي يعبّر بشكل صحيح عن المعادلة المحاسبية الأساسية؟", "o": ["الأصول + الالتزامات = حقوق الملكية", "الأصول = الالتزامات + حقوق الملكية", "الأصول = الالتزامات − حقوق الملكية", "حقوق الملكية = الأصول + الالتزامات"], "a": 1, "e": "كل ما تملكه المنشأة (الأصول) مموّل إما من الدائنين (الالتزامات) أو من الملاك (حقوق الملكية)، ولذلك يتساوى طرفا المعادلة دائماً."}, {"cat": "محاسبة مالية", "q": "اشترت شركة معدات بمبلغ 12,000 دينار، عمرها الإنتاجي 6 سنوات وبدون قيمة متبقية. ما قسط الاستهلاك السنوي بطريقة القسط الثابت؟", "o": ["1,500 دينار", "2,400 دينار", "3,000 دينار", "2,000 دينار"], "a": 3, "e": "قسط الاستهلاك = (التكلفة − القيمة المتبقية) ÷ العمر الإنتاجي = 12,000 ÷ 6 = 2,000 دينار سنوياً."}, {"cat": "محاسبة تكاليف", "q": "تتكون التكلفة الأولية (Prime Cost) من:", "o": ["المواد المباشرة + الأجور المباشرة", "الأجور المباشرة + التكاليف الصناعية غير المباشرة", "المواد المباشرة + التكاليف الصناعية غير المباشرة", "المواد غير المباشرة + الأجور غير المباشرة"], "a": 0, "e": "التكلفة الأولية هي مجموع التكاليف المباشرة القابلة للتتبع للمنتج: المواد المباشرة والأجور المباشرة."}, {"cat": "محاسبة إدارية", "q": "يُباع منتج بسعر 25 ديناراً للوحدة، وتكاليفه المتغيرة 15 ديناراً للوحدة، وإجمالي التكاليف الثابتة 60,000 دينار. ما نقطة التعادل بالوحدات؟", "o": ["4,000 وحدة", "2,400 وحدة", "6,000 وحدة", "1,500 وحدة"], "a": 2, "e": "هامش المساهمة للوحدة = 25 − 15 = 10 دنانير. نقطة التعادل = 60,000 ÷ 10 = 6,000 وحدة."}, {"cat": "تدقيق", "q": "أي مما يلي يُعد عادةً أكثر أدلة التدقيق موثوقية؟", "o": ["إفادات الإدارة الشفوية", "المستندات الداخلية المعدّة دون رقابة", "الملاحظة العابرة أثناء الزيارة", "المصادقات الخارجية المستقلة"], "a": 3, "e": "الأدلة الواردة من مصادر خارجية مستقلة، مثل مصادقات البنوك والعملاء، أكثر موثوقية من الأدلة الداخلية أو إفادات الإدارة."}, {"cat": "ضرائب", "q": "ما النسبة العامة لضريبة المبيعات العامة في الأردن؟", "o": ["16٪", "10٪", "5٪", "20٪"], "a": 0, "e": "النسبة العامة لضريبة المبيعات في الأردن هي 16٪، مع وجود نسب خاصة وسلع معفاة أو خاضعة لنسبة الصفر وفق القانون."}, {"cat": "محاسبة حكومية", "q": "تمتد السنة المالية في المملكة الأردنية الهاشمية من:", "o": ["1 نيسان إلى 31 آذار", "1 تموز إلى 30 حزيران", "1 كانون الثاني إلى 31 كانون الأول", "1 تشرين الأول إلى 30 أيلول"], "a": 2, "e": "السنة المالية الحكومية في الأردن هي السنة الميلادية نفسها، من 1 كانون الثاني حتى 31 كانون الأول."}, {"cat": "موازنات", "q": "الجهة الحكومية المسؤولة أساساً عن إعداد الموازنة العامة للدولة في الأردن هي:", "o": ["البنك المركزي الأردني", "دائرة الموازنة العامة", "ديوان المحاسبة", "دائرة ضريبة الدخل والمبيعات"], "a": 1, "e": "دائرة الموازنة العامة، التابعة لوزارة المالية، هي الجهة المسؤولة عن إعداد مشروع الموازنة العامة للدولة."}, {"cat": "تحليل مالي", "q": "إذا كانت الأصول المتداولة 90,000 دينار والالتزامات المتداولة 45,000 دينار، فما نسبة التداول؟", "o": ["0.5 مرة", "1.5 مرة", "2.5 مرة", "2 مرة"], "a": 3, "e": "نسبة التداول = الأصول المتداولة ÷ الالتزامات المتداولة = 90,000 ÷ 45,000 = 2 مرة."}, {"cat": "معايير دولية", "q": "وفق معيار المحاسبة الدولي IAS 2، أي صيغة لتكلفة المخزون غير مسموح بها؟", "o": ["الوارد أخيراً صادر أولاً LIFO", "الوارد أولاً صادر أولاً FIFO", "المتوسط المرجح", "التحديد المحدد للتكلفة"], "a": 0, "e": "يحظر IAS 2 استخدام طريقة الوارد أخيراً صادر أولاً (LIFO)، ويسمح بـFIFO والمتوسط المرجح والتحديد المحدد."}, {"cat": "معايير دولية", "q": "يعتمد معيار IFRS 15 للاعتراف بالإيراد من العقود مع العملاء على نموذج من:", "o": ["ثلاث خطوات", "أربع خطوات", "خمس خطوات", "سبع خطوات"], "a": 2, "e": "نموذج IFRS 15 خمس خطوات: تحديد العقد، تحديد التزامات الأداء، تحديد سعر المعاملة، توزيعه، ثم الاعتراف بالإيراد عند الوفاء بالالتزام."}, {"cat": "قدرات كمية", "q": "إذا كان سعر سلعة 80 ديناراً وطُبّق عليها خصم 15٪، فما السعر بعد الخصم؟", "o": ["65 ديناراً", "68 ديناراً", "70 ديناراً", "72 ديناراً"], "a": 1, "e": "قيمة الخصم = 80 × 15٪ = 12 ديناراً، والسعر بعد الخصم = 80 − 12 = 68 ديناراً."}, {"cat": "قدرات كمية", "q": "ما العدد التالي في المتتالية: 3 ، 6 ، 12 ، 24 ، ... ؟", "o": ["36", "42", "48", "30"], "a": 2, "e": "كل حد يساوي الحد السابق مضروباً في 2، إذن الحد التالي = 24 × 2 = 48."}, {"cat": "قدرات منطقية", "q": "إذا كان كل المحاسبين يجيدون الأرقام، وكان سامر محاسباً، فالنتيجة المنطقية هي:", "o": ["سامر لا يجيد الأرقام", "لا يمكن الاستنتاج", "كل من يجيد الأرقام محاسب", "سامر يجيد الأرقام"], "a": 3, "e": "بما أن سامر ينتمي إلى فئة المحاسبين، وكل أفراد هذه الفئة يجيدون الأرقام، فإن سامر يجيد الأرقام حتماً."}, {"cat": "لغة عربية", "q": "ما إعراب كلمة «اجتهاداً» في جملة: «اجتهد الطالبُ اجتهاداً كبيراً»؟", "o": ["مفعول مطلق منصوب", "حال منصوبة", "مفعول به منصوب", "تمييز منصوب"], "a": 0, "e": "«اجتهاداً» مصدر من جنس الفعل «اجتهد» ذُكر لتوكيده، فهو مفعول مطلق منصوب وعلامة نصبه الفتحة."}];
+let i=0,score=0,answered=false;
+const $=id=>document.getElementById(id);
+function render(){answered=false;const x=Q[i];
+$('bar').style.width=(i/Q.length*100)+'%';
+$('prog').textContent='السؤال '+(i+1)+' من '+Q.length;
+$('cat').textContent=x.cat;$('sc').textContent='النتيجة: '+score;
+$('q').textContent=x.q;$('exp').style.display='none';$('next').style.display='none';
+$('opts').innerHTML=x.o.map((t,j)=>'<button class="opt" onclick="pick('+j+',this)">'+t+'</button>').join('');}
+function pick(j,btn){if(answered)return;answered=true;const x=Q[i];
+document.querySelectorAll('.opt').forEach((b,k)=>{b.disabled=true;if(k===x.a)b.classList.add('ok');});
+if(j===x.a){score++;}else{btn.classList.add('bad');}
+$('sc').textContent='النتيجة: '+score;
+$('exp').innerHTML='<b>'+(j===x.a?'إجابة صحيحة. ':'الإجابة الصحيحة مظللة بالأخضر. ')+'</b>'+x.e;
+$('exp').style.display='block';
+$('next').textContent=i===Q.length-1?'عرض النتيجة':'السؤال التالي';
+$('next').style.display='block';}
+function nextQ(){i++;if(i>=Q.length){$('quiz').style.display='none';$('done').style.display='block';$('final').textContent=score+' / '+Q.length;}else render();}
+render();
+</script></body></html>
