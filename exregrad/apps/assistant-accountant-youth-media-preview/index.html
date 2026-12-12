@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>exregrad | معاينة مساعد محاسب — وزارة الشباب وهيئة الإعلام</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,'Segoe UI',Tahoma,Arial,sans-serif;background:linear-gradient(160deg,#062a3a,#0b4f5c 55%,#0e7c86);color:#102a33;min-height:100vh}
+.wrap{max-width:720px;margin:auto;padding:18px 14px 40px}
+header{text-align:center;color:#fff;padding:18px 0 8px}.logo{font-size:44px;font-weight:900;color:#2dd4bf;line-height:1}.brand{font-size:28px;font-weight:800;letter-spacing:1px}
+.badge{display:inline-block;background:#f5c451;color:#5b4300;font-weight:800;border-radius:999px;padding:6px 16px;margin-top:10px}
+.card{background:#fff;border-radius:20px;padding:22px;box-shadow:0 18px 45px rgba(0,0,0,.28);margin-top:16px}
+.bar{height:10px;background:#e2eef0;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#0e7c86,#2dd4bf);transition:.3s}
+.meta{display:flex;justify-content:space-between;color:#52707a;font-weight:700;margin:12px 0}.cat{color:#0e7c86}
+h1{font-size:21px;line-height:1.7;margin:8px 0 18px}
+.opt{display:block;width:100%;text-align:right;background:#f4f9fa;border:2px solid #d7e7ea;border-radius:14px;padding:14px 16px;margin:10px 0;font-size:17px;cursor:pointer;font-family:inherit}
+.opt:hover{border-color:#0e7c86}.opt.ok{background:#e6f7ee;border-color:#1da35c}.opt.bad{background:#fdecec;border-color:#d64545}.opt:disabled{cursor:default;color:#102a33}
+.exp{display:none;background:#fff8e6;border:1px solid #f0d48a;border-radius:14px;padding:14px;line-height:1.8;margin-top:14px}
+.next{display:none;width:100%;margin-top:16px;background:#0e7c86;color:#fff;border:0;border-radius:14px;padding:15px;font-size:18px;font-weight:800;cursor:pointer;font-family:inherit}
+.score{text-align:center}.score b{font-size:56px;color:#0e7c86}
+a.wa{display:block;text-align:center;background:#1da35c;color:#fff;text-decoration:none;border-radius:14px;padding:15px;font-size:18px;font-weight:800;margin-top:14px}
+.note{color:#52707a;line-height:1.8;text-align:center}
+</style></head><body><div class="wrap">
+<header><div class="logo">✕</div><div class="brand">exregrad</div><div class="badge">معاينة مساعد محاسب · وزارة الشباب وهيئة الإعلام · 15 سؤال</div></header>
+<div class="card" id="quiz">
+<div class="bar"><i id="bar" style="width:0%"></i></div>
+<div class="meta"><span id="prog"></span><span class="cat" id="cat"></span><span id="sc"></span></div>
+<h1 id="q"></h1><div id="opts"></div><div class="exp" id="exp"></div>
+<button class="next" id="next" onclick="nextQ()">السؤال التالي</button>
+</div>
+<div class="card score" id="done" style="display:none">
+<h1>انتهت المعاينة</h1><b id="final"></b>
+<p class="note">هذه معاينة من 15 سؤالاً. النسخة الكاملة فيها <b>500 سؤال</b> مع شرح لكل سؤال وامتحان تجريبي 60 سؤالاً بـ60 دقيقة وتحليل نقاط الضعف.</p>
+<a class="wa" href="https://wa.me/962780380449">اطلب النسخة الكاملة واتساب 0780380449</a>
+<button class="next" style="display:block" onclick="location.reload()">إعادة المعاينة</button>
+</div></div>
+<script>
+const Q=[{"id": 301, "cat": "وزارة الشباب وهيئة الإعلام", "q": "عند استلام محاسب مساعد في مديرية شباب شيكاً مالياً، ما الإجراء الأصولي؟", "o": ["تسجيله وحفظ نسخة وتسليمه لمستحقه وفق الأصول", "صرفه نقداً دون تسجيل", "الاحتفاظ به شخصياً حتى نهاية الشهر", "إتلاف النسخة بعد التسليم"], "a": 0, "e": "الوصف الوظيفي الرسمي يوجب استلام الشيكات المالية وتسجيلها والاحتفاظ بنسخة وتسليمها لمستحقيها."}, {"id": 302, "cat": "وزارة الشباب وهيئة الإعلام", "q": "ما الغاية من متابعة رصيد السلف النقدية في مراكز الشباب دورياً؟", "o": ["زيادة رصيد السلفة دون حد", "ضمان استمرارية السيولة لتنفيذ الأنشطة الشبابية وفق الخطة المعتمدة", "تجنب تسوية السلفة نهائياً", "تحويل السلفة إلى إيراد"], "a": 1, "e": "متابعة رصيد السلف دورياً تضمن توفر السيولة للأنشطة المعتمدة وتمنع تعطلها."}, {"id": 306, "cat": "وزارة الشباب وهيئة الإعلام", "q": "كيف توصف موازنة هيئة الإعلام وفق قانون الإعلام المرئي والمسموع؟", "o": ["جزء لا يميز من موازنة وزارة الشباب", "موازنة مستقلة تقر ويصادق على حساباتها الختامية من مجلس الوزراء", "موازنة خاصة لا تخضع للرقابة", "موازنة تعدها الشركات المرخصة"], "a": 1, "e": "للهيئة موازنة مستقلة وحسابات ختامية يصادق عليها مجلس الوزراء."}, {"id": 307, "cat": "وزارة الشباب وهيئة الإعلام", "q": "رسوم تراخيص البث والغرامات التي تستوفيها هيئة الإعلام تعد قانوناً:", "o": ["إيراداً شخصياً للموظفين", "احتياطياً لا يورد ولا يسجل", "إيراداً للخزينة العامة", "قرضاً على المرخص له"], "a": 2, "e": "بدل الخدمات ورسوم الترخيص والتجديد والتعديل والغرامات إيراد للخزينة العامة."}, {"id": 310, "cat": "وزارة الشباب وهيئة الإعلام", "q": "أي مهمة من مهام قسم المحاسبة في هيئة الإعلام؟", "o": ["منح ترددات البث", "قبض إيرادات الهيئة وتصنيفها وتسجيلها وإنجاز الحوالات والخلاصات", "كتابة الأخبار", "تعيين مدير الهيئة"], "a": 1, "e": "قسم المحاسبة يعد الموازنة وينفق وفق التشريعات وينظم السجلات ويقبض الإيرادات."}, {"id": 311, "cat": "محاسبة الرواتب والأجور وشؤون الموظفين", "q": "راتب إجمالي 800 دينار واقتطاعات قانونية 120 ديناراً، فما صافي الراتب؟", "o": ["920 ديناراً", "800 دينار", "680 ديناراً", "120 ديناراً"], "a": 2, "e": "الصافي = الإجمالي − الاقتطاعات = 800 − 120 = 680 ديناراً."}, {"id": 317, "cat": "المحاسبة الحكومية والقطاع العام", "q": "هل يجوز الالتزام بمبلغ يزيد على المخصصات الواردة في الموازنة؟", "o": ["لا يجوز", "يجوز إذا كان النشاط مهماً", "يجوز بموافقة المورد", "يجوز حتى 50% إضافية"], "a": 0, "e": "يحظر الالتزام بأي مبلغ يزيد على المخصصات."}, {"id": 321, "cat": "الموازنات والتخطيط المالي", "q": "ما الحوالة المالية الشهرية؟", "o": ["أداة تنفيذ موازنة تجيز الإنفاق الشهري من المخصصات المرصودة", "قرض شخصي للموظف", "شيك دون مخصص", "إيصال قبض إيراد"], "a": 0, "e": "الحوالة تجيز الإنفاق الشهري من مخصصات قانون الموازنة."}, {"id": 323, "cat": "المشتريات الحكومية", "q": "ما رقم نظام المشتريات الحكومية الأردني النافذ؟", "o": ["رقم 28 لسنة 2019 دون تعديل", "رقم 3 لسنة 1994", "رقم 8 لسنة 2022", "رقم 26 لسنة 2015"], "a": 2, "e": "نظام المشتريات الحكومية رقم 8 لسنة 2022 وتعديلاته هو النافذ."}, {"id": 327, "cat": "المحاسبة الحكومية والقطاع العام", "q": "في التسوية البنكية، الشيكات الصادرة المسجلة ولم تقدم للبنك بعد تسمى:", "o": ["إيداعات بالطريق", "إيرادات محققة", "شيكات معلقة/قائمة", "مصروفات ملغاة"], "a": 2, "e": "الشيكات الصادرة غير المقدمة للصرف تظهر شيكات معلقة في التسوية."}, {"id": 331, "cat": "وزارة الشباب وهيئة الإعلام", "q": "قبضت هيئة الإعلام رسم تجديد رخصة بث، فكيف يعامل؟", "o": ["يحتفظ به في صندوق القسم", "يخصم من رواتب الموظفين", "يسجل ويصنف إيراداً ويورد للخزينة وفق القانون", "يعد قرضاً من المرخص له"], "a": 2, "e": "رسوم تجديد الرخص إيراد للخزينة العامة وتسجل وتصنف حسب الأصول."}, {"id": 333, "cat": "الموازنات والتخطيط المالي", "q": "مخصص نشاط 5,000 والمنفذ 4,200، فما الانحراف ونوعه؟", "o": ["800 دينار مواتٍ", "800 دينار غير مواتٍ", "9,200 دينار مواتٍ", "لا يوجد انحراف"], "a": 0, "e": "الانحراف = 5,000 − 4,200 = 800، وهو مواتٍ لأن المصروف أقل من المخطط."}, {"id": 336, "cat": "المشتريات الحكومية", "q": "ما المستندات الأساسية قبل دفع فاتورة توريد لوازم؟", "o": ["الفاتورة وحدها دائماً", "عرض سعر شفهي", "صورة اللوازم فقط", "أمر شراء/عقد وفاتورة ومحضر استلام ومطابقة للمواصفات والكمية"], "a": 3, "e": "الدفع يحتاج مطابقة العقد والفاتورة والاستلام الفعلي والمواصفات."}, {"id": 338, "cat": "محاسبة الرواتب والأجور وشؤون الموظفين", "q": "لماذا تدقق الحركة الوظيفية قبل إعداد الرواتب؟", "o": ["لزيادة الراتب دائماً", "لأن التعيين والنقل والإجازة والانفكاك تؤثر في الاستحقاق والاقتطاعات", "لإلغاء الاقتطاعات", "لمنح مكافآت دون قرار"], "a": 1, "e": "أي تغيير وظيفي له أثر مالي يجب أن ينعكس بدقة على كشف الرواتب."}, {"id": 340, "cat": "المحاسبة الحكومية والقطاع العام", "q": "في نهاية السنة المالية، ما أهم إجراء محاسبي؟", "o": ["حذف قيود السنة", "ترحيل كل المخصصات تلقائياً", "إلغاء التسويات البنكية", "إقفال الحسابات وإعداد الحسابات الختامية والتقارير وفق التعليمات"], "a": 3, "e": "نهاية السنة تتطلب إقفالاً وتسويات وحسابات ختامية وتقارير رقابية."}];
+let i=0,score=0,answered=false;
+const $=id=>document.getElementById(id);
+function render(){answered=false;const x=Q[i];
+$('bar').style.width=(i/Q.length*100)+'%';
+$('prog').textContent='السؤال '+(i+1)+' من '+Q.length;
+$('cat').textContent=x.cat;$('sc').textContent='النتيجة: '+score;
+$('q').textContent=x.q;$('exp').style.display='none';$('next').style.display='none';
+$('opts').innerHTML=x.o.map((t,j)=>'<button class="opt" onclick="pick('+j+',this)">'+t+'</button>').join('');}
+function pick(j,btn){if(answered)return;answered=true;const x=Q[i];
+document.querySelectorAll('.opt').forEach((b,k)=>{b.disabled=true;if(k===x.a)b.classList.add('ok');});
+if(j===x.a){score++;}else{btn.classList.add('bad');}
+$('sc').textContent='النتيجة: '+score;
+$('exp').innerHTML='<b>'+(j===x.a?'إجابة صحيحة. ':'الإجابة الصحيحة مظللة بالأخضر. ')+'</b>'+x.e;
+$('exp').style.display='block';
+$('next').textContent=i===Q.length-1?'عرض النتيجة':'السؤال التالي';
+$('next').style.display='block';}
+function nextQ(){i++;if(i>=Q.length){$('quiz').style.display='none';$('done').style.display='block';$('final').textContent=score+' / '+Q.length;}else render();}
+render();
+</script></body></html>
