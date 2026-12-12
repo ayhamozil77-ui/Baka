@@ -54,12 +54,10 @@ function home(){app.innerHTML=`<div class="card"><div class="big">معاينة �
 <div class="card"><h3>الفروع</h3><table>${Object.entries(CATS).map(([k,v])=>`<tr><td>${v}</td><td>${BANK.filter(q=>q.cat===k).length} سؤال</td><td><button class="alt" onclick="startStudy('${k}')">ادرس</button></td></tr>`).join('')}</table></div><div class="card"><h3>المراجع الأردنية الرسمية</h3><p style="line-height:2">
 <a href="https://eservices.spac.gov.jo/exam-info" target="_blank">هيئة الخدمة والإدارة العامة — معلومات الامتحان</a><br>
 <a href="https://eservices.spac.gov.jo/competency" target="_blank">هيئة الخدمة والإدارة العامة — الكفايات</a><br>
-<a href="https://www.mit.gov.jo/" target="_blank">وزارة الشباب وهيئة الإعلام</a><br>
-<a href="http://www.jsmo.gov.jo/EN/Pages/About_the_Organization" target="_blank">مؤسسة المواصفات والمقاييس الأردنية JSMO</a><br>
-<a href="https://www.jsmo.gov.jo/AR/Modules/FAQ" target="_blank">JSMO — الأسئلة الشائعة وعلامة الجودة الأردنية</a><br>
-<a href="https://portal.ccd.gov.jo/home/page/1" target="_blank">دائرة مراقبة الشركات</a><br>
-<a href="https://engineering.ju.edu.jo/StudyPlans/B.Sc.%20in%20Industrial%20Engineering%202019-2020.pdf" target="_blank">الجامعة الأردنية — خطة الهندسة الصناعية</a>
-</p><p class="meta">تنبيه: لا توجد قائمة مواضيع رسمية منشورة لهذه الوظيفة؛ التوزيع مبني على مهام الوزارة والمواصفات ومناهج الهندسة الصناعية الأردنية وبنية امتحان الكفايات 70٪ تخصص / 30٪ كفايات.</p></div>`}
+<a href="https://moy.gov.jo/EBV4.0/Root_Storage/AR/%D9%85%D8%AD%D8%A7%D8%B3%D8%A8_%D9%85%D8%B3%D8%A7%D8%B9%D8%AF.pdf" target="_blank">وزارة الشباب — الوصف الوظيفي محاسب مساعد/مديرية شباب</a><br>
+<a href="https://mc.gov.jo/Pages/viewpage?pageID=93" target="_blank">هيئة الإعلام — مديرية الشؤون الإدارية والمالية</a><br>
+<a href="https://www.gbd.gov.jo/" target="_blank">دائرة الموازنة العامة — الحوالة المالية وGFMIS</a>
+</p><p class="meta">تنبيه: لا توجد قائمة مواضيع رسمية منشورة لهذه الوظيفة؛ المواءمة مبنية على الوصف الوظيفي ومهام وزارة الشباب وهيئة الإعلام والتشريعات الأردنية وبنية امتحان الكفايات 70٪ تخصص / 30٪ كفايات. التخصص والكفايات بالعربي.</p></div>`}
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function startStudy(cat){clearInterval(timer);mode='study';list=cat?BANK.filter(q=>q.cat===cat):shuffle(BANK);idx=0;answers={};renderQ()}
 function startExam(){mode='exam';list=shuffle([...BANK]);idx=0;answers={};left=3600;clearInterval(timer);timer=setInterval(()=>{left--;const t=document.getElementById('timer');if(t)t.textContent=fmt(left);if(left<=0)finishExam()},1000);renderQ()}
