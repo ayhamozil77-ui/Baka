@@ -63,8 +63,9 @@ button.ghost{background:transparent;color:var(--plight);border:1.5px solid var(-
 button:disabled{opacity:.35}
 .iconrow{display:flex;gap:10px;margin-top:14px}
 .iconrow button{flex:1}
-.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:7px;margin-top:16px}
-.dot{height:38px;border-radius:11px;font-size:13px;background:var(--bg2);color:var(--muted);border:1.5px solid var(--line);font-variant-numeric:tabular-nums;cursor:pointer}
+.dots{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin-top:16px}
+@media(min-width:560px){.dots{grid-template-columns:repeat(10,1fr)}}
+.dot{height:44px;min-height:44px;border-radius:11px;font-size:13px;background:var(--bg2);color:var(--muted);border:1.5px solid var(--line);font-variant-numeric:tabular-nums;cursor:pointer}
 .dot.answered{background:var(--primary);color:#fff;border-color:var(--primary)}
 .dot.current{outline:3px solid var(--warn)}
 select,input{padding:13px;border-radius:14px;border:1.5px solid var(--line);font-size:16px;width:100%;margin:6px 0;min-height:52px;background:var(--bg2);color:var(--ink)}
@@ -81,6 +82,9 @@ nav.bottom .in{max-width:680px;margin:auto;display:grid;grid-template-columns:re
 nav.bottom button{background:none;border:0;color:var(--muted);font-size:12px;font-weight:700;padding:8px 2px;border-radius:14px;cursor:pointer;min-height:54px}
 nav.bottom button .ic{display:block;font-size:20px;line-height:1.25}
 nav.bottom button.on{color:#fff;background:rgba(14,107,122,.45)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+.q,.opt,.exp,.item{overflow-wrap:anywhere}
+.exp[dir=ltr]{text-align:left}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <main>
@@ -100,29 +104,69 @@ const CATS={structural:'الإنشاءات',concrete:'الخرسانة',steel:'�
 const APT=new Set(["general"]);
 const EXAM_SPEC=35,EXAM_APT=25;
 function loadJSON(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
-let favs=new Set(loadJSON('exr-favs',[]));
-let progress=loadJSON('exr-progress-civil',{answered:{},exams:0,best:null});
-if(!progress.answered)progress={answered:{},exams:0,best:null};
-let mode=null,list=[],idx=0,answers={},timer=null,left=0,view='home';
+const BANK_IDS=new Set(BANK.map(q=>q.id));
+const _favRaw=loadJSON('exr-favs',[]);
+let favs=new Set(Array.isArray(_favRaw)?_favRaw.filter(id=>Number.isInteger(id)&&BANK_IDS.has(id)):[]);
+function validProgress(p){const out={answered:{},exams:0,best:null};
+if(!p||typeof p!=='object'||Array.isArray(p))return out;
+if(p.answered&&typeof p.answered==='object'&&!Array.isArray(p.answered))
+for(const[k,v]of Object.entries(p.answered)){const id=Number(k);if(BANK_IDS.has(id)&&(v===true||v===false))out.answered[id]=v}
+if(Number.isFinite(p.exams)&&p.exams>=0)out.exams=Math.floor(p.exams);
+if(Number.isFinite(p.best)&&p.best>=0&&p.best<=100)out.best=Math.round(p.best);
+return out}
+let progress=validProgress(loadJSON('exr-progress-civil',null));
+let mode=null,list=[],idx=0,answers={},timer=null,left=0,deadline=0,view='home',searchLimit=100;
+const EXAM_KEY='exr-exam-civil';
 const app=document.getElementById('app');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const dirOf=q=>/[\u0600-\u06FF]/.test(q.q.slice(0,40))?'rtl':'ltr';
-const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+function dirOfText(t){for(const ch of String(t)){if(/[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/.test(ch))return'rtl';if(/[A-Za-z]/.test(ch))return'ltr'}return null}
+const dirOf=q=>dirOfText(q.q)||'rtl';
+const dirFor=(t,fb)=>dirOfText(t)||fb||'rtl';
+const fmt=s=>{s=Math.max(0,Math.floor(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
 function saveFavs(){try{localStorage.setItem('exr-favs',JSON.stringify([...favs]))}catch(e){}}
 function saveProgress(){try{localStorage.setItem('exr-progress-civil',JSON.stringify(progress))}catch(e){}}
 function stopTimer(){if(timer){clearInterval(timer);timer=null}}
+function saveExamSession(){if(mode!=='exam')return;try{localStorage.setItem(EXAM_KEY,JSON.stringify({ids:list.map(q=>q.id),answers,idx,deadline}))}catch(e){}}
+function clearExamSession(){try{localStorage.removeItem(EXAM_KEY)}catch(e){}}
+function readExamSession(){const v=loadJSON(EXAM_KEY,null);
+if(!v||typeof v!=='object'||Array.isArray(v)||!Array.isArray(v.ids)||!v.ids.length)return null;
+const ids=v.ids.filter(id=>Number.isInteger(id)&&BANK_IDS.has(id));
+if(ids.length!==v.ids.length||new Set(ids).size!==ids.length)return null;
+if(!Number.isFinite(v.deadline))return null;
+const ans={};if(v.answers&&typeof v.answers==='object'&&!Array.isArray(v.answers))
+for(const[k,val]of Object.entries(v.answers)){const id=Number(k);if(ids.includes(id)&&Number.isInteger(val)&&val>=0&&val<=3)ans[id]=val}
+const ix=Number.isInteger(v.idx)?Math.min(ids.length-1,Math.max(0,v.idx)):0;
+return{ids,answers:ans,idx:ix,deadline:v.deadline}}
+function restoreExamSession(){const v=readExamSession();if(!v){clearExamSession();return false}
+const byId=new Map(BANK.map(q=>[q.id,q]));list=v.ids.map(id=>byId.get(id));answers=v.answers;idx=v.idx;deadline=v.deadline;mode='exam';setNav('exam');
+left=Math.max(0,Math.ceil((deadline-Date.now())/1000));
+if(left<=0){finishExam(true);return true}
+startTimer();renderQ();return true}
+function resumeExam(){if(!restoreExamSession()){clearExamSession();home()}}
+function confirmLeaveExam(){if(mode!=='exam')return true;
+const n=Object.keys(answers).length;
+if(!n){clearExamSession();return true}
+saveExamSession();
+return confirm('لديك امتحان جارٍ أجبت فيه عن '+n+' من '+list.length+' سؤال. مغادرة الامتحان الآن؟ سيبقى محفوظًا ويمكنك استئنافه من الرئيسية، لكن الوقت يستمر بالعدّ.')}
+function tickTimer(){if(mode!=='exam')return;left=Math.max(0,Math.ceil((deadline-Date.now())/1000));
+const t=document.getElementById('timer');if(t){t.textContent=fmt(left);t.classList.toggle('low',left<=300)}
+if(left<=0)finishExam(true)}
+function startTimer(){stopTimer();timer=setInterval(tickTimer,1000)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)tickTimer()});
 function setNav(v){view=v;document.querySelectorAll('nav.bottom button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))}
-function show(v){stopTimer();mode=null;if(v==='home')home();if(v==='bank')bankView()}
+function show(v){if(!confirmLeaveExam())return;stopTimer();mode=null;if(v==='home')home();if(v==='bank')bankView()}
 function ring(pct){const c=2*Math.PI*52;return `<div class="ring"><svg width="118" height="118"><circle cx="59" cy="59" r="52" fill="none" stroke="#0E2833" stroke-width="11"/><circle cx="59" cy="59" r="52" fill="none" stroke="#7FC4C9" stroke-width="11" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-pct/100)}"/></svg><div class="val"><b>${pct}%</b><span>من البنك</span></div></div>`}
 function home(){stopTimer();setNav('home');
 const done=Object.keys(progress.answered).length;
 const correct=Object.values(progress.answered).filter(Boolean).length;
 const acc=done?Math.round(correct/done*100):0;
 const pct=Math.round(done/BANK.length*100);
+const savedExam=mode!=='exam'?readExamSession():null;
+const resumeHtml=savedExam?`<div class="card" style="margin:16px 0"><b>لديك امتحان محفوظ غير منتهٍ</b><p class="muted">أجبت عن ${Object.keys(savedExam.answers).length} من ${savedExam.ids.length} سؤال، والوقت يستمر بالعدّ.</p><button class="btn" style="width:100%" onclick="resumeExam()">استئناف الامتحان</button></div>`:'';
 app.innerHTML=`<section class="hero">${ring(pct)}<div><h2>جاهز للامتحان؟</h2>
 <p>درست ${done} من ${BANK.length} سؤال — 350 تخصص و250 كفايات، كل سؤال مع شرح ومرجع.</p>
 <div class="chips"><span class="chip">الدقة ${acc}%</span><span class="chip">أفضل امتحان ${progress.best==null?'—':progress.best+'%'}</span><span class="chip">امتحانات ${progress.exams||0}</span></div></div></section>
-<div class="actions">
+${resumeHtml}<div class="actions">
 <button class="act exam" onclick="startExam()"><b>امتحان تجريبي</b><span>60 سؤال / 60 دقيقة بمؤقّت وتحليل ضعف</span></button>
 <button class="act study" onclick="startStudy()"><b>دراسة مع الشرح</b><span>إجابة فورية وشرح لكل خطأ</span></button></div>
 <h3 class="sec">الفروع</h3><div class="tiles">
@@ -130,50 +174,73 @@ ${Object.entries(CATS).map(([k,v])=>{const qs=BANK.filter(q=>q.cat===k);const d=
 return `<button class="tile" onclick="startStudy(decodeURIComponent('${encodeURIComponent(k)}'))"><b>${v}</b><span class="n">${qs.length} سؤال · درست ${d}</span><div class="mbar"><i style="width:${p}%"></i></div></button>`}).join('')}
 </div>`;window.scrollTo(0,0)}
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function startStudy(cat){stopTimer();mode='study';setNav('study');list=cat?BANK.filter(q=>q.cat===cat):shuffle(BANK);idx=0;answers={};renderQ()}
-function startExam(){stopTimer();mode='exam';setNav('exam');const spec=shuffle(BANK.filter(q=>!APT.has(q.cat))).slice(0,EXAM_SPEC),gen=shuffle(BANK.filter(q=>APT.has(q.cat))).slice(0,EXAM_APT);list=shuffle([...spec,...gen]);idx=0;answers={};left=3600;
-timer=setInterval(()=>{left--;const t=document.getElementById('timer');if(t){t.textContent=fmt(left);if(left<=300)t.classList.add('low')}if(left<=0)finishExam()},1000);renderQ()}
+function startStudy(cat){if(!confirmLeaveExam())return;stopTimer();mode='study';setNav('study');list=cat?BANK.filter(q=>q.cat===cat):shuffle(BANK);idx=0;answers={};renderQ()}
+function startExam(){if(mode==='exam'){renderQ();return}
+const saved=readExamSession();
+if(saved&&Object.keys(saved.answers).length&&!confirm('لديك امتحان محفوظ أجبت فيه عن '+Object.keys(saved.answers).length+' من '+saved.ids.length+' سؤال. بدء امتحان جديد سيحذف الامتحان المحفوظ. متابعة؟')){resumeExam();return}
+clearExamSession();stopTimer();mode='exam';setNav('exam');const spec=shuffle(BANK.filter(q=>!APT.has(q.cat))).slice(0,EXAM_SPEC),gen=shuffle(BANK.filter(q=>APT.has(q.cat))).slice(0,EXAM_APT);list=shuffle([...spec,...gen]);idx=0;answers={};deadline=Date.now()+3600e3;left=3600;
+saveExamSession();startTimer();renderQ()}
 function renderQ(){const q=list[idx];const answered=answers[q.id]!==undefined;const answeredCount=Object.keys(answers).length;
-app.innerHTML=`<div class="card"><div class="meta"><span class="pill">${mode==='exam'?'امتحان تجريبي':'دراسة'} · ${idx+1}/${list.length}</span><span>${CATS[q.cat]}</span>${mode==='exam'?`<span class="timer${left<=300?' low':''}" id="timer">${fmt(left)}</span>`:''}</div>
-<div class="bar"><i style="width:${Math.round((mode==='exam'?answeredCount:idx+1)/list.length*100)}%"></i></div>
+app.innerHTML=`<div class="card"><div class="meta"><span class="pill">${mode==='exam'?'امتحان تجريبي':'دراسة'} · ${idx+1}/${list.length}</span><span>${CATS[q.cat]}</span>${mode==='exam'?`<span class="timer${left<=300?' low':''}" id="timer" role="timer" aria-live="off" aria-label="الوقت المتبقي">${fmt(left)}</span>`:''}</div>
+<div class="bar" role="progressbar" aria-label="تقدم ${mode==='exam'?'الامتحان':'الدراسة'}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round((mode==='exam'?answeredCount:idx+1)/list.length*100)}"><i style="width:${Math.round((mode==='exam'?answeredCount:idx+1)/list.length*100)}%"></i></div>
 ${mode==='exam'?`<p class="muted" style="margin:4px 0 0">أجبت عن ${answeredCount} من ${list.length}</p>`:''}
 <div class="q" dir="${dirOf(q)}">${esc(q.q)}</div>
 ${q.opts.map((o,i)=>{let cls='opt';if(mode==='study'&&answered){if(i===q.a)cls+=' correct';else if(i===answers[q.id])cls+=' wrong'}if(mode==='exam'&&answers[q.id]===i)cls+=' picked';
-return `<button class="${cls}" dir="${dirOf(q)}" onclick="pick(${i})"><span class="L">${'ABCD'[i]}</span><span>${esc(o)}</span></button>`}).join('')}
-${mode==='study'&&answered?`<div class="exp"><b>${answers[q.id]===q.a?'إجابة صحيحة':'إجابة خاطئة — شرح الخطأ'}</b><br>${esc(q.exp)}<br><span class="ref">المرجع: ${esc(q.ref)}</span></div>`:''}
+return `<button class="${cls}" dir="${dirFor(o,dirOf(q))}" aria-pressed="${answers[q.id]===i}" onclick="pick(${i})"><span class="L">${'ABCD'[i]}</span><span>${esc(o)}</span></button>`}).join('')}
+${mode==='study'&&answered?`<div class="exp" dir="${dirFor(q.exp,dirOf(q))}"><b>${answers[q.id]===q.a?'إجابة صحيحة':'إجابة خاطئة — شرح الخطأ'}</b><br>${esc(q.exp)}<br><span class="ref">المرجع: ${esc(q.ref)}</span></div>`:''}
 <div class="iconrow"><button class="ghost" onclick="toggleFav(${q.id})">${favs.has(q.id)?'★ بالمفضلة':'☆ أضف للمفضلة'}</button><button class="ghost" onclick="copyQ(${q.id})">نسخ السؤال</button></div>
 <div class="row"><button class="ghost" onclick="nav(-1)" ${idx===0?'disabled':''}>السابق</button>
 ${mode==='exam'?`<button class="btn" onclick="finishExam()">إنهاء وتسليم</button>`:''}
 <button class="btn" onclick="nav(1)" ${idx===list.length-1?'disabled':''}>التالي</button></div>
-${mode==='exam'?`<div class="dots">${list.map((x,i)=>`<button class="dot${answers[x.id]!==undefined?' answered':''}${i===idx?' current':''}" onclick="jump(${i})">${i+1}</button>`).join('')}</div>`:''}
+${mode==='exam'?`<div class="dots">${list.map((x,i)=>`<button class="dot${answers[x.id]!==undefined?' answered':''}${i===idx?' current':''}" aria-label="السؤال ${i+1}، ${answers[x.id]!==undefined?'مُجاب':'غير مُجاب'}${i===idx?'، الحالي':''}"${i===idx?' aria-current="true"':''} onclick="jump(${i})">${i+1}</button>`).join('')}</div>`:''}
 </div>`;window.scrollTo(0,0)}
 function pick(i){const q=list[idx];if(mode==='study'&&answers[q.id]!==undefined)return;answers[q.id]=i;
-if(mode==='study'){progress.answered[q.id]=(i===q.a);saveProgress()}renderQ()}
-function nav(d){idx=Math.min(list.length-1,Math.max(0,idx+d));renderQ()}
-function jump(i){idx=i;renderQ()}
+if(mode==='study'){progress.answered[q.id]=(i===q.a);saveProgress()}if(mode==='exam')saveExamSession();renderQ()}
+function nav(d){idx=Math.min(list.length-1,Math.max(0,idx+d));if(mode==='exam')saveExamSession();renderQ()}
+function jump(i){idx=Math.min(list.length-1,Math.max(0,i));if(mode==='exam')saveExamSession();renderQ()}
 function toggleFav(id){favs.has(id)?favs.delete(id):favs.add(id);saveFavs();if(view==='favs')showFavs();else renderQ()}
 function copyQ(id){const q=BANK.find(x=>x.id===id);const t=q.q+'\n'+q.opts.map((o,i)=>'ABCD'[i]+'. '+o).join('\n');
-if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>alert('تم نسخ السؤال'))}else{alert(t)}}
-function finishExam(){stopTimer();let score=0;const byCat={};
-list.forEach(q=>{byCat[q.cat]=byCat[q.cat]||{ok:0,tot:0};byCat[q.cat].tot++;if(answers[q.id]===q.a){score++;byCat[q.cat].ok++}});
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>alert('تم نسخ السؤال')).catch(()=>alert('تعذّر النسخ تلقائيًا. انسخ النص يدويًا:\n\n'+t))}else{alert(t)}}
+function finishExam(auto){if(mode!=='exam'||!list.length)return;
+const answeredN=Object.keys(answers).length;
+if(!auto&&!confirm('أجبت عن '+answeredN+' من '+list.length+' سؤال، وتبقّى '+(list.length-answeredN)+' دون إجابة (يُحسب خطأ). إنهاء الامتحان وتسليمه؟'))return;
+mode='result';stopTimer();clearExamSession();let score=0;const byCat={};
+Object.keys(CATS).forEach(k=>byCat[k]={ok:0,tot:0});
+list.forEach(q=>{byCat[q.cat]=byCat[q.cat]||{ok:0,tot:0};byCat[q.cat].tot++;
+if(answers[q.id]!==undefined)progress.answered[q.id]=(answers[q.id]===q.a);
+if(answers[q.id]===q.a){score++;byCat[q.cat].ok++}});
 const pct=Math.round(score/list.length*100);
 progress.exams=(progress.exams||0)+1;if(progress.best==null||pct>progress.best)progress.best=pct;saveProgress();
-const weak=Object.entries(byCat).sort((a,b)=>(a[1].ok/a[1].tot)-(b[1].ok/b[1].tot));
+const tested=Object.entries(byCat).filter(([,v])=>v.tot>0).sort((a,b)=>(a[1].ok/a[1].tot)-(b[1].ok/b[1].tot)||b[1].tot-a[1].tot);
+const untested=Object.entries(byCat).filter(([,v])=>v.tot===0);
+const eligible=tested.filter(([,v])=>v.tot>=3);
+const pool=eligible.length?eligible:tested;
+const minPct=pool.length?Math.min(...pool.map(([,v])=>Math.round(v.ok/v.tot*100))):0;
+const weakest=pool.filter(([,v])=>Math.round(v.ok/v.tot*100)===minPct);
+const smallSample=weakest.some(([,v])=>v.tot<5)||!eligible.length;
+const weakNames=weakest.map(([k])=>CATS[k]).join('، ');
 const barColor=p=>p>=70?'var(--ok)':p>=40?'var(--warn)':'var(--err)';
-app.innerHTML=`<div class="card result"><div class="muted">نتيجتك</div><div class="score">${score} / ${list.length}</div><p class="muted">${pct}% — أضعف فرع: <b style="color:var(--ink)">${CATS[weak[0][0]]}</b>، ركّز دراستك عليه.</p>
+app.innerHTML=`<div class="card result"><div class="muted">نتيجتك</div><div class="score">${score} / ${list.length}</div><p class="muted">${pct}% — ${weakest.length>1?'أضعف الفروع (تعادل):':'أضعف فرع:'} <b style="color:var(--ink)">${weakNames}</b>، ركّز دراستك عليها.${smallSample?'<br>تنبيه: عيّنة بعض الفروع في هذا الامتحان صغيرة، فتحليل الضعف تقريبي.':''}</p>
 <h3 class="sec" style="text-align:right">تحليل نقاط الضعف حسب الفرع</h3>
-${weak.map(([k,v])=>{const p=Math.round(v.ok/v.tot*100);return `<div class="chartrow"><div class="lbl"><span>${CATS[k]}</span><span>${v.ok}/${v.tot} — ${p}%</span></div><div class="chartbar"><i style="width:${p}%;background:${barColor(p)}"></i></div></div>`}).join('')}
-<div class="row"><button class="btn" onclick="startStudy(decodeURIComponent('${encodeURIComponent(weak[0][0])}'))">ادرس أضعف فرع</button><button class="ghost" onclick="reviewExam()">مراجعة الإجابات</button><button class="btn" onclick="startExam()">امتحان جديد</button></div></div>`;
+${tested.map(([k,v])=>{const p=Math.round(v.ok/v.tot*100);return `<div class="chartrow"><div class="lbl"><span>${CATS[k]}</span><span>${v.ok}/${v.tot} — ${p}%</span></div><div class="chartbar"><i style="width:${p}%;background:${barColor(p)}"></i></div></div>`}).join('')}
+${untested.map(([k])=>`<div class="chartrow"><div class="lbl"><span>${CATS[k]}</span><span>لم يُختبر في هذا الامتحان</span></div><div class="chartbar"><i style="width:0%"></i></div></div>`).join('')}
+<div class="row"><button class="btn" onclick="startStudy(decodeURIComponent('${encodeURIComponent(weakest[0][0])}'))">${weakest.length>1?'ادرس أحد أضعف الفروع':'ادرس أضعف فرع'}</button><button class="ghost" onclick="reviewExam()">مراجعة الإجابات</button><button class="btn" onclick="startExam()">امتحان جديد</button></div></div>`;
 window.scrollTo(0,0)}
 function reviewExam(){mode='study';setNav('study');idx=0;renderQ()}
-function bankView(){stopTimer();setNav('bank');app.innerHTML=`<div class="card"><h3 class="sec" style="margin-top:0">بحث وفلترة</h3>
-<select id="fcat" onchange="doSearch()"><option value="">كل الفروع</option>${Object.entries(CATS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select>
-<input id="fq" placeholder="ابحث في نص السؤال..." oninput="doSearch()"><div id="res"></div></div>`;doSearch()}
-function doSearch(){const c=document.getElementById('fcat').value,t=document.getElementById('fq').value.trim().toLowerCase();
-const r=BANK.filter(q=>(!c||q.cat===c)&&(!t||q.q.toLowerCase().includes(t)));
-document.getElementById('res').innerHTML=`<p class="muted">${r.length} سؤال</p>`+r.slice(0,100).map(q=>`<div class="item"><span class="pill">${CATS[q.cat]} · #${q.id}</span><div dir="${dirOf(q)}" style="margin-top:8px">${esc(q.q)}</div><div class="row"><button class="btn" onclick="openQ(${q.id})">فتح بالدراسة</button><button class="ghost" onclick="copyQ(${q.id})">نسخ</button></div></div>`).join('')}
-function openQ(id){stopTimer();mode='study';setNav('study');list=[BANK.find(q=>q.id===id)];idx=0;answers={};renderQ()}
-function showFavs(){stopTimer();setNav('favs');const r=BANK.filter(q=>favs.has(q.id));
+function normAr(t){return String(t).toLowerCase().replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[إأآ]/g,'ا').replace(/ؤ/g,'و').replace(/ئ/g,'ي')}
+function bankView(){stopTimer();setNav('bank');searchLimit=100;app.innerHTML=`<div class="card"><h3 class="sec" style="margin-top:0">بحث وفلترة</h3>
+<select id="fcat" aria-label="فلترة حسب الفرع" onchange="doSearch(true)"><option value="">كل الفروع</option>${Object.entries(CATS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select>
+<input id="fq" type="search" aria-label="بحث في الأسئلة والخيارات والشروح" placeholder="ابحث في السؤال أو الخيارات أو الشرح..." oninput="doSearch(true)"><div id="res"></div></div>`;doSearch()}
+function doSearch(reset){if(reset)searchLimit=100;
+const c=document.getElementById('fcat').value,t=normAr(document.getElementById('fq').value.trim());
+const r=BANK.filter(q=>{if(c&&q.cat!==c)return false;if(!t)return true;
+if(!q._s)q._s=normAr(q.q+' '+q.opts.join(' ')+' '+q.exp+' '+q.ref+' #'+q.id);
+return q._s.includes(t)});
+const shown=r.slice(0,searchLimit);
+document.getElementById('res').innerHTML=`<p class="muted">عرض ${shown.length} من ${r.length} سؤال</p>`+shown.map(q=>`<div class="item"><span class="pill">${CATS[q.cat]} · #${q.id}</span><div dir="${dirOf(q)}" style="margin-top:8px">${esc(q.q)}</div><div class="row"><button class="btn" onclick="openQ(${q.id})">فتح بالدراسة</button><button class="ghost" onclick="copyQ(${q.id})">نسخ</button></div></div>`).join('')
++(r.length>shown.length?`<button class="btn" style="width:100%" onclick="searchLimit+=100;doSearch()">عرض المزيد (${r.length-shown.length} متبقٍّ)</button>`:'')}
+function openQ(id){if(!confirmLeaveExam())return;stopTimer();mode='study';setNav('study');list=[BANK.find(q=>q.id===id)];idx=0;answers={};renderQ()}
+function showFavs(){if(!confirmLeaveExam())return;stopTimer();mode=null;setNav('favs');const r=BANK.filter(q=>favs.has(q.id));
 app.innerHTML=`<h3 class="sec">المفضلة (${r.length})</h3>${r.length?r.map(q=>`<div class="item"><span class="pill">${CATS[q.cat]}</span><div dir="${dirOf(q)}" style="margin-top:8px">${esc(q.q)}</div><div class="row"><button class="btn" onclick="openQ(${q.id})">فتح</button><button class="ghost" onclick="copyQ(${q.id})">نسخ</button><button class="ghost" onclick="toggleFav(${q.id})">إزالة</button></div></div>`).join(''):'<div class="card"><p class="muted">لا أسئلة مفضلة بعد. اضغط ☆ على أي سؤال.</p></div>'}`}
-home();
+if(!restoreExamSession())home();
 </script></body></html>
