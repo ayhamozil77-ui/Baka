@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Exregrad — تطبيقات الامتحانات التنافسية</title>
+<meta name="description" content="تدرّب على امتحانك التنافسي سؤالًا سؤالًا، مع شرح فوري لكل إجابة وعينة 15 سؤالًا مشروحة." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#060f1e; --bg2:#0a1730; --card:#0d1e38; --card2:#102544;
+    --line:rgba(148,184,220,.16); --line2:rgba(148,184,220,.28);
+    --ink:#eef4fc; --muted:#a7bcd4; --faint:#7e96b3;
+    --teal:#2dd4bf; --teal-d:#0d9488; --amber:#fbbf24; --amber-d:#f59e0b;
+    --wa:#25d366; --bad:#fb7185;
+    --r:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Cairo",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:17px; line-height:1.7;
+    padding-bottom:calc(max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)) + 84px);
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;cursor:pointer}
+  :focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:8px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(6,15,30,.88);backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .head-in{display:flex;align-items:center;gap:14px;padding-top:10px;padding-bottom:10px}
+  .logo{font-size:26px;font-weight:900;letter-spacing:.5px;direction:ltr;line-height:1;white-space:nowrap}
+  .logo .br{color:var(--teal)}
+  .logo .dot{color:var(--amber)}
+  .head-tag{font-size:13px;color:var(--muted);font-weight:600;line-height:1.3}
+  .head-spacer{flex:1}
+  .btn-wa-head{
+    display:inline-flex;align-items:center;gap:8px;min-height:44px;
+    background:var(--wa);color:#06280f;font-weight:800;font-size:15px;
+    padding:8px 18px;border-radius:999px;border:0;
+  }
+  .btn-wa-head svg{width:20px;height:20px;flex:none}
+  .btn-wa-head .num{direction:ltr;font-weight:900}
+  @media(max-width:560px){ .head-tag{display:none} .logo{font-size:20px} .head-in{gap:8px} .btn-wa-head{padding:7px 12px;font-size:13.5px;gap:6px} .btn-wa-head svg{width:17px;height:17px} .hero-ctas .btn{flex:1 1 100%} }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    background:
+      radial-gradient(720px 420px at 88% -10%, rgba(45,212,191,.20), transparent 62%),
+      radial-gradient(640px 420px at 4% 0%, rgba(245,158,11,.14), transparent 60%),
+      linear-gradient(180deg,var(--bg2),var(--bg));
+    border-bottom:1px solid var(--line);
+  }
+  .hero-in{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:38px;padding-top:52px;padding-bottom:46px;align-items:center}
+  @media(max-width:880px){ .hero-in{grid-template-columns:minmax(0,1fr);padding-top:36px;padding-bottom:38px;gap:30px} }
+  .kicker{
+    display:inline-flex;align-items:center;gap:8px;
+    border:1px solid rgba(45,212,191,.45);color:var(--teal);
+    background:rgba(45,212,191,.08);
+    font-size:14px;font-weight:800;padding:4px 14px;border-radius:999px;
+  }
+  .kicker::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--amber)}
+  h1{font-size:clamp(32px,5.4vw,54px);line-height:1.35;font-weight:900;margin:16px 0 10px}
+  h1 .hl{color:var(--teal)}
+  h1 .hl2{color:var(--amber)}
+  .hero-sub{color:var(--muted);font-size:clamp(16px,2.2vw,19px);margin:0 0 22px;max-width:34em}
+  .hero-sub b{color:var(--ink)}
+  .badges{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:26px}
+  .badge{
+    display:inline-flex;align-items:center;gap:7px;
+    background:rgba(255,255,255,.045);border:1px solid var(--line2);
+    border-radius:999px;padding:6px 15px;font-size:14.5px;font-weight:700;
+  }
+  .badge svg{width:17px;height:17px;color:var(--teal);flex:none}
+  .badge.amber svg{color:var(--amber)}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    min-height:52px;padding:10px 26px;border-radius:14px;border:0;
+    font-size:17px;font-weight:800;transition:transform .15s ease, filter .15s ease;
+  }
+  .btn:hover{filter:brightness(1.08)}
+  .btn:active{transform:translateY(1px)}
+  .btn-teal{background:linear-gradient(135deg,var(--teal),var(--teal-d));color:#03231e}
+  .btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line2)}
+  .btn-ghost svg{width:20px;height:20px;color:var(--wa)}
+  .hero-note{margin-top:14px;font-size:14px;color:var(--faint);font-weight:600}
+
+  /* demo question card */
+  .demo{
+    background:linear-gradient(165deg,var(--card2),var(--card));
+    border:1px solid var(--line2);border-radius:22px;padding:22px;
+    box-shadow:0 24px 60px rgba(0,0,0,.45);
+  }
+  .demo-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+  .demo-label{font-size:13px;font-weight:800;color:var(--amber);letter-spacing:.2px}
+  .demo-timer{
+    direction:ltr;font-weight:900;font-size:15px;color:var(--teal);
+    border:1px solid rgba(45,212,191,.4);border-radius:999px;padding:1px 12px;
+    background:rgba(45,212,191,.07);font-variant-numeric:tabular-nums;
+  }
+  .demo-q{font-size:20px;font-weight:800;line-height:1.6;margin:8px 0 16px}
+  .demo-opts{display:grid;gap:10px}
+  .opt{
+    display:flex;align-items:center;gap:12px;text-align:right;width:100%;
+    background:rgba(255,255,255,.04);border:1.5px solid var(--line);
+    color:var(--ink);border-radius:13px;padding:11px 15px;
+    font-size:16.5px;font-weight:700;min-height:50px;
+    transition:border-color .15s ease, background .15s ease;
+  }
+  .opt:hover{border-color:var(--teal)}
+  .opt .letter{
+    flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
+    background:rgba(45,212,191,.14);color:var(--teal);font-weight:900;font-size:15px;
+  }
+  .opt.correct{background:rgba(45,212,191,.14);border-color:var(--teal)}
+  .opt.correct .letter{background:var(--teal);color:#03231e}
+  .opt.wrong{background:rgba(251,113,133,.12);border-color:var(--bad)}
+  .opt.wrong .letter{background:var(--bad);color:#2b060d}
+  .opt:disabled{cursor:default;opacity:.92}
+  .demo-why{
+    display:none;margin-top:15px;border-radius:13px;padding:13px 16px;
+    background:rgba(251,191,36,.09);border:1px solid rgba(251,191,36,.4);
+    font-size:15.5px;line-height:1.75;
+  }
+  .demo-why.show{display:block}
+  .demo-why b{color:var(--amber)}
+  .demo-foot{margin-top:14px;font-size:13.5px;color:var(--faint);font-weight:600;text-align:center}
+
+  /* ---------- stats strip ---------- */
+  .stats{border-bottom:1px solid var(--line);background:rgba(255,255,255,.015)}
+  .stats-in{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding-top:26px;padding-bottom:26px}
+  @media(max-width:680px){ .stats-in{grid-template-columns:repeat(2,1fr);gap:20px 8px} }
+  .stat{text-align:center;padding:0 6px}
+  .stat .n{font-size:clamp(30px,4.6vw,44px);font-weight:900;line-height:1.15;color:var(--teal);direction:ltr}
+  .stat:nth-child(even) .n{color:var(--amber)}
+  .stat .t{font-size:14.5px;color:var(--muted);font-weight:700}
+
+  /* ---------- jobs ---------- */
+  section{padding:52px 0 8px}
+  h2{font-size:clamp(26px,4vw,38px);font-weight:900;line-height:1.4;margin:0 0 8px}
+  h2 .hl{color:var(--teal)}
+  .sec-sub{color:var(--muted);margin:0 0 26px;font-size:16.5px;max-width:44em}
+  .search-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .search-box{position:relative;flex:1 1 280px}
+  .search-box svg{
+    position:absolute;inset-inline-start:16px;top:50%;transform:translateY(-50%);
+    width:21px;height:21px;color:var(--faint);pointer-events:none;
+  }
+  .search-box input{
+    width:100%;min-height:56px;border-radius:15px;
+    background:var(--card);border:1.5px solid var(--line2);color:var(--ink);
+    font-family:inherit;font-size:17px;font-weight:600;
+    padding:10px 48px 10px 16px;
+  }
+  .search-box input::placeholder{color:var(--faint)}
+  .search-box input:focus{outline:none;border-color:var(--teal)}
+  .filters{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0 8px}
+  .chip{
+    min-height:44px;padding:7px 20px;border-radius:999px;
+    background:transparent;border:1.5px solid var(--line2);color:var(--muted);
+    font-size:15.5px;font-weight:800;transition:all .15s ease;
+  }
+  .chip:hover{border-color:var(--teal);color:var(--ink)}
+  .chip[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#03231e}
+  .count-line{font-size:14.5px;color:var(--faint);font-weight:700;margin:10px 0 20px}
+  .count-line b{color:var(--amber)}
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:980px){ .grid{grid-template-columns:repeat(2,1fr)} }
+  @media(max-width:620px){ .grid{grid-template-columns:1fr} }
+  .card{
+    display:flex;flex-direction:column;
+    background:linear-gradient(170deg,var(--card2),var(--card) 55%);
+    border:1px solid var(--line);border-radius:var(--r);padding:20px;
+    transition:border-color .18s ease, transform .18s ease;
+  }
+  .card:hover{border-color:rgba(45,212,191,.55);transform:translateY(-3px)}
+  .card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:10px}
+  .entity{
+    font-size:13px;font-weight:800;color:var(--teal);
+    background:rgba(45,212,191,.09);border:1px solid rgba(45,212,191,.3);
+    padding:2px 12px;border-radius:999px;line-height:1.7;
+  }
+  .sample-tag{
+    flex:none;font-size:12.5px;font-weight:900;color:#2b1c02;
+    background:var(--amber);padding:2px 11px;border-radius:999px;line-height:1.7;
+  }
+  .card h3{font-size:21px;font-weight:900;line-height:1.5;margin:0 0 6px}
+  .qnum{display:flex;align-items:baseline;gap:9px;margin:4px 0 2px}
+  .qnum .big{font-size:46px;font-weight:900;line-height:1.1;color:var(--amber);direction:ltr}
+  .qnum .lbl{font-size:15px;font-weight:800;color:var(--muted)}
+  .detail{color:var(--muted);font-size:15px;font-weight:600;margin:2px 0 14px}
+  .split{margin:0 0 18px}
+  .split-bar{display:flex;height:9px;border-radius:99px;overflow:hidden;background:rgba(255,255,255,.07)}
+  .split-bar .a{background:var(--teal)}
+  .split-bar .b{background:var(--amber)}
+  .split-lbls{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;color:var(--faint);margin-top:6px}
+  .split-lbls .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-end:5px}
+  .card-actions{display:flex;gap:10px;margin-top:auto}
+  .btn-sample{
+    flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    min-height:50px;border-radius:13px;border:0;padding:9px 12px;
+    font-size:16px;font-weight:900;text-align:center;line-height:1.4;
+    background:linear-gradient(135deg,var(--teal),var(--teal-d));color:#03231e;
+  }
+  .btn-sample.ask{background:linear-gradient(135deg,var(--amber),var(--amber-d));color:#2b1c02}
+  .btn-sample:hover{filter:brightness(1.08)}
+  .btn-wa{
+    flex:none;width:52px;min-height:50px;border-radius:13px;
+    display:grid;place-items:center;
+    border:1.5px solid rgba(37,211,102,.55);color:var(--wa);
+    background:rgba(37,211,102,.07);
+  }
+  .btn-wa svg{width:24px;height:24px}
+  .btn-wa:hover{background:rgba(37,211,102,.16)}
+  .empty{
+    display:none;text-align:center;padding:44px 20px;
+    border:1.5px dashed var(--line2);border-radius:var(--r);color:var(--muted);
+  }
+  .empty.show{display:block}
+  .empty h3{color:var(--ink);margin:0 0 6px;font-size:20px}
+  .empty p{margin:0 0 18px}
+
+  /* ---------- features ---------- */
+  .feats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  @media(max-width:980px){ .feats{grid-template-columns:repeat(2,1fr)} }
+  @media(max-width:560px){ .feats{grid-template-columns:1fr} }
+  .feat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px 20px}
+  .feat .ic{
+    width:52px;height:52px;border-radius:15px;display:grid;place-items:center;margin-bottom:14px;
+    background:rgba(45,212,191,.12);color:var(--teal);
+  }
+  .feat:nth-child(even) .ic{background:rgba(251,191,36,.12);color:var(--amber)}
+  .feat .ic svg{width:27px;height:27px}
+  .feat h3{margin:0 0 7px;font-size:19px;font-weight:900}
+  .feat p{margin:0;color:var(--muted);font-size:15px;line-height:1.8}
+
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+  @media(max-width:760px){ .steps{grid-template-columns:1fr} }
+  .step{
+    display:flex;gap:16px;align-items:flex-start;
+    background:rgba(255,255,255,.025);border:1px solid var(--line);
+    border-radius:var(--r);padding:20px;
+  }
+  .step .no{
+    flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
+    font-size:20px;font-weight:900;color:#03231e;background:var(--teal);
+  }
+  .step:nth-child(2) .no{background:var(--amber);color:#2b1c02}
+  .step h3{margin:2px 0 4px;font-size:17.5px;font-weight:900}
+  .step p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.75}
+
+  /* ---------- FAQ ---------- */
+  .faq{max-width:820px}
+  details{
+    background:var(--card);border:1px solid var(--line);border-radius:15px;
+    margin-bottom:12px;overflow:hidden;
+  }
+  summary{
+    cursor:pointer;list-style:none;padding:17px 20px;min-height:56px;
+    font-size:17px;font-weight:800;display:flex;align-items:center;gap:12px;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary::after{
+    content:"+";margin-inline-start:auto;flex:none;
+    width:32px;height:32px;border-radius:50%;display:grid;place-items:center;
+    background:rgba(45,212,191,.12);color:var(--teal);font-size:21px;font-weight:900;line-height:1;
+  }
+  details[open] summary::after{content:"−"}
+  details .a{padding:0 20px 19px;color:var(--muted);font-size:15.5px;line-height:1.85}
+  details .a b{color:var(--ink)}
+
+  /* ---------- final CTA + footer ---------- */
+  .final{
+    margin:56px 0 0;border-radius:24px;padding:40px 28px;text-align:center;
+    background:
+      radial-gradient(560px 280px at 50% -40%, rgba(45,212,191,.28), transparent 65%),
+      linear-gradient(165deg,var(--card2),var(--card));
+    border:1px solid rgba(45,212,191,.35);
+  }
+  .final h2{margin-bottom:8px}
+  .final p{color:var(--muted);margin:0 auto 24px;max-width:36em}
+  .btn-wa-big{
+    display:inline-flex;align-items:center;gap:10px;min-height:56px;
+    background:var(--wa);color:#06280f;font-weight:900;font-size:18px;
+    padding:12px 32px;border-radius:15px;border:0;
+  }
+  .btn-wa-big svg{width:25px;height:25px}
+  .btn-wa-big .num{direction:ltr}
+  footer{margin-top:52px;border-top:1px solid var(--line);padding:30px 0 8px}
+  .foot-in{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+  .disclaimer{color:var(--faint);font-size:14px;font-weight:600;max-width:46em;line-height:1.8}
+  .disclaimer b{color:var(--amber)}
+
+  /* floating WhatsApp */
+  .float-wa{
+    position:fixed;inset-inline:16px;z-index:60;
+    bottom:calc(max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)) + 14px);
+    display:flex;justify-content:center;pointer-events:none;
+  }
+  .float-wa a{
+    pointer-events:auto;display:inline-flex;align-items:center;gap:10px;
+    min-height:56px;padding:12px 30px;border-radius:999px;
+    background:var(--wa);color:#06280f;font-size:17.5px;font-weight:900;
+    box-shadow:0 14px 36px rgba(0,0,0,.5);
+  }
+  .float-wa svg{width:25px;height:25px;flex:none}
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .card,.btn{transition:none}
+    .card:hover{transform:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap head-in">
+    <div>
+      <div class="logo"><span class="br">[</span> exregrad <span class="br">]</span><span class="dot">.</span></div>
+      <div class="head-tag">تطبيقات الامتحانات التنافسية في الأردن</div>
+    </div>
+    <div class="head-spacer"></div>
+    <a class="btn-wa-head" href="https://wa.me/962780380449?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%B9%D9%8A%D9%86%D8%A9%2015%20%D8%B3%D8%A4%D8%A7%D9%84%20%D9%85%D8%B4%D8%B1%D9%88%D8%AD%D8%A9" target="_blank" rel="noopener" aria-label="تواصل عبر واتساب">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+      واتساب <span class="num">0780380449</span>
+    </a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap hero-in">
+    <div>
+      <span class="kicker">امتحانات تنافسية — وظائف أردنية</span>
+      <h1>عندك <span class="hl">امتحان تنافسي؟</span><br>تدرّب سؤالًا سؤالًا…<br>وكل إجابة معها <span class="hl2">شرحها فورًا</span></h1>
+      <p class="hero-sub">لا تحفظ إجابات من دوسية صامتة. اختر وظيفتك، جرّب <b>عينة 15 سؤالًا مشروحة</b>، واحكم بنفسك قبل أي خطوة — ثم تدرّب على بنك كامل من <b>500 سؤال فأكثر</b> تخصص وكفايات.</p>
+      <div class="badges">
+        <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>500+ سؤال لكل تخصص</span>
+        <span class="badge amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v10H4V12"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>عينة 15 مشروحة</span>
+        <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>شرح فوري لكل إجابة</span>
+        <span class="badge amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>محاكاة 60 سؤالًا / 60 دقيقة</span>
+      </div>
+      <div class="hero-ctas">
+        <a class="btn btn-teal" href="#jobs">اختر وظيفتك وتدرّب</a>
+        <a class="btn btn-ghost" href="https://wa.me/962780380449?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%B9%D9%8A%D9%86%D8%A9%2015%20%D8%B3%D8%A4%D8%A7%D9%84%20%D9%85%D8%B4%D8%B1%D9%88%D8%AD%D8%A9" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+          اطلب عينة 15 مجانًا
+        </a>
+      </div>
+      <p class="hero-note">تدريب مهني معدّ بعناية — ليس جهة رسمية، والأسئلة ليست أسئلة الامتحان الفعلية.</p>
+    </div>
+
+    <div class="demo" aria-label="تجربة سريعة: سؤال مع شرح فوري">
+      <div class="demo-top">
+        <span class="demo-label">جرّب بنفسك — هيك بيشتغل التطبيق</span>
+        <span class="demo-timer" id="demoTimer">60:00</span>
+      </div>
+      <p class="demo-q">قاعة فيها 80 مقعدًا، وزاد عدد المقاعد بنسبة 25٪. كم صار عددها؟</p>
+      <div class="demo-opts" id="demoOpts">
+        <button class="opt" type="button" data-ok="0"><span class="letter">أ</span>95 مقعدًا</button>
+        <button class="opt" type="button" data-ok="1"><span class="letter">ب</span>100 مقعد</button>
+        <button class="opt" type="button" data-ok="0"><span class="letter">ج</span>105 مقاعد</button>
+        <button class="opt" type="button" data-ok="0"><span class="letter">د</span>120 مقعدًا</button>
+      </div>
+      <div class="demo-why" id="demoWhy" role="status"></div>
+      <p class="demo-foot">كل سؤال في التطبيق هيك: إجابة + شرح فوري، بدون ما تستنى النتيجة.</p>
+    </div>
+  </div>
+</div>
+
+<div class="stats">
+  <div class="wrap stats-in">
+    <div class="stat"><div class="n">15</div><div class="t">سؤالًا في العينة المشروحة</div></div>
+    <div class="stat"><div class="n">500</div><div class="t">سؤال تخصص + كفايات</div></div>
+    <div class="stat"><div class="n">60/60</div><div class="t">محاكاة امتحان بوقت حقيقي</div></div>
+    <div class="stat"><div class="n">فوري</div><div class="t">شرح لكل إجابة، صح أو غلط</div></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <section id="jobs">
+    <h2>اختر <span class="hl">وظيفتك</span> وابدأ بالعينة</h2>
+    <p class="sec-sub">ابحث باسم التخصص أو الجهة، أو صفِّ حسب المجال. البطاقات المعلَّمة بـ«عينة جاهزة» تفتح عينة الـ15 سؤالًا مباشرة، والباقي اطلب عينته عبر واتساب وتصلك جاهزة باسم تخصصك.</p>
+
+    <div class="search-row">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+        <input id="search" type="search" placeholder="ابحث عن تخصصك… مثال: محاسبة، مدنية، إحصائي" aria-label="ابحث عن تخصص أو جهة" autocomplete="off" />
+      </div>
+    </div>
+    <div class="filters" id="filters" role="group" aria-label="تصفية حسب المجال">
+      <button class="chip" type="button" data-cat="all" aria-pressed="true">الكل</button>
+      <button class="chip" type="button" data-cat="eng" aria-pressed="false">هندسة</button>
+      <button class="chip" type="button" data-cat="fin" aria-pressed="false">مال وإدارة</button>
+      <button class="chip" type="button" data-cat="sci" aria-pressed="false">علوم وصحة</button>
+      <button class="chip" type="button" data-cat="law" aria-pressed="false">قانون وبحث</button>
+    </div>
+    <p class="count-line" id="countLine" role="status"></p>
+
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty">
+      <h3>ما لقينا تخصصك بالقائمة؟</h3>
+      <p>اكتبلنا اسم الوظيفة والجهة على واتساب، وبنجهزلك عينة 15 سؤالًا مشروحة لتخصصك.</p>
+      <a class="btn-wa-big" id="emptyWa" href="https://wa.me/962780380449" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+        اطلب تخصصك عبر واتساب
+      </a>
+    </div>
+  </section>
+
+  <section id="features">
+    <h2>ليش تدرّب <span class="hl">سؤالًا سؤالًا</span>؟</h2>
+    <p class="sec-sub">الفرق بينك وبين منافسك علامة واحدة أحيانًا. التطبيق مصمم ليحوّل كل غلطة إلى معلومة ثابتة، لا إلى رقم بنهاية الصفحة.</p>
+    <div class="feats">
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+        <h3>شرح فوري لكل إجابة</h3>
+        <p>تجاوب، وتشوف الصح وسببه بنفس اللحظة — ليش هذا الخيار صح وليش الباقي غلط، مو بس «إجابة خاطئة».</p>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
+        <h3>تعرف نقاط ضعفك</h3>
+        <p>أخطاؤك بتتجمع وبتوضحلك وين الخلل بالضبط: تخصص ولا كفايات؟ فتركز وقتك على اللي بيرفع علامتك فعلًا.</p>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+        <h3>محاكاة 60 / 60</h3>
+        <p>امتحان تجريبي كامل: 60 سؤالًا في 60 دقيقة، بنفس ضغط الوقت الحقيقي، قبل ما تدخل القاعة.</p>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 11.5 11 13.5 15 9.5"/></svg></div>
+        <h3>صدق من أول سطر</h3>
+        <p>هذا تدريب مهني معدّ بعناية، مو أسئلة رسمية ولا وعد مضمون بالنجاح. جرّب العينة المشروحة واحكم بنفسك.</p>
+      </div>
+    </div>
+
+    <div class="steps">
+      <div class="step"><div class="no">1</div><div><h3>اختر وظيفتك</h3><p>من البطاقات فوق، أو ابحث باسم تخصصك أو الجهة المعلنة.</p></div></div>
+      <div class="step"><div class="no">2</div><div><h3>جرّب عينة 15</h3><p>15 سؤالًا مشروحة مجانًا — شوف مستوى الأسئلة والشرح قبل أي قرار.</p></div></div>
+      <div class="step"><div class="no">3</div><div><h3>كمّل على واتساب</h3><p>عجبتك العينة؟ راسلنا واتساب وبنكمل معك للنسخة الكاملة.</p></div></div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2>أسئلة <span class="hl">شائعة</span></h2>
+    <p class="sec-sub">كل شي بدك تعرفه قبل ما تبدأ.</p>
+    <div class="faq">
+      <details>
+        <summary>شو هي عينة الـ15 سؤالًا؟</summary>
+        <div class="a">عينة مجانية من <b>15 سؤالًا مشروحة</b> من نفس بنك أسئلة تخصصك، بنفس أسلوب التطبيق الكامل: تجاوب وتشوف الشرح فورًا. هدفها تحكم بنفسك على المستوى قبل ما تقرر.</div>
+      </details>
+      <details>
+        <summary>كم سؤال في النسخة الكاملة؟</summary>
+        <div class="a">أغلب التخصصات فيها <b>500 سؤال</b> موزعة بين التخصص والكفايات كما هو مكتوب على كل بطاقة، والهندسة المدنية (أبنية وإنشاءات) فيها <b>600 سؤال</b>.</div>
+      </details>
+      <details>
+        <summary>هل الأسئلة رسمية أو من الامتحان الفعلي؟</summary>
+        <div class="a">لا. الأسئلة <b>تدريبية مهنية</b> معدّة لتقريبك من طبيعة الامتحان التنافسي ومحاوره، وليست أسئلة رسمية ولا مسرّبة، ولا نعدك بنتيجة مضمونة — نعدك بتدريب جاد وشرح واضح.</div>
+      </details>
+      <details>
+        <summary>كيف بحصل على النسخة الكاملة؟</summary>
+        <div class="a">بعد ما تجرّب العينة، راسلنا على واتساب <b dir="ltr">0780380449</b> باسم تخصصك، وبنرسلك كل التفاصيل وبنكمل معك خطوة بخطوة.</div>
+      </details>
+      <details>
+        <summary>تخصصي مش موجود بالقائمة، شو أعمل؟</summary>
+        <div class="a">راسلنا واتساب باسم الوظيفة والجهة المعلنة، وبنجهزلك <b>عينة 15 سؤالًا مشروحة</b> لتخصصك. بنضيف تخصصات جديدة باستمرار حسب الإعلانات.</div>
+      </details>
+      <details>
+        <summary>بشتغل التطبيق على الهاتف؟</summary>
+        <div class="a">نعم، مصمم للهاتف أولًا: خط كبير واضح، أزرار مريحة للمس، وتقدر تتدرب بأي وقت ومكان من متصفحك مباشرة.</div>
+      </details>
+    </div>
+  </section>
+
+  <div class="final">
+    <h2>علامة واحدة ممكن تصنع الفرق</h2>
+    <p>ابدأ بعينة 15 سؤالًا مشروحة لتخصصك، مجانًا، واحكم بنفسك. إذا ما عجبتك، ما خسرت شي.</p>
+    <a class="btn-wa-big" href="https://wa.me/962780380449?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%B9%D9%8A%D9%86%D8%A9%2015%20%D8%B3%D8%A4%D8%A7%D9%84%20%D9%85%D8%B4%D8%B1%D9%88%D8%AD%D8%A9" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+      اطلب عينتك على واتساب <span class="num">0780380449</span>
+    </a>
+  </div>
+
+  <footer>
+    <div class="foot-in">
+      <div class="logo" style="font-size:22px"><span class="br">[</span> exregrad <span class="br">]</span><span class="dot">.</span></div>
+      <p class="disclaimer"><b>تنبيه:</b> Exregrad تدريب مهني للامتحانات التنافسية، وليست جهة رسمية ولا تتبع لأي وزارة أو هيئة مذكورة. أسماء الجهات على البطاقات لتوضيح الوظيفة المستهدفة فقط، والأسئلة تدريبية وليست أسئلة الامتحان الفعلية.</p>
+    </div>
+  </footer>
+</main>
+
+<div class="float-wa">
+  <a href="https://wa.me/962780380449?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%B9%D9%8A%D9%86%D8%A9%2015%20%D8%B3%D8%A4%D8%A7%D9%84%20%D9%85%D8%B4%D8%B1%D9%88%D8%AD%D8%A9" target="_blank" rel="noopener" aria-label="اطلب عينة 15 مجانًا عبر واتساب">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+    اطلب عينة 15 مجانًا
+  </a>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var WA = "https://wa.me/962780380449?text=";
+  var SAMPLE_BASE = "https://ayhamozil77-ui.github.io/Baka/exregrad/apps/";
+  var WA_ICON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>';
+
+  // cat: eng هندسة | fin مال وإدارة | sci علوم وصحة | law قانون وبحث
+  // split: [تخصص, كفايات] or null
+  var JOBS = [
+    {t:"الهندسة المدنية", e:"أبنية وإنشاءات", n:600, d:"350 تخصص إنجليزي + 250 كفايات عربي", cat:"eng", split:[350,250]},
+    {t:"إحصائي مساعد", e:"دائرة الإحصاءات العامة", n:500, d:"350 تخصص + 150 كفايات", cat:"fin", split:[350,150], sample:"statistician-sample/"},
+    {t:"اختصاصي تطوير عمليات وإجراءات مساعد", e:"وزارة العمل — هندسة صناعية", n:500, d:"350 تخصص إنجليزي + 150 كفايات عربي", cat:"eng", split:[350,150], sample:"operations-procedures-sample/"},
+    {t:"إداري مساعد", e:"دائرة الإحصاءات العامة", n:500, d:"350 تخصص + 150 كفايات", cat:"fin", split:[350,150], sample:"admin-assistant-sample/"},
+    {t:"فاحص فني", e:"وزارة الصناعة والتجارة والتموين", n:500, d:"براءات اختراع ورسوم ونماذج صناعية", cat:"law", split:null, sample:"technical-examiner-sample/"},
+    {t:"مهندس اتصالات", e:"هيئة تنظيم قطاع الاتصالات", n:500, d:"عربي / إنجليزي / مختلط", cat:"eng", split:null, sample:"telecom-engineer-mixed-sample/"},
+    {t:"مهندس صناعي", e:"وزارة الصناعة والتجارة", n:500, d:"340 تخصص إنجليزي + 160 كفايات عربي", cat:"eng", split:[340,160]},
+    {t:"الهندسة المعمارية", e:"تخصص عام", n:500, d:"300 تخصص إنجليزي + 200 كفايات عربي", cat:"eng", split:[300,200]},
+    {t:"الهندسة الكيميائية (عربي)", e:"تخصص عام", n:500, d:"300 تخصص عربي + 200 كفايات", cat:"eng", split:[300,200]},
+    {t:"الهندسة الكيميائية (إنجليزي)", e:"تخصص عام", n:500, d:"300 تخصص إنجليزي + 200 كفايات عربي", cat:"eng", split:[300,200]},
+    {t:"الهندسة الصناعية", e:"تخصص عام", n:500, d:"300 تخصص عربي + 200 كفايات", cat:"eng", split:[300,200]},
+    {t:"المحاسبة", e:"تخصص عام", n:500, d:"300 تخصص إنجليزي + 200 كفايات عربي", cat:"fin", split:[300,200]},
+    {t:"المحاسبة (عربي)", e:"تخصص عام", n:500, d:"340 تخصص عربي + 160 كفايات", cat:"fin", split:[340,160]},
+    {t:"محاسب مساعد", e:"تخصص عام", n:500, d:"300 تخصص عربي + 200 كفايات", cat:"fin", split:[300,200]},
+    {t:"مساعد محاسب", e:"وزارة الشباب وهيئة الإعلام", n:500, d:"340 تخصص عربي + 160 كفايات", cat:"fin", split:[340,160]},
+    {t:"باحث اقتصادي مساعد", e:"وزارة العمل", n:500, d:"340 تخصص عربي + 160 كفايات", cat:"fin", split:[340,160]},
+    {t:"باحث اقتصاد مالي", e:"تخصص عام", n:500, d:"340 تخصص عربي + 160 كفايات", cat:"fin", split:[340,160]},
+    {t:"باحث", e:"غرفة الصناعة والتجارة والتموين", n:500, d:"340 تخصص عربي + 160 كفايات", cat:"fin", split:[340,160]},
+    {t:"الباحث القانوني", e:"تخصص عام", n:500, d:"300 تخصص عربي + 200 كفايات", cat:"law", split:[300,200]},
+    {t:"الأمن السيبراني", e:"تخصص عام", n:500, d:"300 تخصص إنجليزي + 200 كفايات عربي", cat:"sci", split:[300,200]},
+    {t:"الصيدلة", e:"تخصص عام", n:500, d:"300 تخصص إنجليزي + 200 كفايات عربي", cat:"sci", split:[300,200]}
+  ];
+
+  function waLink(job){
+    var msg = "مرحبا، بدي عينة 15 سؤال مشروحة لتخصص: " + job.t + " (" + job.e + ")";
+    return WA + encodeURIComponent(msg);
+  }
+  function esc(s){
+    return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+
+  var grid = document.getElementById("grid");
+  var empty = document.getElementById("empty");
+  var countLine = document.getElementById("countLine");
+  var searchInput = document.getElementById("search");
+  var activeCat = "all";
+
+  function cardHTML(job){
+    var splitHTML = "";
+    if(job.split){
+      var total = job.split[0] + job.split[1];
+      var pa = Math.round(job.split[0] / total * 100);
+      splitHTML =
+        '<div class="split" aria-hidden="true">' +
+          '<div class="split-bar"><span class="a" style="width:' + pa + '%"></span><span class="b" style="width:' + (100-pa) + '%"></span></div>' +
+          '<div class="split-lbls"><span><span class="dot" style="background:var(--teal)"></span>تخصص ' + job.split[0] + '</span>' +
+          '<span><span class="dot" style="background:var(--amber)"></span>كفايات ' + job.split[1] + '</span></div>' +
+        '</div>';
+    }
+    var sampleBtn = job.sample
+      ? '<a class="btn-sample" href="' + SAMPLE_BASE + job.sample + '" target="_blank" rel="noopener">جرّب عينة 15 سؤالًا</a>'
+      : '<a class="btn-sample ask" href="' + waLink(job) + '" target="_blank" rel="noopener">اطلب عينة 15 سؤالًا</a>';
+    return '<article class="card">' +
+      '<div class="card-top"><span class="entity">' + esc(job.e) + '</span>' +
+      (job.sample ? '<span class="sample-tag">عينة جاهزة</span>' : '') + '</div>' +
+      '<h3>' + esc(job.t) + '</h3>' +
+      '<div class="qnum"><span class="big">' + job.n + '</span><span class="lbl">سؤال تدريبي مشروح</span></div>' +
+      '<p class="detail">' + esc(job.d) + '</p>' +
+      splitHTML +
+      '<div class="card-actions">' + sampleBtn +
+      '<a class="btn-wa" href="' + waLink(job) + '" target="_blank" rel="noopener" aria-label="اطلب عينة ' + esc(job.t) + ' عبر واتساب">' + WA_ICON + '</a>' +
+      '</div></article>';
+  }
+
+  function normalize(s){
+    return s.toLowerCase()
+      .replace(/[ً-ٰٟ]/g,"")
+      .replace(/[إأآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي")
+      .replace(/\s+/g," ").trim();
+  }
+
+  function render(){
+    var q = normalize(searchInput.value || "");
+    var list = JOBS.filter(function(job){
+      if(activeCat !== "all" && job.cat !== activeCat) return false;
+      if(!q) return true;
+      return normalize(job.t + " " + job.e + " " + job.d).indexOf(q) !== -1;
+    });
+    grid.innerHTML = list.map(cardHTML).join("");
+    empty.classList.toggle("show", list.length === 0);
+    grid.style.display = list.length === 0 ? "none" : "";
+    countLine.innerHTML = list.length === JOBS.length
+      ? "كل التخصصات المتاحة: <b>" + list.length + "</b> تخصصًا — ابدأ بعينة 15 مجانًا"
+      : "ظهر <b>" + list.length + "</b> من " + JOBS.length + " تخصصًا";
+    var ew = document.getElementById("emptyWa");
+    if(ew){
+      var typed = (searchInput.value || "").trim();
+      ew.href = WA + encodeURIComponent(typed
+        ? "مرحبا، بدي عينة 15 سؤال مشروحة لتخصص: " + typed
+        : "مرحبا، بدي عينة 15 سؤال مشروحة لتخصصي");
+    }
+  }
+
+  searchInput.addEventListener("input", render);
+  var chips = document.querySelectorAll("#filters .chip");
+  chips.forEach(function(chip){
+    chip.addEventListener("click", function(){
+      chips.forEach(function(c){ c.setAttribute("aria-pressed","false"); });
+      chip.setAttribute("aria-pressed","true");
+      activeCat = chip.getAttribute("data-cat");
+      render();
+    });
+  });
+  render();
+
+  /* demo question */
+  var opts = document.querySelectorAll("#demoOpts .opt");
+  var why = document.getElementById("demoWhy");
+  var answered = false;
+  opts.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      if(answered) return;
+      answered = true;
+      var ok = btn.getAttribute("data-ok") === "1";
+      opts.forEach(function(b){
+        b.disabled = true;
+        if(b.getAttribute("data-ok") === "1") b.classList.add("correct");
+      });
+      if(!ok) btn.classList.add("wrong");
+      why.innerHTML = (ok ? "<b>صح، أحسنت.</b> " : "<b>مش هيك — والشرح بيوصلك فورًا:</b> ") +
+        "قيمة الزيادة = 80 × 25٪ = 20 مقعدًا، فالعدد الجديد = 80 + 20 = <b>100 مقعد</b>. " +
+        "هيك كل سؤال من بنك الأسئلة: إجابة وشرحها بنفس اللحظة.";
+      why.classList.add("show");
+    });
+  });
+})();
+</script>
+</body>
+</html>
