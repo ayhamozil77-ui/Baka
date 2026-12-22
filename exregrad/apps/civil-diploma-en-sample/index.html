@@ -1,5 +1,5 @@
-<!DOCTYPE html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>exregrad | Civil Engineering Diploma — 15-Question Sample</title>
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>exregrad | دبلوم هندسة مدنية — عينة 15 سؤالًا</title>
 <style>
 :root{--primary:#0E6B7A;--pdark:#0A4A5E;--plight:#7FC4C9;--ink:#EAF4F6;--muted:#9DB8C0;--bg:#0B1E28;--bg2:#12303F;--card:#14333F;--card2:#183C49;--line:#24505E;--ok:#2FBF7F;--err:#E4574C;--warn:#E8A33D}
 *{box-sizing:border-box;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
@@ -21,7 +21,7 @@ main{max-width:680px;margin:auto;padding:18px 16px 110px}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .chip{background:rgba(127,196,201,.14);border:1px solid var(--line);color:var(--plight);border-radius:99px;padding:4px 12px;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
-.act{border:0;border-radius:20px;padding:18px 14px;text-align:left;cursor:pointer;color:#fff;min-height:104px;transition:transform .15s ease-out}
+.act{border:0;border-radius:20px;padding:18px 14px;text-align:right;cursor:pointer;color:#fff;min-height:104px;transition:transform .15s ease-out}
 .act:active{transform:scale(.98)}
 .act b{display:block;font-size:18px;margin-bottom:2px}
 .act span{font-size:13px;opacity:.9}
@@ -29,7 +29,7 @@ main{max-width:680px;margin:auto;padding:18px 16px 110px}
 .act.study{background:linear-gradient(145deg,#1B4A5A,#12303F);border:1px solid var(--line)}
 h3.sec{font-size:17px;margin:22px 2px 12px}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.tile{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;text-align:left;color:var(--ink);cursor:pointer;min-height:96px;transition:transform .15s ease-out}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;text-align:right;color:var(--ink);cursor:pointer;min-height:96px;transition:transform .15s ease-out}
 .tile:active{transform:scale(.98)}
 .tile b{display:block;font-size:16px}
 .tile .n{color:var(--muted);font-size:13px}
@@ -44,9 +44,9 @@ h3.sec{font-size:17px;margin:22px 2px 12px}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--primary),var(--plight));border-radius:99px;transition:width .22s ease-out}
 .q{font-size:21px;line-height:1.85;font-weight:700;margin:16px 0}
 .q[dir=ltr]{text-align:left}
-.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:var(--bg2);color:var(--ink);border:1.5px solid var(--line);border-radius:16px;margin:10px 0;font-weight:600;font-size:16px;line-height:1.65;padding:14px;min-height:58px;cursor:pointer;transition:transform .13s ease-out,border-color .13s}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:right;background:var(--bg2);color:var(--ink);border:1.5px solid var(--line);border-radius:16px;margin:10px 0;font-weight:600;font-size:16px;line-height:1.65;padding:14px;min-height:58px;cursor:pointer;transition:transform .13s ease-out,border-color .13s}
 .opt:active{transform:scale(.99)}
-.opt[dir=ltr]{text-align:left;flex-direction:row-reverse}
+.opt[dir=ltr]{text-align:left}
 .opt .L{flex:0 0 auto;width:32px;height:32px;border-radius:10px;background:rgba(127,196,201,.16);color:var(--plight);display:flex;align-items:center;justify-content:center;font-weight:800}
 .opt.correct{background:rgba(47,191,127,.16);border-color:var(--ok)}
 .opt.correct .L{background:var(--ok);color:#fff}
@@ -71,7 +71,7 @@ button:disabled{opacity:.35}
 select,input{padding:13px;border-radius:14px;border:1.5px solid var(--line);font-size:16px;width:100%;margin:6px 0;min-height:52px;background:var(--bg2);color:var(--ink)}
 .result{text-align:center}
 .score{font-size:52px;font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums}
-.chartrow{margin:14px 0;text-align:left}
+.chartrow{margin:14px 0;text-align:right}
 .chartrow .lbl{display:flex;justify-content:space-between;font-size:14px;font-weight:700}
 .chartbar{height:15px;background:#0E2833;border-radius:99px;overflow:hidden;margin-top:5px}
 .chartbar i{display:block;height:100%;border-radius:99px;transition:width .5s ease-out}
@@ -92,15 +92,15 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <div id="app"></div>
 </main>
 <nav class="bottom"><div class="in">
-<button data-v="home" onclick="show('home')"><span class="ic">⌂</span>Home</button>
-<button data-v="study" onclick="startStudy()"><span class="ic">▦</span>Study</button>
-<button data-v="exam" onclick="startExam()"><span class="ic">◷</span>Exam</button>
-<button data-v="bank" onclick="show('bank')"><span class="ic">⌕</span>Search</button>
-<button data-v="favs" onclick="showFavs()"><span class="ic">★</span>Favourites</button>
+<button data-v="home" onclick="show('home')"><span class="ic">⌂</span>الرئيسية</button>
+<button data-v="study" onclick="startStudy()"><span class="ic">▦</span>دراسة</button>
+<button data-v="exam" onclick="startExam()"><span class="ic">◷</span>امتحان</button>
+<button data-v="bank" onclick="show('bank')"><span class="ic">⌕</span>بحث</button>
+<button data-v="favs" onclick="showFavs()"><span class="ic">★</span>المفضلة</button>
 </div></nav>
 <script>
 const BANK=[{"id": 1, "cat": "structural", "q": "An interior column supports a 5 m × 4 m tributary area. If the total floor load is 9 kN/m², what load reaches the column from that floor?", "opts": ["90 kN", "45 kN", "180 kN", "360 kN"], "a": 2, "exp": "Tributary load = area × load intensity = (5 × 4) × 9 = 180 kN.", "ref": "Hibbeler — Structural Analysis"}, {"id": 2, "cat": "concrete", "q": "A 150 mm concrete cube fails at 562.5 kN in the press. Its compressive strength is:", "opts": ["15 MPa", "25 MPa", "37.5 MPa", "5.6 MPa"], "a": 1, "exp": "Strength = load/area = 562,500 N / (150 × 150 mm²) = 25 N/mm² = 25 MPa.", "ref": "Neville — Properties of Concrete"}, {"id": 3, "cat": "steel", "q": "For a quick deflection check of a steel beam, what modulus of elasticity E is normally used for structural steel?", "opts": ["20,000 MPa", "25,000 MPa", "2,000,000 MPa", "200,000 MPa"], "a": 3, "exp": "Structural steel has E of about 200 GPa, equal to 200,000 MPa, for practically all common grades.", "ref": "AISC 360; Hibbeler — Mechanics of Materials"}, {"id": 4, "cat": "soil", "q": "In Jordan, what minimum founding depth is commonly used for shallow foundations to stay below erosion and seasonal moisture changes, subject to the soil report?", "opts": ["Always exactly 5 m below ground", "No minimum depth is needed", "At least about 50-80 cm below natural ground level", "About 10 cm below ground"], "a": 2, "exp": "Foundations are normally placed below the zone of seasonal moisture change and erosion, commonly at least about 0.5-0.8 m deep, following the site soil investigation.", "ref": "Jordanian foundation code; Das — Principles of Foundation Engineering"}, {"id": 5, "cat": "roads", "q": "In flexible pavement design, the Structural Number (SN) represents:", "opts": ["Number of lanes", "Total structural capacity from layer thicknesses and coefficients", "Daily truck count", "Road serial number"], "a": 1, "exp": "SN = a1D1 + a2D2m2 + a3D3m3, combining the contribution of each pavement layer.", "ref": "AASHTO — Pavement Design"}, {"id": 6, "cat": "fluids", "q": "A rectangular channel is 2.0 m wide with 1.0 m water depth. Its hydraulic radius R = A/P is:", "opts": ["0.50 m", "0.25 m", "1.00 m", "2.00 m"], "a": 0, "exp": "A = 2.0 m² and wetted perimeter P = 2.0 + 1.0 + 1.0 = 4.0 m, so R = 2/4 = 0.50 m.", "ref": "Chow — Open-Channel Hydraulics"}, {"id": 7, "cat": "hydrology", "q": "For a catchment in one year, rainfall P = 600 mm, evapotranspiration ET = 400 mm and runoff R = 150 mm. Using P = ET + R + ΔS, the change in storage ΔS is:", "opts": ["350 mm", "50 mm", "1,150 mm", "−50 mm"], "a": 1, "exp": "ΔS = P − ET − R = 600 − 400 − 150 = 50 mm increase in soil, groundwater and surface storage.", "ref": "Chow — Applied Hydrology"}, {"id": 8, "cat": "water", "q": "A technician sizing a village water main should base the design discharge on:", "opts": ["Minimum night-time consumption", "Average demand with no factors", "Rainfall in the wettest year", "Peak demand using suitable daily and hourly peaking factors"], "a": 3, "exp": "Networks are sized for peak demand, applying daily (about 1.2–1.5) and hourly (about 1.5–2.5) peaking factors to the average demand.", "ref": "Metcalf & Eddy — Wastewater Engineering"}, {"id": 9, "cat": "survey", "q": "A trapezoidal plot has two parallel sides of 42 m and 28 m, with 20 m between them. What is its area for ordering topsoil?", "opts": ["1,400 m2", "700 m2", "560 m2", "350 m2"], "a": 1, "exp": "Area = (42 + 28)/2 x 20 = 35 x 20 = 700 m2.", "ref": "Ghilani & Wolf - Elementary Surveying"}, {"id": 10, "cat": "materials", "q": "A supervisor estimates an activity at 3 weeks optimistic, 6 weeks most likely and 12 weeks pessimistic. Using PERT, the expected duration is:", "opts": ["5.5 weeks", "7.0 weeks", "6.5 weeks", "6.0 weeks"], "a": 2, "exp": "Expected time = (3 + 4x6 + 12)/6 = 39/6 = 6.5 weeks.", "ref": "PMBOK Guide"}, {"id": 11, "cat": "concrete", "q": "The required development (anchorage) length of a reinforcing bar increases when:", "opts": ["Concrete strength increases", "Bar diameter decreases", "Cover increases", "Steel yield strength fy increases"], "a": 3, "exp": "Stronger steel carries more force that must be transferred to the concrete, so it needs a longer anchorage length.", "ref": "ACI 318 — Chapter 25"}, {"id": 12, "cat": "QUANT", "q": "الجهة المسؤولة حالياً عن إدارة الامتحانات التنافسية للوظائف الحكومية في الأردن هي:", "opts": ["نقابة المهندسين الأردنيين في كل الأحوال", "هيئة الخدمة والإدارة العامة", "وزارة الأشغال العامة", "ديوان المحاسبة"], "a": 1, "exp": "هيئة الخدمة والإدارة العامة (خليفة ديوان الخدمة المدنية) تدير التعيينات والامتحانات التنافسية للقطاع العام الأردني.", "ref": "معرفة عامة — مؤسسات أردنية"}, {"id": 13, "cat": "VERB", "q": "قال صاحب محل: «كل من جرّب منتجنا عاد واشترى منه»، مستنداً إلى سؤال زبائنه الحاليين فقط. ما أبرز خلل في استدلاله؟", "opts": ["المنتج غالي الثمن", "لا يوجد أي خلل", "انحياز العيّنة — لم يُسأل من جرّب المنتج ولم يعد، فالعينة لا تُمثّل كل من جرّبوه", "السؤال كان قصيراً"], "a": 2, "exp": "من لم يعجبهم المنتج غائبون أصلاً عن العينة، فالنتيجة منحازة سلفاً — خطأ شائع في تقييم الأدلة.", "ref": "تفكير نقدي — حجج ومغالطات"}, {"id": 14, "cat": "LOG", "q": "أكمل العلاقة: جناح : طائر :: زعنفة : …", "opts": ["حصان", "نحلة", "أسد", "سمكة"], "a": 3, "exp": "العلاقة: عضو الحركة في الوسط — الجناح للطائر في الهواء والزعنفة للسمكة في الماء.", "ref": "قدرات لفظية — تناظر"}, {"id": 15, "cat": "JORDAN", "q": "The synonym of the word “Happy” is:", "opts": ["Angry", "Sad", "Tired", "Glad"], "a": 3, "exp": "Glad تعني مسروراً وهي مرادفة لـ happy — أما sad فهي ضدّها.", "ref": "English — Vocabulary"}];
-const CATS={"structural": "Structures", "concrete": "Concrete", "steel": "Steel", "soil": "Soil", "roads": "Roads", "fluids": "Fluids", "hydrology": "Hydrology", "water": "Water & Wastewater", "survey": "Surveying", "materials": "Materials", "QUANT": "كفايات كمية", "VERB": "كفايات لفظية", "LOG": "كفايات منطقية", "JORDAN": "كفايات عامة"};
+const CATS={"structural": "إنشاءات", "concrete": "خرسانة", "steel": "حديد", "soil": "تربة وأساسات", "roads": "طرق", "fluids": "موائع", "hydrology": "هيدرولوجيا", "water": "مياه وصرف صحي", "survey": "مساحة", "materials": "مواد", "QUANT": "كفايات كمية", "VERB": "كفايات لفظية", "LOG": "كفايات منطقية", "JORDAN": "كفايات عامة"};
 const APT=new Set(["QUANT","VERB","LOG","JORDAN"]);
 const EXAM_SPEC=11,EXAM_APT=4;
 function loadJSON(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
@@ -147,7 +147,7 @@ function confirmLeaveExam(){if(mode!=='exam')return true;
 const n=Object.keys(answers).length;
 if(!n){clearExamSession();return true}
 saveExamSession();
-return confirm('You have an exam in progress; you answered '+n+' of '+list.length+' questions. Leave the exam now? It stays saved and you can resume from Home, but the clock keeps running.')}
+return confirm('عندك امتحان جارٍ؛ جاوبت '+n+' من '+list.length+' سؤال. تترك الامتحان هسا؟ بيضل محفوظ وبتقدر تكمله من الرئيسية، بس الوقت بيضل ماشي.')}
 function tickTimer(){if(mode!=='exam')return;left=Math.max(0,Math.ceil((deadline-Date.now())/1000));
 const t=document.getElementById('timer');if(t){t.textContent=fmt(left);t.classList.toggle('low',left<=300)}
 if(left<=0)finishExam(true)}
@@ -155,44 +155,44 @@ function startTimer(){stopTimer();timer=setInterval(tickTimer,1000)}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)tickTimer()});
 function setNav(v){view=v;document.querySelectorAll('nav.bottom button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))}
 function show(v){if(!confirmLeaveExam())return;stopTimer();mode=null;if(v==='home')home();if(v==='bank')bankView()}
-function ring(pct){const c=2*Math.PI*52;return `<div class="ring"><svg width="118" height="118"><circle cx="59" cy="59" r="52" fill="none" stroke="#0E2833" stroke-width="11"/><circle cx="59" cy="59" r="52" fill="none" stroke="#7FC4C9" stroke-width="11" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-pct/100)}"/></svg><div class="val"><b>${pct}%</b><span>of the bank</span></div></div>`}
+function ring(pct){const c=2*Math.PI*52;return `<div class="ring"><svg width="118" height="118"><circle cx="59" cy="59" r="52" fill="none" stroke="#0E2833" stroke-width="11"/><circle cx="59" cy="59" r="52" fill="none" stroke="#7FC4C9" stroke-width="11" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-pct/100)}"/></svg><div class="val"><b>${pct}%</b><span>من الأسئلة</span></div></div>`}
 function home(){stopTimer();setNav('home');
 const done=Object.keys(progress.answered).length;
 const correct=Object.values(progress.answered).filter(Boolean).length;
 const acc=done?Math.round(correct/done*100):0;
 const pct=Math.round(done/BANK.length*100);
 const savedExam=mode!=='exam'?readExamSession():null;
-const resumeHtml=savedExam?`<div class="card" style="margin:16px 0"><b>You have an unfinished saved exam</b><p class="muted">You answered ${Object.keys(savedExam.answers).length} of ${savedExam.ids.length} questions; the clock keeps running.</p><button class="btn" style="width:100%" onclick="resumeExam()">Resume Exam</button></div>`:'';
-app.innerHTML=`<section class="hero">${ring(pct)}<div><h2>Ready for the exam?</h2>
-<p>You studied ${done} of ${BANK.length} questions — 350 specialty + 150 aptitude; every question has an explanation and reference.</p>
-<div class="chips"><span class="chip">Accuracy ${acc}%</span><span class="chip">Best exam ${progress.best==null?'—':progress.best+'%'}</span><span class="chip">Exams ${progress.exams||0}</span></div></div></section>
+const resumeHtml=savedExam?`<div class="card" style="margin:16px 0"><b>عندك امتحان محفوظ ما خلصته</b><p class="muted">جاوبت ${Object.keys(savedExam.answers).length} من ${savedExam.ids.length} سؤال؛ والوقت بيضل ماشي.</p><button class="btn" style="width:100%" onclick="resumeExam()">كمّل الامتحان</button></div>`:'';
+app.innerHTML=`<section class="hero">${ring(pct)}<div><h2>جاهز للامتحان؟</h2>
+<p>درست ${done} من ${BANK.length} سؤال — ${BANK.filter(q=>!APT.has(q.cat)).length} تخصص بالإنجليزي + ${BANK.filter(q=>APT.has(q.cat)).length} كفايات بالعربي؛ وكل سؤال إله شرح ومرجع.</p>
+<div class="chips"><span class="chip">دقتك ${acc}%</span><span class="chip">أفضل امتحان ${progress.best==null?'—':progress.best+'%'}</span><span class="chip">امتحانات ${progress.exams||0}</span></div></div></section>
 ${resumeHtml}<div class="actions">
-<button class="act exam" onclick="startExam()"><b>Mock Exam</b><span>60 questions / 60 minutes, timed, with weakness analysis</span></button>
-<button class="act study" onclick="startStudy()"><b>Study with Explanations</b><span>Instant feedback and explanation for every mistake</span></button></div>
-<h3 class="sec">Branches</h3><div class="tiles">
+<button class="act exam" onclick="startExam()"><b>امتحان تجريبي</b><span>${EXAM_SPEC+EXAM_APT} سؤال / ${EXAM_SPEC+EXAM_APT} دقيقة، بتوقيت وتحليل نقاط ضعف</span></button>
+<button class="act study" onclick="startStudy()"><b>دراسة مع الشرح</b><span>تصحيح فوري وشرح لكل خطأ</span></button></div>
+<h3 class="sec">الفروع</h3><div class="tiles">
 ${Object.entries(CATS).map(([k,v])=>{const qs=BANK.filter(q=>q.cat===k);const d=qs.filter(q=>progress.answered[q.id]!==undefined).length;const p=qs.length?Math.round(d/qs.length*100):0;
-return `<button class="tile" onclick="startStudy(decodeURIComponent('${encodeURIComponent(k)}'))"><b>${v}</b><span class="n">${qs.length} questions · studied ${d}</span><div class="mbar"><i style="width:${p}%"></i></div></button>`}).join('')}
+return `<button class="tile" onclick="startStudy(decodeURIComponent('${encodeURIComponent(k)}'))"><b>${v}</b><span class="n">${qs.length} سؤال · درست ${d}</span><div class="mbar"><i style="width:${p}%"></i></div></button>`}).join('')}
 </div>`;window.scrollTo(0,0)}
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function startStudy(cat){if(!confirmLeaveExam())return;stopTimer();mode='study';setNav('study');list=cat?BANK.filter(q=>q.cat===cat):shuffle(BANK);idx=0;answers={};renderQ()}
 function startExam(){if(mode==='exam'){renderQ();return}
 const saved=readExamSession();
-if(saved&&Object.keys(saved.answers).length&&!confirm('You have a saved exam; you answered '+Object.keys(saved.answers).length+' of '+saved.ids.length+' questions. Starting a new exam will delete the saved exam. Continue?')){resumeExam();return}
-clearExamSession();stopTimer();mode='exam';setNav('exam');const spec=shuffle(BANK.filter(q=>!APT.has(q.cat))).slice(0,EXAM_SPEC),gen=shuffle(BANK.filter(q=>APT.has(q.cat))).slice(0,EXAM_APT);list=shuffle([...spec,...gen]);idx=0;answers={};deadline=Date.now()+3600e3;left=3600;
+if(saved&&Object.keys(saved.answers).length&&!confirm('عندك امتحان محفوظ؛ جاوبت '+Object.keys(saved.answers).length+' من '+saved.ids.length+' سؤال. بدء امتحان جديد بيحذف المحفوظ. تكمل؟')){resumeExam();return}
+clearExamSession();stopTimer();mode='exam';setNav('exam');const spec=shuffle(BANK.filter(q=>!APT.has(q.cat))).slice(0,EXAM_SPEC),gen=shuffle(BANK.filter(q=>APT.has(q.cat))).slice(0,EXAM_APT);list=shuffle([...spec,...gen]);idx=0;answers={};deadline=Date.now()+(EXAM_SPEC+EXAM_APT)*60e3;left=(EXAM_SPEC+EXAM_APT)*60;
 saveExamSession();startTimer();renderQ()}
 function renderQ(){const q=list[idx];const answered=answers[q.id]!==undefined;const answeredCount=Object.keys(answers).length;
-app.innerHTML=`<div class="card"><div class="meta"><span class="pill">${mode==='exam'?'Mock Exam':'Study'} · ${idx+1}/${list.length}</span><span>${CATS[q.cat]}</span>${mode==='exam'?`<span class="timer${left<=300?' low':''}" id="timer" role="timer" aria-live="off" aria-label="Time remaining">${fmt(left)}</span>`:''}</div>
-<div class="bar" role="progressbar" aria-label="Progress ${mode==='exam'?'Exam':'Study'}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round((mode==='exam'?answeredCount:idx+1)/list.length*100)}"><i style="width:${Math.round((mode==='exam'?answeredCount:idx+1)/list.length*100)}%"></i></div>
-${mode==='exam'?`<p class="muted" style="margin:4px 0 0">You answered ${answeredCount} of ${list.length}</p>`:''}
+app.innerHTML=`<div class="card"><div class="meta"><span class="pill">${mode==='exam'?'امتحان تجريبي':'دراسة'} · ${idx+1}/${list.length}</span><span>${CATS[q.cat]}</span>${mode==='exam'?`<span class="timer${left<=300?' low':''}" id="timer" role="timer" aria-live="off" aria-label="الوقت المتبقي">${fmt(left)}</span>`:''}</div>
+<div class="bar" role="progressbar" aria-label="التقدم ${mode==='exam'?'امتحان':'دراسة'}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round((mode==='exam'?answeredCount:idx+1)/list.length*100)}"><i style="width:${Math.round((mode==='exam'?answeredCount:idx+1)/list.length*100)}%"></i></div>
+${mode==='exam'?`<p class="muted" style="margin:4px 0 0">جاوبت ${answeredCount} من ${list.length}</p>`:''}
 <div class="q" dir="${dirOf(q)}">${esc(q.q)}</div>
 ${q.opts.map((o,i)=>{let cls='opt';if(mode==='study'&&answered){if(i===q.a)cls+=' correct';else if(i===answers[q.id])cls+=' wrong'}if(mode==='exam'&&answers[q.id]===i)cls+=' picked';
 return `<button class="${cls}" dir="${dirFor(o,dirOf(q))}" aria-pressed="${answers[q.id]===i}" onclick="pick(${i})"><span class="L">${'ABCD'[i]}</span><span>${esc(o)}</span></button>`}).join('')}
-${mode==='study'&&answered?`<div class="exp" dir="${dirFor(q.exp,dirOf(q))}"><b>${answers[q.id]===q.a?'Correct answer':'Wrong answer — explanation'}</b><br>${esc(q.exp)}<br><span class="ref">Reference: ${esc(q.ref)}</span></div>`:''}
-<div class="iconrow"><button class="ghost" onclick="toggleFav(${q.id})">${favs.has(q.id)?'★ In favourites':'☆ Add to favourites'}</button><button class="ghost" onclick="copyQ(${q.id})">Copy question</button></div>
-<div class="row"><button class="ghost" onclick="nav(-1)" ${idx===0?'disabled':''}>Previous</button>
-${mode==='exam'?`<button class="btn" onclick="finishExam()">Finish & Submit</button>`:''}
-<button class="btn" onclick="nav(1)" ${idx===list.length-1?'disabled':''}>Next</button></div>
-${mode==='exam'?`<div class="dots">${list.map((x,i)=>`<button class="dot${answers[x.id]!==undefined?' answered':''}${i===idx?' current':''}" aria-label="Question ${i+1}, ${answers[x.id]!==undefined?'answered':'unanswered'}${i===idx?', current':''}"${i===idx?' aria-current="true"':''} onclick="jump(${i})">${i+1}</button>`).join('')}</div>`:''}
+${mode==='study'&&answered?`<div class="exp" dir="${dirFor(q.exp,dirOf(q))}"><b>${answers[q.id]===q.a?'إجابة صحيحة':'إجابة خاطئة — الشرح'}</b><br>${esc(q.exp)}<br><span class="ref">المرجع: ${esc(q.ref)}</span></div>`:''}
+<div class="iconrow"><button class="ghost" onclick="toggleFav(${q.id})">${favs.has(q.id)?'★ بالمفضلة':'☆ ضيف للمفضلة'}</button><button class="ghost" onclick="copyQ(${q.id})">انسخ السؤال</button></div>
+<div class="row"><button class="ghost" onclick="nav(-1)" ${idx===0?'disabled':''}>السابق</button>
+${mode==='exam'?`<button class="btn" onclick="finishExam()">إنهاء وتسليم</button>`:''}
+<button class="btn" onclick="nav(1)" ${idx===list.length-1?'disabled':''}>التالي</button></div>
+${mode==='exam'?`<div class="dots">${list.map((x,i)=>`<button class="dot${answers[x.id]!==undefined?' answered':''}${i===idx?' current':''}" aria-label="سؤال ${i+1}، ${answers[x.id]!==undefined?'مجاب':'غير مجاب'}${i===idx?'، الحالي':''}"${i===idx?' aria-current="true"':''} onclick="jump(${i})">${i+1}</button>`).join('')}</div>`:''}
 </div>`;window.scrollTo(0,0)}
 function pick(i){const q=list[idx];if(mode==='study'&&answers[q.id]!==undefined)return;answers[q.id]=i;
 if(mode==='study'){progress.answered[q.id]=(i===q.a);saveProgress()}if(mode==='exam')saveExamSession();renderQ()}
@@ -200,10 +200,10 @@ function nav(d){idx=Math.min(list.length-1,Math.max(0,idx+d));if(mode==='exam')s
 function jump(i){idx=Math.min(list.length-1,Math.max(0,i));if(mode==='exam')saveExamSession();renderQ()}
 function toggleFav(id){favs.has(id)?favs.delete(id):favs.add(id);saveFavs();if(view==='favs')showFavs();else renderQ()}
 function copyQ(id){const q=BANK.find(x=>x.id===id);const t=q.q+'\n'+q.opts.map((o,i)=>'ABCD'[i]+'. '+o).join('\n');
-if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>alert('Question copied')).catch(()=>alert('Automatic copy failed. Copy the text manually:\n\n'+t))}else{alert(t)}}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>alert('اننسخ السؤال')).catch(()=>alert('فشل النسخ التلقائي. انسخ النص يدويًا:\n\n'+t))}else{alert(t)}}
 function finishExam(auto){if(mode!=='exam'||!list.length)return;
 const answeredN=Object.keys(answers).length;
-if(!auto&&!confirm('You answered '+answeredN+' of '+list.length+' questions; remaining '+(list.length-answeredN)+' unanswered (counted wrong). Finish and submit the exam?'))return;
+if(!auto&&!confirm('جاوبت '+answeredN+' من '+list.length+' سؤال؛ وبقي '+(list.length-answeredN)+' بلا إجابة (بينحسبوا خطأ). تنهي وتسلم الامتحان؟'))return;
 mode='result';stopTimer();clearExamSession();let score=0;const byCat={};
 Object.keys(CATS).forEach(k=>byCat[k]={ok:0,tot:0});
 list.forEach(q=>{byCat[q.cat]=byCat[q.cat]||{ok:0,tot:0};byCat[q.cat].tot++;
@@ -218,29 +218,29 @@ const pool=eligible.length?eligible:tested;
 const minPct=pool.length?Math.min(...pool.map(([,v])=>Math.round(v.ok/v.tot*100))):0;
 const weakest=pool.filter(([,v])=>Math.round(v.ok/v.tot*100)===minPct);
 const smallSample=weakest.some(([,v])=>v.tot<5)||!eligible.length;
-const weakNames=weakest.map(([k])=>CATS[k]).join(', ');
+const weakNames=weakest.map(([k])=>CATS[k]).join('، ');
 const barColor=p=>p>=70?'var(--ok)':p>=40?'var(--warn)':'var(--err)';
-app.innerHTML=`<div class="card result"><div class="muted">Your Result</div><div class="score">${score} / ${list.length}</div><p class="muted">${pct}% — ${weakest.length>1?'Weakest branches (tie):':'Weakest branch:'} <b style="color:var(--ink)">${weakNames}</b> — focus your study on it.${smallSample?'<br>Note: some branches have a small sample in this exam, so the weakness analysis is approximate.':''}</p>
-<h3 class="sec" style="text-align:left">Weakness analysis by branch</h3>
+app.innerHTML=`<div class="card result"><div class="muted">نتيجتك</div><div class="score">${score} / ${list.length}</div><p class="muted">${pct}% — ${weakest.length>1?'أضعف الفروع (تعادل):':'أضعف فرع:'} <b style="color:var(--ink)">${weakNames}</b> — ركّز دراستك عليه.${smallSample?'<br>ملاحظة: بعض الفروع عينتها صغيرة بهالامتحان، فتحليل الضعف تقريبي.':''}</p>
+<h3 class="sec" style="text-align:right">تحليل نقاط الضعف حسب الفرع</h3>
 ${tested.map(([k,v])=>{const p=Math.round(v.ok/v.tot*100);return `<div class="chartrow"><div class="lbl"><span>${CATS[k]}</span><span>${v.ok}/${v.tot} — ${p}%</span></div><div class="chartbar"><i style="width:${p}%;background:${barColor(p)}"></i></div></div>`}).join('')}
-${untested.map(([k])=>`<div class="chartrow"><div class="lbl"><span>${CATS[k]}</span><span>Not tested in this exam</span></div><div class="chartbar"><i style="width:0%"></i></div></div>`).join('')}
-<div class="row"><button class="btn" onclick="startStudy(decodeURIComponent('${encodeURIComponent(weakest[0][0])}'))">${weakest.length>1?'Study one of the weakest branches':'Study the weakest branch'}</button><button class="ghost" onclick="reviewExam()">Review Answers</button><button class="btn" onclick="startExam()">New Exam</button></div></div>`;
+${untested.map(([k])=>`<div class="chartrow"><div class="lbl"><span>${CATS[k]}</span><span>ما انفحص بهالامتحان</span></div><div class="chartbar"><i style="width:0%"></i></div></div>`).join('')}
+<div class="row"><button class="btn" onclick="startStudy(decodeURIComponent('${encodeURIComponent(weakest[0][0])}'))">${weakest.length>1?'ادرس واحد من أضعف الفروع':'ادرس أضعف فرع'}</button><button class="ghost" onclick="reviewExam()">راجع الإجابات</button><button class="btn" onclick="startExam()">امتحان جديد</button></div></div>`;
 window.scrollTo(0,0)}
 function reviewExam(){mode='study';setNav('study');idx=0;renderQ()}
 function normAr(t){return String(t).toLowerCase().replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[إأآ]/g,'ا').replace(/ؤ/g,'و').replace(/ئ/g,'ي')}
-function bankView(){stopTimer();setNav('bank');searchLimit=100;app.innerHTML=`<div class="card"><h3 class="sec" style="margin-top:0">Search & Filter</h3>
-<select id="fcat" aria-label="Filter by branch" onchange="doSearch(true)"><option value="">All branches</option>${Object.entries(CATS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select>
-<input id="fq" type="search" aria-label="Search questions, options and explanations" placeholder="Search the question, options or explanation..." oninput="doSearch(true)"><div id="res"></div></div>`;doSearch()}
+function bankView(){stopTimer();setNav('bank');searchLimit=100;app.innerHTML=`<div class="card"><h3 class="sec" style="margin-top:0">بحث وتصفية</h3>
+<select id="fcat" aria-label="صفّي حسب الفرع" onchange="doSearch(true)"><option value="">كل الفروع</option>${Object.entries(CATS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select>
+<input id="fq" type="search" aria-label="ابحث بالأسئلة والخيارات والشرح" placeholder="ابحث بالسؤال أو الخيارات أو الشرح..." oninput="doSearch(true)"><div id="res"></div></div>`;doSearch()}
 function doSearch(reset){if(reset)searchLimit=100;
 const c=document.getElementById('fcat').value,t=normAr(document.getElementById('fq').value.trim());
 const r=BANK.filter(q=>{if(c&&q.cat!==c)return false;if(!t)return true;
 if(!q._s)q._s=normAr(q.q+' '+q.opts.join(' ')+' '+q.exp+' '+q.ref+' #'+q.id);
 return q._s.includes(t)});
 const shown=r.slice(0,searchLimit);
-document.getElementById('res').innerHTML=`<p class="muted">Showing ${shown.length} of ${r.length} questions</p>`+shown.map(q=>`<div class="item"><span class="pill">${CATS[q.cat]} · #${q.id}</span><div dir="${dirOf(q)}" style="margin-top:8px">${esc(q.q)}</div><div class="row"><button class="btn" onclick="openQ(${q.id})">Open in Study</button><button class="ghost" onclick="copyQ(${q.id})">Copy</button></div></div>`).join('')
-+(r.length>shown.length?`<button class="btn" style="width:100%" onclick="searchLimit+=100;doSearch()">Show more (${r.length-shown.length} remaining)</button>`:'')}
+document.getElementById('res').innerHTML=`<p class="muted">بيعرض ${shown.length} من ${r.length} سؤال</p>`+shown.map(q=>`<div class="item"><span class="pill">${CATS[q.cat]} · #${q.id}</span><div dir="${dirOf(q)}" style="margin-top:8px">${esc(q.q)}</div><div class="row"><button class="btn" onclick="openQ(${q.id})">افتح بالدراسة</button><button class="ghost" onclick="copyQ(${q.id})">انسخ</button></div></div>`).join('')
++(r.length>shown.length?`<button class="btn" style="width:100%" onclick="searchLimit+=100;doSearch()">اعرض المزيد (بقي ${r.length-shown.length})</button>`:'')}
 function openQ(id){if(!confirmLeaveExam())return;stopTimer();mode='study';setNav('study');list=[BANK.find(q=>q.id===id)];idx=0;answers={};renderQ()}
 function showFavs(){if(!confirmLeaveExam())return;stopTimer();mode=null;setNav('favs');const r=BANK.filter(q=>favs.has(q.id));
-app.innerHTML=`<h3 class="sec">Favourites (${r.length})</h3>${r.length?r.map(q=>`<div class="item"><span class="pill">${CATS[q.cat]}</span><div dir="${dirOf(q)}" style="margin-top:8px">${esc(q.q)}</div><div class="row"><button class="btn" onclick="openQ(${q.id})">Open</button><button class="ghost" onclick="copyQ(${q.id})">Copy</button><button class="ghost" onclick="toggleFav(${q.id})">Remove</button></div></div>`).join(''):'<div class="card"><p class="muted">No favourite questions yet. Tap ☆ on any question.</p></div>'}`}
+app.innerHTML=`<h3 class="sec">المفضلة (${r.length})</h3>${r.length?r.map(q=>`<div class="item"><span class="pill">${CATS[q.cat]}</span><div dir="${dirOf(q)}" style="margin-top:8px">${esc(q.q)}</div><div class="row"><button class="btn" onclick="openQ(${q.id})">افتح</button><button class="ghost" onclick="copyQ(${q.id})">انسخ</button><button class="ghost" onclick="toggleFav(${q.id})">احذف</button></div></div>`).join(''):'<div class="card"><p class="muted">لسا ما في أسئلة مفضلة. اضغط ☆ على أي سؤال.</p></div>'}`}
 if(!restoreExamSession())home();
 </script></body></html>
