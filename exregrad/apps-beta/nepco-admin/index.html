@@ -82,7 +82,7 @@ h1{font-size:clamp(26px,6.4vw,38px);font-weight:700;line-height:1.45;margin:8px 
 .card{background:var(--card);border:1px solid var(--line2);border-radius:var(--r-card);padding:24px;margin-top:16px}
 .card h2{font-size:19px;font-weight:700;margin-bottom:8px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.chip{font-size:13px;font-weight:500;color:var(--muted);border:1px solid var(--line2);border-radius:var(--r-pill);padding:5px 13px}
+.chip{font:inherit;cursor:pointer;text-align:right;display:inline-flex;align-items:center;gap:8px;background:rgba(201,162,39,.08)}button.chip:hover,button.chip:focus-visible{border-color:var(--gold,#c9a227);color:var(--text,#fff);outline:none}.chip .cat-count{font-size:11px;font-weight:700;color:#07111f;background:var(--gold,#c9a227);border-radius:999px;padding:2px 8px;white-space:nowrap}.chip .cat-state{font-size:11px;opacity:.85;white-space:nowrap}.backrow{display:flex;justify-content:space-between;gap:10px;margin-bottom:10px}.backbtn{font:inherit;cursor:pointer}.chip{font-size:13px;font-weight:500;color:var(--muted);border:1px solid var(--line2);border-radius:var(--r-pill);padding:5px 13px}
 .note{margin-top:16px;padding-top:16px;border-top:1px solid var(--line2);font-size:14px;color:var(--faint)}
 .note a{color:var(--gold2);font-weight:600;text-decoration:none}
 
@@ -249,13 +249,14 @@ nav svg{width:18px;height:18px}
  </div>
 
  <div class="card">
-  <h2>محاور العينة</h2>
+  <h2>محاور العينة — اضغط أي محور لدراسة أسئلته</h2>
   <div class="chips" id="cats"></div>
   <p class="note">تدريب غير رسمي، وليس أسئلة الامتحان الرسمية. للاستفسار واتساب <a href="https://wa.me/962780380449">0780380449</a></p>
  </div>
 </section>
 
 <section id="quiz" class="hidden">
+ <div class="backrow"><button class="pill save backbtn" onclick="goHome()" aria-label="رجوع إلى محاور التطبيق">← رجوع للمحاور</button><button class="pill save backbtn" id="restartBtn" onclick="restartFromFirst()" aria-label="بدء الدراسة من الأول">بدء من الأول</button></div>
  <div class="qhead">
   <span class="pill" id="pos"></span>
   <span class="pill timer" id="timer"></span>
@@ -280,7 +281,7 @@ nav svg{width:18px;height:18px}
   <div id="weak"></div>
  </div>
  <div style="display:grid;gap:12px;margin-top:16px">
-  <button class="btn btn-primary" onclick="startStudy()">إعادة الدراسة</button>
+  <button class="btn btn-primary" onclick="restartStudy()">إعادة الدراسة</button>
   <button class="btn btn-ghost" onclick="goHome()">الرئيسية</button>
  </div>
 </section>
@@ -301,9 +302,15 @@ nav svg{width:18px;height:18px}
 <script type="module">
 const QS=[{"a": 0, "cat": "المراسلات والأرشفة", "exp": "التسجيل الوارد برقم وتاريخ يثبت الاستلام ويبدأ تتبع المعاملة وموعد الرد، ثم تحال لصاحب الاختصاص.", "id": 1, "opts": ["تسجيله واردًا برقم وتاريخ وإحالته للجهة المختصة", "حفظه في درج المكتب حتى يتوفر وقت للرد عليه بشكل كامل", "تصويره وإرساله لجميع الموظفين دون تسجيل رسمي عند الحاجة", "الرد عليه شفهيًا ثم تسجيله بعد إتمام المعاملة دون متابعة"], "q": "وصل كتاب رسمي من جهة خارجية يحتاج ردًا خلال مدة محددة. أول إجراء إداري صحيح هو:", "ref": "إدارة المراسلات — تنظيم الصادر والوارد وتتبع المعاملات"}, {"a": 1, "cat": "المراسلات والأرشفة", "exp": "التصنيف يرتب الوثائق في مجموعات موضوعية، والأرشفة تحفظها بنظام يضمن سلامتها واسترجاعها عند الحاجة.", "id": 2, "opts": ["الأرشفة إتلاف للوثائق والتصنيف نقلها بين المكاتب المختلفة", "التصنيف تجميع وفق موضوع والأرشفة حفظ منظم يسهل الاسترجاع", "لا فرق بينهما فالمصطلحان يعنيان الشيء نفسه تمامًا في العمل", "التصنيف إلكتروني فقط والأرشفة ورقية فقط في جميع المؤسسات"], "q": "ما الفرق الجوهري بين الأرشفة والتصنيف في حفظ الملفات؟", "ref": "الأرشفة الإدارية — التصنيف والحفظ والاسترجاع"}, {"a": 2, "cat": "التنسيق والمتابعة", "exp": "المحضر الفعال يوثق القرار والمهمة وصاحبها وموعدها، ليكون أساسًا للمتابعة والمساءلة.", "id": 3, "opts": ["أسماء الحضور فقط دون أي قرارات أو مهام لاحقة للمتابعة", "انطباعات عامة عن أجواء الاجتماع وروح الفريق في كل مرة", "القرارات والمهام والمسؤول عن كل مهمة وموعد إنجازها", "نسخ كاملة من جميع الكتب الرسمية السابقة المتعلقة بالموضوع"], "q": "بعد اجتماع تنسيقي بين دوائر فنية ومالية وقانونية، أهم ما يجب أن يتضمنه المحضر هو:", "ref": "تنسيق العمليات — محاضر الاجتماعات ومتابعة القرارات"}, {"a": 3, "cat": "التنسيق والمتابعة", "exp": "المتابعة الموثقة ثم التصعيد المنظم يحفظ حق المعاملة ويوضح التأخير وأثره دون فوضى.", "id": 4, "opts": ["الانتظار بصمت حتى تنجزها الدائرة الأخرى من تلقاء نفسها", "إلغاء المعاملة وإبلاغ صاحبها بعدم إمكان إتمامها نهائيًا", "إرسال نسخ جديدة منها كل يوم دون إشارة للنسخ السابقة", "متابعة موثقة ثم تصعيد للمسؤول مع بيان الأثر والموعد"], "q": "معاملة متعثرة لدى دائرة أخرى وتجاوزت الموعد المتفق عليه. التصرف الإداري الأنسب:", "ref": "متابعة المعاملات — التصعيد الإداري الموثق"}, {"a": 0, "cat": "التقارير والبيانات", "exp": "تدقيق البيانات يقتضي تتبع مصدر الفرق وتصحيحه، لا تجميل النتيجة أو إخفاء الجدول.", "id": 5, "opts": ["مراجعة الأجزاء والمصدر وتصحيح الخطأ قبل الاعتماد", "اعتماد التقرير كما هو لأن الفرق غالبًا بسيط ولا يؤثر", "تعديل المجموع يدويًا ليتطابق دون مراجعة الأجزاء أصلًا", "حذف الجدول من التقرير حتى لا يلاحظ أحد الفرق فيه"], "q": "قبل اعتماد تقرير دوري، وجدت اختلافًا بين مجموع الجدول ومجموع أجزائه. الإجراء الصحيح:", "ref": "إعداد التقارير — تدقيق البيانات وجودتها"}, {"a": 1, "cat": "التقارير والبيانات", "exp": "متوسط زمن الإنجاز يقيس السرعة مباشرة وقابل للمقارنة شهرًا بعد شهر.", "id": 6, "opts": ["عدد الموظفين الحاضرين في أول يوم من كل شهر دون استثناء", "متوسط عدد أيام إنجاز المعاملة من الاستلام للإغلاق", "عدد الصفحات المطبوعة في الدائرة خلال الشهر كله دون تأخير", "مساحة مكاتب الدائرة مقارنة ببقية الدوائر الأخرى في الوقت الحالي"], "q": "أي مؤشر يفيد أكثر في متابعة سرعة إنجاز المعاملات شهريًا؟", "ref": "مؤشرات الأداء الإداري — زمن إنجاز المعاملات"}, {"a": 2, "cat": "الموارد البشرية واللوازم", "exp": "اكتمال النموذج والتحقق من الرصيد شرطان قبل الاعتماد حتى لا تنشأ مخالفة أو نزاع.", "id": 7, "opts": ["اعتماده فورًا لأن الموظف يحتاج الإجازة بشكل عاجل جدًا", "حفظه في الملف دون أي إجراء أو إبلاغ للموظف المعني", "إعادته لاستكمال التوقيع والتحقق من الرصيد قبل الاعتماد", "منح الإجازة شفهيًا وتأجيل استكمال الورق لما بعد العودة"], "q": "طلب إجازة وصل دون توقيع المسؤول المباشر ودون رصيد محدّث. الإجراء الصحيح:", "ref": "شؤون الموظفين — تدقيق نماذج الإجازات"}, {"a": 3, "cat": "الموارد البشرية واللوازم", "exp": "سجل العهدة والتوقيع يثبتان المسؤولية عن الأصل عند الجرد أو النقل أو الإخلاء.", "id": 8, "opts": ["وضعها في المخزن دون تسجيل حتى يتم طلبها لاحقًا", "إبلاغ الزملاء شفهيًا بأنها أصبحت بعهدة الموظف", "تصويرها فقط والاحتفاظ بالصورة في هاتف الموظف", "تسجيلها باسمه في سجل العهد مع التوقيع بالاستلام"], "q": "عند استلام لوازم جديدة بعهدة موظف، التوثيق الأهم هو:", "ref": "إدارة اللوازم — العهد وسجلات الاستلام"}, {"a": 0, "cat": "الحوكمة والامتثال", "exp": "السرية تعني الاستخدام لغرض العمل فقط وبقدر الصلاحية، دون نسخ أو مشاركة غير مصرح بها.", "id": 9, "opts": ["حفظها واستخدامها فقط لغرض العمل وبحدود الصلاحية", "مشاركتها مع زميل تثق به خارج نطاق العمل الرسمي المعتمد", "إرسالها لبريدك الشخصي لإنجاز العمل من المنزل عند الحاجة", "الاحتفاظ بنسخة احتياطية منها على جهازك الخاص دون متابعة"], "q": "اطلعت بحكم عملك على بيانات سرية لموظفين. التصرف الصحيح:", "ref": "الحوكمة — سرية المعلومات وصلاحيات الاطلاع"}, {"a": 1, "cat": "الحوكمة والامتثال", "exp": "السلامة أولًا: تأمين المكان وإبلاغ المختصين، ولا يعالج الخطر الكهربائي إلا مؤهل ومصرح له.", "id": 10, "opts": ["محاولة إصلاح السلك المكشوف بنفسك بسرعة قبل أن يراه أحد", "إبعاد الناس وإبلاغ السلامة والصيانة المختصة فورًا بالمكان", "تجاهله ما دام بعيدًا عن مكتبك ولا يعيق مرورك اليومي", "تغطيته بقطعة قماش ومتابعة عملك بشكل طبيعي كالمعتاد"], "q": "لاحظت سلكًا مكشوفًا قرب مكتبك في منشأة كهربائية. أول تصرف:", "ref": "السلامة المهنية — الإبلاغ عن المخاطر الكهربائية"}, {"a": 2, "cat": "التنسيق والمتابعة", "exp": "التعميم لا يحقق غايته بالإرسال فقط، بل بوصوله للمعنيين وتطبيقه ومتابعة الالتزام به.", "id": 11, "opts": ["الاستمرار بالنموذج القديم حتى تنفد نسخه المطبوعة كلها", "حفظ التعميم في الملف دون إطلاع أي موظف عليه إطلاقًا", "إبلاغ المعنيين والتأكد من استخدام النموذج الجديد فعليًا", "تطبيق التعميم على طلبات قسمه فقط دون بقية الأقسام المعنية"], "q": "عمّمت الإدارة تعميمًا جديدًا يغيّر نموذج طلب الشراء. دور الإداري المنسق:", "ref": "التعاميم الإدارية — الإبلاغ ومتابعة التطبيق"}, {"a": 3, "cat": "قدرات كمية", "exp": "45 ÷ 60 = 0.75 أي 75%.", "id": 12, "opts": ["65%", "70%", "80%", "75%"], "q": "أنجزت دائرة 45 معاملة من أصل 60. نسبة الإنجاز هي:", "ref": "قدرات كمية — النسب المئوية"}, {"a": 0, "cat": "قدرات لفظية", "exp": "الأرشيف مكان حفظ الوثائق، والمكتبة مكان حفظ الكتب؛ علاقة مكان ومحتواه.", "id": 13, "opts": ["مكتبة وكتاب", "قلم وورقة", "اجتماع ومحضر", "موظف وإجازة"], "q": "العلاقة بين «أرشيف» و«وثيقة» تشبه العلاقة بين:", "ref": "قدرات لفظية — التناظر اللفظي"}, {"a": 1, "cat": "قدرات منطقية", "exp": "المقدمتان لا تفرضان أن بعض الصادرة عاجل ولا تنفيانه؛ فالعاجلة المسجلة قد تكون من الصادرة أو من غيرها، وبقية الخيارات تدعي حتمية غير ثابتة.", "id": 14, "opts": ["كل الكتب العاجلة صادرة حتمًا عن الدائرة نفسها دائمًا", "قد يكون بعض الكتب الصادرة عاجلًا دون أن يلزم ذلك", "لا يمكن أن يكون أي كتاب صادر عاجلًا في أي حال", "كل الكتب المسجلة صادرة حتمًا عن الدائرة نفسها دائمًا"], "q": "كل الكتب الصادرة مسجلة، وبعض المسجلة عاجلة. أي نتيجة تلزم؟", "ref": "قدرات منطقية — الاستنتاج من المقدمات"}, {"a": 2, "cat": "كفايات سلوكية", "exp": "الاستماع والوضوح والموعد الواقعي والمتابعة تحفظ الثقة دون وعود لا تملكها.", "id": 15, "opts": ["مقاطعته وطلب أن يهدأ قبل سماع أي كلمة منه إطلاقًا", "وعده بإنجاز فوري رغم أنك لا تملك قرار الإنجاز أصلًا", "الاستماع وشرح الوضع والموعد الواقعي ومتابعة معاملته", "تحويله لدائرة أخرى حتى لو كانت معاملته عندك بالكامل"], "q": "مراجع غاضب بسبب تأخر معاملته. أفضل تعامل مهني:", "ref": "الكفايات السلوكية — خدمة المراجعين وإدارة المواقف"}];
 const CATS=["المراسلات والأرشفة", "كفايات سلوكية", "التنسيق والمتابعة", "الحوكمة والامتثال", "الموارد البشرية واللوازم", "قدرات منطقية", "قدرات كمية", "التقارير والبيانات", "قدرات لفظية"];
-let mode='study',idx=0,answers={},timer=null,left=0;
+let mode='study',idx=0,answers={},timer=null,left=0,list=QS,currentCat=null;
 const $=id=>document.getElementById(id);
-$('cats').innerHTML=CATS.map(c=>'<span class="chip">'+c+'</span>').join('');
+function renderCats(){const box=$('cats');box.innerHTML='';CATS.forEach(c=>{const qs=QS.filter(q=>q.cat===c);const done=qs.filter(q=>answers[q.id]!==undefined).length;const b=document.createElement('button');b.type='button';b.className='chip';b.setAttribute('aria-label','دراسة أسئلة محور '+c+'، '+qs.length+' سؤال');const name=document.createElement('span');name.textContent=c;const count=document.createElement('span');count.className='cat-count';count.textContent=qs.length+' سؤال';const state=document.createElement('span');state.className='cat-state';state.textContent=done?('حللت '+done+' من '+qs.length):'اضغط للدراسة';b.append(name,count,state);b.onclick=()=>startCatStudy(c);box.append(b)})}
+renderCats();
+function posKey(cat){return 'exregrad-pos-nepco-admin-beta-'+(cat||'__all')}
+function savePos(){if(mode!=='study')return;try{localStorage.setItem(posKey(currentCat),JSON.stringify({idx,answers}))}catch(e){}}
+function loadPos(cat){try{const d=JSON.parse(localStorage.getItem(posKey(cat))||'null');if(d&&Number.isInteger(d.idx))return d}catch(e){}return null}
+function clearPos(cat){try{localStorage.removeItem(posKey(cat))}catch(e){}}
+window.restartFromFirst=()=>{clearPos(currentCat);idx=0;answers={};savePos();render()};
 function count(el,to){const s=performance.now();const f=t=>{const p=Math.min(1,(t-s)/900);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
 count($('n1'),15);count($('n2'),60);count($('n3'),60);
 try{const {animate}=await import('https://cdn.jsdelivr.net/npm/motion@12/+esm');
@@ -312,40 +319,42 @@ try{const {animate}=await import('https://cdn.jsdelivr.net/npm/motion@12/+esm');
 try{await import('https://esm.sh/number-flow')}catch(e){}
 function setNav(k){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.nav===k))}
 function show(id,nav){['home','quiz','result','list'].forEach(x=>$(x).classList.toggle('hidden',x!==id));setNav(nav||'home');window.scrollTo({top:0,behavior:'smooth'})}
-window.goHome=()=>{clearInterval(timer);show('home','home')};
-window.startStudy=()=>{mode='study';$('quiz').dataset.mode='study';idx=0;answers={};clearInterval(timer);$('timer').textContent='وضع الدراسة';show('quiz','study');render()};
-window.startExam=()=>{mode='exam';$('quiz').dataset.mode='exam';idx=0;answers={};left=15*60;show('quiz','exam');render();clearInterval(timer);
+window.goHome=()=>{clearInterval(timer);renderCats();show('home','home')};
+window.startStudy=()=>{mode='study';currentCat=null;list=QS;$('quiz').dataset.mode='study';const saved=loadPos(null);idx=saved?Math.min(saved.idx,list.length-1):0;answers=saved?(saved.answers||{}):{};clearInterval(timer);$('timer').textContent='وضع الدراسة — كل الأسئلة';show('quiz','study');render()};
+window.startCatStudy=c=>{const qs=QS.filter(q=>q.cat===c);if(!qs.length)return;mode='study';currentCat=c;list=qs;$('quiz').dataset.mode='study';const saved=loadPos(c);idx=saved?Math.min(saved.idx,list.length-1):0;answers=saved?(saved.answers||{}):{};clearInterval(timer);$('timer').textContent='دراسة محور: '+c;show('quiz','study');render()};
+window.restartStudy=()=>{clearPos(currentCat);if(currentCat)startCatStudy(currentCat);else startStudy()};
+window.startExam=()=>{mode='exam';currentCat=null;list=QS;$('quiz').dataset.mode='exam';idx=0;answers={};left=15*60;show('quiz','exam');render();clearInterval(timer);
  timer=setInterval(()=>{left--;const m=String(Math.floor(left/60)).padStart(2,'0'),s=String(left%60).padStart(2,'0');
  $('timer').textContent=m+':'+s;if(left<=0)finish()},1000);$('timer').textContent='15:00'};
 function favs(){try{return JSON.parse(localStorage.getItem('exregrad-beta-favs')||'[]')}catch(e){return[]}}
-window.toggleFav=()=>{let f=favs();const id=QS[idx].id;f=f.includes(id)?f.filter(x=>x!==id):[...f,id];
+window.toggleFav=()=>{let f=favs();const id=list[idx].id;f=f.includes(id)?f.filter(x=>x!==id):[...f,id];
  localStorage.setItem('exregrad-beta-favs',JSON.stringify(f));renderFav()};
-function renderFav(){const on=favs().includes(QS[idx].id);$('favBtn').classList.toggle('on',on);
+function renderFav(){const on=favs().includes(list[idx].id);$('favBtn').classList.toggle('on',on);
  $('favBtn').textContent=on?'محفوظة في المفضلة':'حفظ في المفضلة'}
-function render(){const q=QS[idx];const chosen=answers[q.id];
- $('pos').textContent='سؤال '+(idx+1)+' من '+QS.length+' — '+q.cat;
- $('prog').style.width=((idx+1)/QS.length*100)+'%';
+function render(){savePos();const rb=$('restartBtn');if(rb)rb.style.display=mode==='study'?'':'none';const q=list[idx];const chosen=answers[q.id];
+ $('pos').textContent='سؤال '+(idx+1)+' من '+list.length+' — '+q.cat;
+ $('prog').style.width=((idx+1)/list.length*100)+'%';
  $('qtext').textContent=q.q;renderFav();
  $('opts').innerHTML=q.opts.map((o,i)=>'<button class="opt" onclick="answer('+i+')"><span class="letter">'+'أبجد'[i]+'</span><span>'+o+'</span></button>').join('');
  $('prevBtn').disabled=idx===0;
- $('nextBtn').innerHTML=(idx===QS.length-1?(mode==='exam'?'إنهاء الامتحان':'عرض النتيجة'):'التالي')+' <span class="arrow" aria-hidden="true">→</span>';
+ $('nextBtn').innerHTML=(idx===list.length-1?(mode==='exam'?'إنهاء الامتحان':'عرض النتيجة'):'التالي')+' <span class="arrow" aria-hidden="true">→</span>';
  $('nextBtn').disabled=mode==='study'&&chosen===undefined;
  if(mode==='exam'&&chosen!==undefined)document.querySelectorAll('.opt')[chosen].classList.add('selected');
  if(mode==='study'&&chosen!==undefined){markStudy(chosen)}else{$('feedback').innerHTML=''}}
-function markStudy(i){const q=QS[idx];
+function markStudy(i){const q=list[idx];
  document.querySelectorAll('.opt').forEach((b,j)=>{b.classList.toggle('correct',j===q.a);b.classList.toggle('wrong',j===i&&j!==q.a)});
  $('feedback').innerHTML='<div class="feedback"><b>'+(i===q.a?'إجابة صحيحة':'إجابة غير صحيحة')+'</b><br>'+q.exp+
   '<p class="ref"><b>المرجع:</b> '+q.ref+'</p></div>'}
-window.answer=i=>{const q=QS[idx];if(mode==='study'&&answers[q.id]!==undefined)return;answers[q.id]=i;
+window.answer=i=>{const q=list[idx];if(mode==='study'&&answers[q.id]!==undefined)return;answers[q.id]=i;savePos();
  if(mode==='exam'){document.querySelectorAll('.opt').forEach((b,j)=>b.classList.toggle('selected',j===i));return}
  markStudy(i);$('nextBtn').disabled=false};
-window.nextQ=()=>{if(idx<QS.length-1){idx++;render()}else finish()};
+window.nextQ=()=>{if(idx<list.length-1){idx++;render()}else finish()};
 window.prevQ=()=>{if(idx>0){idx--;render()}};
-function weakHtml(){const by={};QS.forEach(q=>{by[q.cat]=by[q.cat]||[0,0];by[q.cat][1]++;if(answers[q.id]===q.a)by[q.cat][0]++});
+function weakHtml(){const by={};list.forEach(q=>{by[q.cat]=by[q.cat]||[0,0];by[q.cat][1]++;if(answers[q.id]===q.a)by[q.cat][0]++});
  return Object.entries(by).map(([c,v])=>'<div class="weakrow"><div class="row"><b>'+c+'</b><span>'+v[0]+' من '+v[1]+'</span></div>'+
  '<div class="bar" style="margin:8px 0 0"><i style="width:'+(v[0]/v[1]*100)+'%"></i></div></div>').join('')}
-function finish(){clearInterval(timer);const ok=QS.filter(q=>answers[q.id]===q.a).length;
- $('score').textContent=ok+' من '+QS.length+' — '+Math.round(ok/QS.length*100)+'٪';
+function finish(){clearInterval(timer);if(mode==='study')clearPos(currentCat);const ok=list.filter(q=>answers[q.id]===q.a).length;
+ $('score').textContent=ok+' من '+list.length+' — '+Math.round(ok/list.length*100)+'٪';
  $('weak').innerHTML='<h2 style="margin-top:20px">تحليل الضعف محورًا محورًا</h2>'+weakHtml();show('result','home')}
 window.showWeak=()=>{$('listTitle').textContent='تحليل الضعف';
  $('listBody').innerHTML=Object.keys(answers).length?weakHtml():'<p class="empty">حل العينة أولًا، وسيظهر تحليلك هنا محورًا محورًا.</p>';show('list','home')};
