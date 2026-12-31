@@ -207,7 +207,7 @@ nav svg{width:18px;height:18px}
  .quiznav .btn{min-height:46px;font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-</style>
+.chips{display:flex;flex-direction:column;flex-wrap:nowrap;gap:8px}button.chip{display:flex;width:100%;box-sizing:border-box;align-items:center;gap:10px;border-radius:14px;padding:12px 14px}.chip .cat-name{flex:1 1 auto;min-width:0;font-weight:600;color:var(--text,#fff);line-height:1.55;overflow-wrap:anywhere}.chip .cat-count{flex:0 0 auto;min-width:66px;text-align:center;padding:4px 8px}.chip .cat-state{flex:0 0 auto;white-space:nowrap}@media(max-width:420px){button.chip{gap:8px;padding:11px 12px}.chip .cat-count{min-width:58px}.chip .cat-state{font-size:10px}}</style>
 </head>
 <body>
 <header>
@@ -304,7 +304,7 @@ const QS=[{"a": 0, "cat": "المراسلات والأرشفة", "exp": "الت�
 const CATS=["المراسلات والأرشفة", "كفايات سلوكية", "التنسيق والمتابعة", "الحوكمة والامتثال", "الموارد البشرية واللوازم", "قدرات منطقية", "قدرات كمية", "التقارير والبيانات", "قدرات لفظية"];
 let mode='study',idx=0,answers={},timer=null,left=0,list=QS,currentCat=null;
 const $=id=>document.getElementById(id);
-function renderCats(){const box=$('cats');box.innerHTML='';CATS.forEach(c=>{const qs=QS.filter(q=>q.cat===c);const done=qs.filter(q=>answers[q.id]!==undefined).length;const b=document.createElement('button');b.type='button';b.className='chip';b.setAttribute('aria-label','دراسة أسئلة محور '+c+'، '+qs.length+' سؤال');const name=document.createElement('span');name.textContent=c;const count=document.createElement('span');count.className='cat-count';count.textContent=qs.length+' سؤال';const state=document.createElement('span');state.className='cat-state';state.textContent=done?('حللت '+done+' من '+qs.length):'اضغط للدراسة';b.append(name,count,state);b.onclick=()=>startCatStudy(c);box.append(b)})}
+function renderCats(){const box=$('cats');box.innerHTML='';CATS.forEach(c=>{const qs=QS.filter(q=>q.cat===c);const done=qs.filter(q=>answers[q.id]!==undefined).length;const b=document.createElement('button');b.type='button';b.className='chip';b.setAttribute('aria-label','دراسة أسئلة محور '+c+'، '+qs.length+' سؤال');const name=document.createElement('span');name.className='cat-name';name.textContent=c;const count=document.createElement('span');count.className='cat-count';count.textContent=qs.length+' سؤال';const state=document.createElement('span');state.className='cat-state';state.textContent=done?('حللت '+done+' من '+qs.length):'اضغط للدراسة';b.append(name,count,state);b.onclick=()=>startCatStudy(c);box.append(b)})}
 renderCats();
 function posKey(cat){return 'exregrad-pos-nepco-admin-beta-'+(cat||'__all')}
 function savePos(){if(mode!=='study')return;try{localStorage.setItem(posKey(currentCat),JSON.stringify({idx,answers}))}catch(e){}}
