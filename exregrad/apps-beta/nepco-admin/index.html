@@ -186,6 +186,26 @@ nav svg{width:18px;height:18px}
  .q{font-size:15px}.opt{padding:7px 10px;font-size:12.8px}
  .feedback{font-size:12.3px;line-height:1.45}
 }
+
+/* beta5: وضع الامتحان صفحة واحدة + أسهم السابق/التالي باتجاه عربي صحيح */
+#quiz .card{padding:13px 13px 11px}
+#quiz .opts{flex:1;min-height:0;grid-template-rows:repeat(4,minmax(0,1fr))}
+#quiz .opt{min-height:0;height:100%}
+#quiz[data-mode="exam"] .q{font-size:clamp(16px,2.45dvh,19px)}
+#quiz[data-mode="exam"] .opt{font-size:clamp(13.5px,2.05dvh,15.5px);padding:10px 12px}
+#quiz[data-mode="exam"] .pill.timer{font-size:15px;font-weight:700;padding:4px 14px;min-width:76px;text-align:center}
+.opt.selected{border-color:var(--gold);background:rgba(201,162,39,.14);box-shadow:inset 0 0 0 1px var(--gold)}
+.opt.selected .letter{background:var(--gold);border-color:var(--gold);color:var(--gold-ink)}
+.quiznav{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:9px}
+.quiznav .btn{min-height:50px;font-size:16px}
+.quiznav .arrow{font-size:21px;line-height:1;font-weight:700}
+.quiznav .btn:disabled{opacity:.38;cursor:not-allowed;box-shadow:none}
+@media(max-height:700px){
+ #quiz .card{padding:11px}
+ #quiz[data-mode="exam"] .q{font-size:15.5px;line-height:1.5}
+ #quiz[data-mode="exam"] .opt{font-size:13px;padding:7px 10px;line-height:1.45}
+ .quiznav .btn{min-height:46px;font-size:15px}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -247,7 +267,10 @@ nav svg{width:18px;height:18px}
   <div class="opts" id="opts"></div>
   <div id="feedback"></div>
  </div>
- <button class="btn btn-primary next hidden" id="nextBtn" onclick="nextQ()">التالي</button>
+ <div class="quiznav" aria-label="التنقل بين الأسئلة">
+  <button class="btn btn-ghost" id="prevBtn" onclick="prevQ()" aria-label="السؤال السابق"><span class="arrow" aria-hidden="true">→</span> السابق</button>
+  <button class="btn btn-primary" id="nextBtn" onclick="nextQ()" aria-label="السؤال التالي">التالي <span class="arrow" aria-hidden="true">←</span></button>
+ </div>
 </section>
 
 <section id="result" class="hidden">
@@ -290,8 +313,8 @@ try{await import('https://esm.sh/number-flow')}catch(e){}
 function setNav(k){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.nav===k))}
 function show(id,nav){['home','quiz','result','list'].forEach(x=>$(x).classList.toggle('hidden',x!==id));setNav(nav||'home');window.scrollTo({top:0,behavior:'smooth'})}
 window.goHome=()=>{clearInterval(timer);show('home','home')};
-window.startStudy=()=>{mode='study';idx=0;answers={};clearInterval(timer);$('timer').textContent='وضع الدراسة';show('quiz','study');render()};
-window.startExam=()=>{mode='exam';idx=0;answers={};left=15*60;show('quiz','exam');render();clearInterval(timer);
+window.startStudy=()=>{mode='study';$('quiz').dataset.mode='study';idx=0;answers={};clearInterval(timer);$('timer').textContent='وضع الدراسة';show('quiz','study');render()};
+window.startExam=()=>{mode='exam';$('quiz').dataset.mode='exam';idx=0;answers={};left=15*60;show('quiz','exam');render();clearInterval(timer);
  timer=setInterval(()=>{left--;const m=String(Math.floor(left/60)).padStart(2,'0'),s=String(left%60).padStart(2,'0');
  $('timer').textContent=m+':'+s;if(left<=0)finish()},1000);$('timer').textContent='15:00'};
 function favs(){try{return JSON.parse(localStorage.getItem('exregrad-beta-favs')||'[]')}catch(e){return[]}}
@@ -299,18 +322,25 @@ window.toggleFav=()=>{let f=favs();const id=QS[idx].id;f=f.includes(id)?f.filter
  localStorage.setItem('exregrad-beta-favs',JSON.stringify(f));renderFav()};
 function renderFav(){const on=favs().includes(QS[idx].id);$('favBtn').classList.toggle('on',on);
  $('favBtn').textContent=on?'محفوظة في المفضلة':'حفظ في المفضلة'}
-function render(){const q=QS[idx];
+function render(){const q=QS[idx];const chosen=answers[q.id];
  $('pos').textContent='سؤال '+(idx+1)+' من '+QS.length+' — '+q.cat;
  $('prog').style.width=((idx+1)/QS.length*100)+'%';
- $('qtext').textContent=q.q;$('feedback').innerHTML='';$('nextBtn').classList.add('hidden');renderFav();
- $('opts').innerHTML=q.opts.map((o,i)=>'<button class="opt" onclick="answer('+i+')"><span class="letter">'+'أبجد'[i]+'</span><span>'+o+'</span></button>').join('')}
-window.answer=i=>{const q=QS[idx];if(mode==='study'&&answers[q.id]!==undefined)return;answers[q.id]=i;
- if(mode==='exam'){nextQ();return}
+ $('qtext').textContent=q.q;renderFav();
+ $('opts').innerHTML=q.opts.map((o,i)=>'<button class="opt" onclick="answer('+i+')"><span class="letter">'+'أبجد'[i]+'</span><span>'+o+'</span></button>').join('');
+ $('prevBtn').disabled=idx===0;
+ $('nextBtn').innerHTML=(idx===QS.length-1?(mode==='exam'?'إنهاء الامتحان':'عرض النتيجة'):'التالي')+' <span class="arrow" aria-hidden="true">←</span>';
+ $('nextBtn').disabled=mode==='study'&&chosen===undefined;
+ if(mode==='exam'&&chosen!==undefined)document.querySelectorAll('.opt')[chosen].classList.add('selected');
+ if(mode==='study'&&chosen!==undefined){markStudy(chosen)}else{$('feedback').innerHTML=''}}
+function markStudy(i){const q=QS[idx];
  document.querySelectorAll('.opt').forEach((b,j)=>{b.classList.toggle('correct',j===q.a);b.classList.toggle('wrong',j===i&&j!==q.a)});
  $('feedback').innerHTML='<div class="feedback"><b>'+(i===q.a?'إجابة صحيحة':'إجابة غير صحيحة')+'</b><br>'+q.exp+
-  '<p class="ref"><b>المرجع:</b> '+q.ref+'</p></div>';
- $('nextBtn').textContent=idx===QS.length-1?'عرض النتيجة':'السؤال التالي';$('nextBtn').classList.remove('hidden')};
+  '<p class="ref"><b>المرجع:</b> '+q.ref+'</p></div>'}
+window.answer=i=>{const q=QS[idx];if(mode==='study'&&answers[q.id]!==undefined)return;answers[q.id]=i;
+ if(mode==='exam'){document.querySelectorAll('.opt').forEach((b,j)=>b.classList.toggle('selected',j===i));return}
+ markStudy(i);$('nextBtn').disabled=false};
 window.nextQ=()=>{if(idx<QS.length-1){idx++;render()}else finish()};
+window.prevQ=()=>{if(idx>0){idx--;render()}};
 function weakHtml(){const by={};QS.forEach(q=>{by[q.cat]=by[q.cat]||[0,0];by[q.cat][1]++;if(answers[q.id]===q.a)by[q.cat][0]++});
  return Object.entries(by).map(([c,v])=>'<div class="weakrow"><div class="row"><b>'+c+'</b><span>'+v[0]+' من '+v[1]+'</span></div>'+
  '<div class="bar" style="margin:8px 0 0"><i style="width:'+(v[0]/v[1]*100)+'%"></i></div></div>').join('')}
