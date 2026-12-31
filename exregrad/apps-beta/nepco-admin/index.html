@@ -187,7 +187,7 @@ nav svg{width:18px;height:18px}
  .feedback{font-size:12.3px;line-height:1.45}
 }
 
-/* beta5: وضع الامتحان صفحة واحدة + أسهم السابق/التالي باتجاه عربي صحيح */
+/* beta6: التالي يمين، السابق يسار */
 #quiz .card{padding:13px 13px 11px}
 #quiz .opts{flex:1;min-height:0;grid-template-rows:repeat(4,minmax(0,1fr))}
 #quiz .opt{min-height:0;height:100%}
@@ -268,8 +268,8 @@ nav svg{width:18px;height:18px}
   <div id="feedback"></div>
  </div>
  <div class="quiznav" aria-label="التنقل بين الأسئلة">
-  <button class="btn btn-ghost" id="prevBtn" onclick="prevQ()" aria-label="السؤال السابق"><span class="arrow" aria-hidden="true">→</span> السابق</button>
-  <button class="btn btn-primary" id="nextBtn" onclick="nextQ()" aria-label="السؤال التالي">التالي <span class="arrow" aria-hidden="true">←</span></button>
+  <button class="btn btn-primary" id="nextBtn" onclick="nextQ()" aria-label="السؤال التالي">التالي <span class="arrow" aria-hidden="true">→</span></button>
+  <button class="btn btn-ghost" id="prevBtn" onclick="prevQ()" aria-label="السؤال السابق"><span class="arrow" aria-hidden="true">←</span> السابق</button>
  </div>
 </section>
 
@@ -328,7 +328,7 @@ function render(){const q=QS[idx];const chosen=answers[q.id];
  $('qtext').textContent=q.q;renderFav();
  $('opts').innerHTML=q.opts.map((o,i)=>'<button class="opt" onclick="answer('+i+')"><span class="letter">'+'أبجد'[i]+'</span><span>'+o+'</span></button>').join('');
  $('prevBtn').disabled=idx===0;
- $('nextBtn').innerHTML=(idx===QS.length-1?(mode==='exam'?'إنهاء الامتحان':'عرض النتيجة'):'التالي')+' <span class="arrow" aria-hidden="true">←</span>';
+ $('nextBtn').innerHTML=(idx===QS.length-1?(mode==='exam'?'إنهاء الامتحان':'عرض النتيجة'):'التالي')+' <span class="arrow" aria-hidden="true">→</span>';
  $('nextBtn').disabled=mode==='study'&&chosen===undefined;
  if(mode==='exam'&&chosen!==undefined)document.querySelectorAll('.opt')[chosen].classList.add('selected');
  if(mode==='study'&&chosen!==undefined){markStudy(chosen)}else{$('feedback').innerHTML=''}}
