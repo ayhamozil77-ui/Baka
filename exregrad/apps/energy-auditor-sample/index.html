@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07111f"><title>Exregrad — مدقق مالي — وزارة الطاقة والثروة المعدنية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Exregrad Arabic Identity v1 — ثابتة + طبقة تخصص
+   الخط: IBM Plex Sans Arabic فقط. الأوزان: 400 نص، 500 ثانوي، 600 عناوين فرعية/أزرار، 700 عناوين/أرقام.
+   الأدوات: Motion (فعلي CDN) + NumberFlow (محاولة + بديل) + Bézier Easing (فعلي)؛
+   Affect/Magic/Animate/Liquid Glass/dnd/React Bits = مرجع تنفيذ خفيف موثق، لا React مثقل للهاتف. */
+:root{
+ --ink:#07111f;--surface:#0c1a2e;--card:#0f2138;--card2:#122842;
+ --gold:#c9a227;--gold2:#e6c96a;--gold-ink:#1a1405;
+ --teal:#2bb3a3;--text:#f5f1e6;--muted:#a7b3c4;--faint:#7e8da3;
+ --line:rgba(201,162,39,.22);--line2:rgba(255,255,255,.08);
+ --ok:#2f9e6e;--bad:#c7504a;
+ --r-card:20px;--r-btn:14px;--r-pill:999px;
+ --ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.4,.64,1);
+ --font:"IBM Plex Sans Arabic",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);font-weight:400;background:var(--ink);color:var(--text);line-height:1.8;-webkit-font-smoothing:antialiased}
+button{font-family:var(--font);cursor:pointer;border:0;background:none;color:inherit}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:3px;border-radius:8px}
+
+/* الهيدر الزجاجي */
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;
+ padding:14px 20px;background:rgba(7,17,31,.72);backdrop-filter:blur(18px) saturate(150%);
+ border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px}
+.mark{width:34px;height:34px;border:1.5px solid var(--gold);border-radius:10px;display:grid;place-items:center;color:var(--gold2);font-weight:700;font-size:17px}
+.brand b{font-size:18px;font-weight:700;letter-spacing:.2px}
+.brand small{display:block;font-size:11px;font-weight:500;color:var(--muted);line-height:1.3}
+.beta{font-size:12px;font-weight:600;color:var(--gold2);border:1px solid var(--line);border-radius:var(--r-pill);padding:4px 12px}
+
+main{max-width:720px;margin:0 auto;padding:24px 16px 120px}
+section{animation:rise .5s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hidden{display:none!important}
+
+/* الهيرو + طبقة التخصص (إداري/طاقة: خطوط دائرة رفيعة + برق هندسي) */
+.hero{position:relative;overflow:hidden;background:linear-gradient(160deg,var(--card2),var(--surface) 70%);
+ border:1px solid var(--line);border-radius:24px;padding:32px 24px 28px}
+.hero:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+ background:
+  radial-gradient(420px 220px at 88% -10%,rgba(201,162,39,.16),transparent 65%),
+  repeating-linear-gradient(90deg,transparent 0 47px,rgba(255,255,255,.025) 47px 48px),
+  repeating-linear-gradient(0deg,transparent 0 47px,rgba(255,255,255,.025) 47px 48px)}
+.hero>*{position:relative}
+.eyebrow{font-size:13px;font-weight:600;color:var(--gold2);letter-spacing:.4px}
+h1{font-size:clamp(26px,6.4vw,38px);font-weight:700;line-height:1.45;margin:8px 0 10px}
+.lead{font-size:16px;color:var(--muted);max-width:34em}
+.spec-motif{position:absolute;top:22px;left:22px;color:rgba(230,201,106,.55)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0 20px}
+.stat{background:rgba(7,17,31,.45);border:1px solid var(--line2);border-radius:16px;padding:16px 6px 12px;text-align:center}
+.stat b{display:block;font-size:28px;font-weight:700;line-height:1.3;color:var(--gold2);font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;font-weight:500;color:var(--muted)}
+
+/* الأزرار */
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:58px;
+ border-radius:var(--r-btn);font-size:17px;font-weight:600;transition:transform .25s var(--spring),box-shadow .25s var(--ease)}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:linear-gradient(180deg,var(--gold2),var(--gold));color:var(--gold-ink);box-shadow:0 10px 28px rgba(201,162,39,.22)}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.btn svg{flex:none}
+
+/* بطاقات الأوضاع */
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.mode{text-align:right;background:var(--card);border:1px solid var(--line2);border-radius:var(--r-card);
+ padding:20px;transition:transform .3s var(--spring),border-color .3s var(--ease)}
+.mode:active{transform:scale(.98)}
+.mode .ic{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center;color:var(--gold2);margin-bottom:12px}
+.mode b{display:block;font-size:17px;font-weight:600;line-height:1.5}
+.mode span{font-size:14px;color:var(--muted);line-height:1.75}
+
+.card{background:var(--card);border:1px solid var(--line2);border-radius:var(--r-card);padding:24px;margin-top:16px}
+.card h2{font-size:19px;font-weight:700;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{font-size:13px;font-weight:500;color:var(--muted);border:1px solid var(--line2);border-radius:var(--r-pill);padding:5px 13px}
+.note{margin-top:16px;padding-top:16px;border-top:1px solid var(--line2);font-size:14px;color:var(--faint)}
+.note a{color:var(--gold2);font-weight:600;text-decoration:none}
+
+/* السؤال */
+.qhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pill{font-size:13px;font-weight:600;color:var(--muted);border:1px solid var(--line2);border-radius:var(--r-pill);padding:5px 13px;background:var(--surface)}
+.pill.timer{color:var(--gold2);border-color:var(--line);font-variant-numeric:tabular-nums}
+.pill.save{margin-inline-start:auto;display:inline-flex;align-items:center;gap:6px;transition:transform .25s var(--spring)}
+.pill.save.on{color:var(--gold2);border-color:var(--gold)}
+.bar{height:6px;background:rgba(255,255,255,.07);border-radius:var(--r-pill);overflow:hidden;margin:16px 0}
+.bar i{display:block;height:100%;border-radius:var(--r-pill);background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .55s var(--ease)}
+.q{font-size:20px;font-weight:600;line-height:1.9}
+.opts{margin-top:20px;display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:right;background:var(--surface);
+ border:1px solid var(--line2);border-radius:16px;padding:16px;font-size:16px;line-height:1.8;
+ transition:border-color .25s var(--ease),background .25s var(--ease),transform .25s var(--spring)}
+.opt:active{transform:scale(.99)}
+.opt .letter{flex:none;width:30px;height:30px;border-radius:9px;border:1px solid var(--line);display:grid;place-items:center;font-size:14px;font-weight:700;color:var(--gold2);margin-top:2px}
+.opt.correct{border-color:var(--ok);background:rgba(47,158,110,.12)}
+.opt.correct .letter{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:rgba(199,80,74,.1)}
+.opt.wrong .letter{background:var(--bad);border-color:var(--bad);color:#fff}
+.feedback{margin-top:18px;border:1px solid rgba(43,179,163,.35);background:rgba(43,179,163,.08);border-radius:16px;padding:18px}
+.feedback b{font-weight:700}
+.feedback .ref{margin-top:10px;font-size:13px;color:var(--faint)}
+.feedback .ref b{color:var(--muted);font-weight:600}
+.next{margin-top:16px}
+
+/* النتيجة والقوائم */
+.score{font-size:34px;font-weight:700;color:var(--gold2);line-height:1.4}
+.weakrow{margin-top:16px}
+.weakrow .row{display:flex;justify-content:space-between;font-size:15px;font-weight:500}
+.weakrow .row b{font-weight:600}
+.favitem{padding:16px 0;border-bottom:1px solid var(--line2);cursor:grab}
+.favitem:last-of-type{border-bottom:0}
+.favitem .q{font-size:16px}
+.favitem p{color:var(--muted);font-size:15px;margin-top:6px}
+.empty{color:var(--muted)}
+
+/* التنقل السفلي */
+nav{position:fixed;bottom:14px;right:14px;left:14px;z-index:20;max-width:692px;margin:0 auto;
+ display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:6px;border-radius:20px;
+ background:rgba(9,22,40,.78);backdrop-filter:blur(20px) saturate(150%);border:1px solid var(--line)}
+nav button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 2px;border-radius:14px;
+ font-size:13px;font-weight:600;color:var(--muted);transition:background .3s var(--ease),color .3s var(--ease)}
+nav button.on{background:linear-gradient(180deg,var(--gold2),var(--gold));color:var(--gold-ink)}
+
+@media(max-width:520px){
+ main{padding:18px 14px 118px}
+ .hero{padding:26px 20px 24px}
+ .modes{grid-template-columns:1fr 1fr;gap:10px}
+ .mode{padding:16px}
+ .mode span{font-size:13px}
+ .stat b{font-size:24px}
+ .card{padding:20px}
+ .q{font-size:19px}
+}
+
+/* beta4: صفحة واحدة على الهاتف — خط أصغر متناسق دون تمرير في الحالة العادية */
+html,body{height:100dvh;overflow:hidden}
+body{display:flex;flex-direction:column}
+header{flex:none;padding:8px 16px}
+.mark{width:30px;height:30px;font-size:15px;border-radius:9px}
+.brand b{font-size:16px}.brand small{font-size:10px}
+main{flex:1;min-height:0;width:100%;padding:10px 12px 86px;display:flex;flex-direction:column}
+main>section{min-height:0}
+#home{display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.hero{padding:16px 18px 14px;border-radius:20px}
+.eyebrow{font-size:11px}h1{font-size:clamp(21px,3.4dvh,27px);line-height:1.35;margin:4px 0 5px}
+.lead{font-size:13.5px;line-height:1.6}
+.stats{gap:8px;margin:12px 0 10px}.stat{padding:8px 4px 7px;border-radius:13px}
+.stat b{font-size:21px;line-height:1.25}.stat span{font-size:11px}
+.btn{min-height:48px;font-size:15.5px;border-radius:13px}
+.modes{gap:8px;margin-top:0}.mode{padding:11px 12px;border-radius:16px}
+.mode .ic{width:30px;height:30px;border-radius:9px;margin-bottom:6px}
+.mode b{font-size:14.5px;line-height:1.4}.mode span{font-size:11.5px;line-height:1.55}
+#home .card{padding:12px 14px;margin-top:0;border-radius:16px}
+#home .card h2{font-size:15px;margin-bottom:2px}.chips{gap:5px;margin-top:7px}
+.chip{font-size:11px;padding:3px 9px}.note{margin-top:8px;padding-top:8px;font-size:11.5px;line-height:1.6}
+#quiz{display:flex;flex-direction:column;min-height:0}
+.qhead{flex:none;gap:6px}.pill{font-size:11.5px;padding:3px 10px}
+.bar{flex:none;height:5px;margin:8px 0}
+#quiz .card{flex:1;min-height:0;overflow:hidden;padding:14px 14px 12px;border-radius:18px;display:flex;flex-direction:column}
+.q{font-size:clamp(15.5px,2.35dvh,18px);line-height:1.6;font-weight:600}
+.opts{margin-top:10px;gap:7px}
+.opt{gap:9px;padding:9px 11px;border-radius:13px;font-size:clamp(13px,1.95dvh,15px);line-height:1.5;align-items:center}
+.opt .letter{width:25px;height:25px;border-radius:8px;font-size:12.5px;margin-top:0}
+.feedback{margin-top:9px;padding:9px 11px;border-radius:13px;font-size:13px;line-height:1.55}
+.feedback .ref{margin-top:4px;font-size:11.5px}
+.next{flex:none;margin-top:8px}
+#result,#list{display:flex;flex-direction:column;min-height:0}
+#result .card,#list .card{flex:1;min-height:0;overflow:auto;padding:16px;border-radius:18px}
+.score{font-size:27px}.weakrow{margin-top:10px}.weakrow .row{font-size:13.5px}
+.favitem{padding:10px 0}.favitem .q{font-size:14px}.favitem p{font-size:13px;line-height:1.6}
+nav{bottom:8px;right:10px;left:10px;padding:5px;border-radius:17px}
+nav button{padding:6px 2px;font-size:11.5px;gap:1px;border-radius:12px}
+nav svg{width:18px;height:18px}
+@media(max-height:700px){
+ .lead{display:none}.mode span{display:none}.mode .ic{margin-bottom:4px}
+ #home .card .note{display:none}.stats{margin:9px 0 8px}
+ .q{font-size:15px}.opt{padding:7px 10px;font-size:12.8px}
+ .feedback{font-size:12.3px;line-height:1.45}
+}
+
+/* beta6: التالي يمين، السابق يسار */
+#quiz .card{padding:13px 13px 11px}
+#quiz .opts{flex:1;min-height:0;grid-template-rows:repeat(4,minmax(0,1fr))}
+#quiz .opt{min-height:0;height:100%}
+#quiz[data-mode="exam"] .q{font-size:clamp(16px,2.45dvh,19px)}
+#quiz[data-mode="exam"] .opt{font-size:clamp(13.5px,2.05dvh,15.5px);padding:10px 12px}
+#quiz[data-mode="exam"] .pill.timer{font-size:15px;font-weight:700;padding:4px 14px;min-width:76px;text-align:center}
+.opt.selected{border-color:var(--gold);background:rgba(201,162,39,.14);box-shadow:inset 0 0 0 1px var(--gold)}
+.opt.selected .letter{background:var(--gold);border-color:var(--gold);color:var(--gold-ink)}
+.quiznav{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:9px}
+.quiznav .btn{min-height:50px;font-size:16px}
+.quiznav .arrow{font-size:21px;line-height:1;font-weight:700}
+.quiznav .btn:disabled{opacity:.38;cursor:not-allowed;box-shadow:none}
+@media(max-height:700px){
+ #quiz .card{padding:11px}
+ #quiz[data-mode="exam"] .q{font-size:15.5px;line-height:1.5}
+ #quiz[data-mode="exam"] .opt{font-size:13px;padding:7px 10px;line-height:1.45}
+ .quiznav .btn{min-height:46px;font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+.q,.opt,.feedback{overflow-wrap:anywhere}
+#quiz .card{overflow-y:auto}
+[dir="ltr"]{text-align:left}
+</style></head><body>
+<header><div class="brand"><span class="mark">E</span><span><b>Exregrad</b><small>امتحانات تنافسية ودعم أكاديمي</small></span></div><span class="beta">عينة مجانية</span></header>
+<main>
+<section id="home"><div class="hero">
+<svg class="spec-motif" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z"/></svg>
+<p class="eyebrow">تطبيق تخصص — عينة مجانية</p><h1>مدقق مالي — وزارة الطاقة والثروة المعدنية</h1><p class="lead">ابدأ بعينة 15 سؤالًا مشروحًا بمرجعه، ثم جرّب محاكاة الامتحان.</p>
+<div class="stats"><div class="stat"><b id="n1">0</b><span>سؤال بالعينة</span></div><div class="stat"><b id="n2">0</b><span>سؤال بالمحاكاة</span></div><div class="stat"><b id="n3">0</b><span>دقيقة بالمحاكاة</span></div></div>
+<button class="btn btn-primary" onclick="startStudy()">ابدأ الدراسة الآن</button></div>
+<div class="modes">
+<button class="mode" onclick="startStudy()"><span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13Z"/></svg></span><b>وضع الدراسة</b><span>سؤالًا سؤالًا، مع الشرح والمرجع بعد كل إجابة.</span></button>
+<button class="mode" onclick="startExam()"><span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></span><b>محاكاة الامتحان</b><span>15 سؤالًا بـ15 دقيقة، بتركيبة التخصص والكفايات.</span></button>
+<button class="mode" onclick="showFav()"><span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9L12 3.5Z"/></svg></span><b>المفضلة</b><span>أسئلتك المحفوظة وأخطاؤك جاهزة للمراجعة.</span></button>
+<button class="mode" onclick="showWeak()"><span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg></span><b>تحليل الضعف</b><span>نتيجتك محورًا محورًا لتعرف أين تركز.</span></button>
+</div>
+<div class="card"><h2>محاور التطبيق</h2><div class="chips" id="cats"></div><p class="note">تدريب غير رسمي، وليس أسئلة الامتحان الرسمية. للاستفسار واتساب <a href="https://wa.me/962780380449">0780380449</a></p></div>
+</section>
+<section id="quiz" class="hidden"><div class="qhead"><span class="pill" id="pos"></span><span class="pill timer" id="timer"></span><button class="pill save" id="favBtn" onclick="toggleFav()"></button></div><div class="bar"><i id="prog"></i></div>
+<div class="card" style="margin-top:0"><p class="q" id="qtext"></p><div class="opts" id="opts"></div><div id="feedback"></div></div>
+<div class="quiznav" aria-label="التنقل بين الأسئلة"><button class="btn btn-primary" id="nextBtn" onclick="nextQ()" aria-label="السؤال التالي">التالي <span class="arrow" aria-hidden="true">→</span></button><button class="btn btn-ghost" id="prevBtn" onclick="prevQ()" aria-label="السؤال السابق"><span class="arrow" aria-hidden="true">←</span> السابق</button></div></section>
+<section id="result" class="hidden"><div class="card" style="margin-top:0"><p class="eyebrow">نتيجتك</p><p class="score" id="score"></p><div id="weak"></div></div><div style="display:grid;gap:12px;margin-top:16px"><button class="btn btn-primary" onclick="startStudy()">إعادة الدراسة</button><button class="btn btn-ghost" onclick="goHome()">الرئيسية</button></div></section>
+<section id="list" class="hidden"><div class="card" style="margin-top:0"><h2 id="listTitle"></h2><div id="listBody"></div></div><button class="btn btn-ghost" style="margin-top:16px" onclick="goHome()">رجوع</button></section>
+</main>
+<nav id="nav">
+<button data-nav="home" class="on" onclick="goHome()">الرئيسية</button><button data-nav="study" onclick="startStudy()">دراسة</button><button data-nav="exam" onclick="startExam()">امتحان</button><button data-nav="fav" onclick="showFav()">مفضلة</button>
+</nav>
+<script type="module">
+const QS=[{"id":1,"cat":"رقابة داخلية","catkey":"رقابة داخلية","apt":false,"q":"ما الهدف الأساسي لوحدة الرقابة الداخلية في وزارة حكومية؟","opts":["إعداد الموازنة بدل الإدارة المالية وفق خطة عمل معتمدة وموثقة","اعتماد المشتريات نيابة عن لجنة العطاءات وفق خطة عمل معتمدة وموثقة","تمثيل الوزارة أمام القضاء وفق خطة عمل معتمدة وموثقة","حماية المال العام والتأكد من حسن استخدامه وكفاءة العمليات"],"a":3,"exp":"تهدف الرقابة الداخلية لحماية الأصول والأموال العامة وضمان تنفيذ السياسات والعمليات بكفاءة وفاعلية وفق التشريعات.","ref":"نظام الرقابة الداخلية الأردني رقم (3) لسنة 2011، المادتان 2 و8"},{"id":2,"cat":"رقابة داخلية","catkey":"رقابة داخلية","apt":false,"q":"لمن يرتبط رئيس وحدة الرقابة الداخلية في الدائرة الحكومية؟","opts":["الوزير المختص أو رئيس المجلس","مدير الشؤون المالية وفق التسلسل الإداري المعتاد","رئيس قسم المشتريات وفق التسلسل الإداري المعتاد","ديوان المحاسبة مباشرة"],"a":0,"exp":"الارتباط بالوزير أو رئيس المجلس يدعم استقلالية الوحدة عن الإدارات التنفيذية الخاضعة للرقابة.","ref":"نظام الرقابة الداخلية رقم (3) لسنة 2011، المادة 5"},{"id":3,"cat":"تدقيق مالي","catkey":"تدقيق مالي","apt":false,"q":"اكتشف المدقق أن مستند صرف لا يحمل توقيع صاحب الصلاحية. التصرف المهني الأول هو:","opts":["اعتماد الصرف إذا كان المبلغ صغيرًا وفق تعليمات الجهة المعنية","توثيق الملاحظة وطلب استكمال الاعتماد والمستندات المؤيدة","إلغاء العملية من السجلات وفق تعليمات الجهة المعنية","تحويل المبلغ إلى سلفة وفق تعليمات الجهة المعنية"],"a":1,"exp":"غياب الاعتماد ضعف رقابي؛ يوثق المدقق الملاحظة ويطلب التصحيح والمستندات قبل اعتماد سلامة المعاملة.","ref":"نظام الرقابة الداخلية رقم (3) لسنة 2011؛ أدلة إجراءات التدقيق الداخلي لوزارة المالية"},{"id":4,"cat":"تدقيق مالي","catkey":"تدقيق مالي","apt":false,"q":"أي إجراء يقوي الفصل بين الواجبات في دورة المشتريات؟","opts":["أن يطلب الموظف ويستلم ويسجل بنفسه وفق إجراءات العمل اليومية","أن يعتمد أمين المستودع فاتورته وفق إجراءات العمل اليومية","فصل الطلب والاعتماد والاستلام والتسجيل بين موظفين مختلفين","إلغاء محاضر الاستلام وفق إجراءات العمل اليومية"],"a":2,"exp":"الفصل بين الواجبات يقلل فرص الخطأ والتلاعب لأن لا موظف يسيطر على العملية كاملة.","ref":"إطار COSO للرقابة الداخلية؛ معايير التدقيق الداخلي العالمية IIA"},{"id":5,"cat":"مشتريات وعطاءات","catkey":"مشتريات وعطاءات","apt":false,"q":"عند تدقيق عطاء تركيب أنظمة طاقة شمسية، أهم مطابقة قبل الصرف هي:","opts":["مطابقة لون الألواح مع شعار الوزارة وفق محاضر اللجان المختصة","مقارنة اسم المقاول مع أسماء الموظفين وفق محاضر اللجان المختصة","اعتماد الفاتورة دون فحص فني وفق محاضر اللجان المختصة","مطابقة الكميات والمواصفات المنفذة مع العقد ومحضر الاستلام والفاتورة"],"a":3,"exp":"الصرف السليم يتطلب إثبات التنفيذ الفعلي بالكمية والمواصفة المتعاقد عليها وتوثيقه بمحضر استلام.","ref":"نظام المشتريات الحكومية الأردني لسنة 2022 وتعديلاته"},{"id":6,"cat":"طاقة ومعادن","catkey":"طاقة ومعادن","apt":false,"q":"ما الجهة التي تمنح الرخص والتصاريح للعاملين في قطاع الطاقة والمعادن وتراقب التزامهم؟","opts":["هيئة تنظيم قطاع الطاقة والمعادن","دائرة الإحصاءات العامة وفق التشريعات النافذة ذات العلاقة","هيئة الأوراق المالية وفق التشريعات النافذة ذات العلاقة","المؤسسة العامة للضمان الاجتماعي"],"a":0,"exp":"من مهام الهيئة منح التصريح والرخصة والتحقق من التزام المرخص والمصرح لهم والرقابة والتفتيش.","ref":"قانون هيئة تنظيم قطاع الطاقة والمعادن رقم (8) لسنة 2017، المادة 4"},{"id":7,"cat":"طاقة ومعادن","catkey":"طاقة ومعادن","apt":false,"q":"أي هدف يدخل ضمن أهداف هيئة تنظيم قطاع الطاقة والمعادن؟","opts":["تعيين موظفي الوزارة وفق خطط العمل السنوية المعتمدة","تنظيم القطاع بتوازن بين مصالح المستهلكين والمرخص لهم والمستثمرين","إصدار جوازات السفر وفق خطط العمل السنوية المعتمدة","إدارة الجامعات الرسمية وفق خطط العمل السنوية المعتمدة"],"a":1,"exp":"القانون يجعل التوازن بين مصالح المستهلكين والمرخص والمصرح لهم والمستثمرين هدفًا أساسيًا للتنظيم.","ref":"قانون هيئة تنظيم قطاع الطاقة والمعادن رقم (8) لسنة 2017، المادة 4"},{"id":8,"cat":"مخاطر وحوكمة","catkey":"مخاطر وحوكمة","apt":false,"q":"إذا تكررت ملاحظة رقابية في تقارير سابقة دون تصويب، فعلى المدقق أن:","opts":["يحذفها حتى لا تتكرر وفق تقارير المتابعة الدورية","يوقف التدقيق نهائيًا وفق تقارير المتابعة الدورية","يتابع إجراءات التصويب ويصعّد عدم التنفيذ للإدارة العليا","يغير تاريخ التقرير وفق تقارير المتابعة الدورية"],"a":2,"exp":"متابعة تنفيذ التوصيات وتصويب الانحرافات جزء من عمل الرقابة الداخلية، وعدم التصويب يُرفع للإدارة.","ref":"نظام الرقابة الداخلية رقم (3) لسنة 2011؛ معايير IIA لمتابعة نتائج التدقيق"},{"id":9,"cat":"تدقيق مالي","catkey":"تدقيق مالي","apt":false,"q":"ما الدليل الأقوى للتحقق من وجود موجودات المستودع فعليًا؟","opts":["الاكتفاء بكشف السجلات وفق سجلات الجهة الرسمية","سؤال أمين المستودع شفهيًا فقط وفق سجلات الجهة الرسمية","مراجعة شعار المستودع وفق سجلات الجهة الرسمية","الجرد الفعلي ومطابقته مع سجلات الموجودات"],"a":3,"exp":"الجرد الدوري والمفاجئ ومطابقة الموجودات الفعلية مع السجلات دليل مباشر على الوجود والاكتمال.","ref":"مهام الرقابة المالية في وحدات الرقابة الداخلية الحكومية الأردنية"},{"id":10,"cat":"مخاطر وحوكمة","catkey":"مخاطر وحوكمة","apt":false,"q":"أي حالة تمثل تضارب مصالح يجب على المدقق الإفصاح عنها؟","opts":["تدقيق إدارة يعمل فيها قريب من الدرجة الأولى بعلاقة مؤثرة","قراءة التشريعات قبل المهمة وفق قواعد العمل المهنية","استخدام عينة إحصائية وفق قواعد العمل المهنية","توثيق أوراق العمل وفق قواعد العمل المهنية"],"a":0,"exp":"العلاقة المؤثرة قد تهدد موضوعية المدقق، فيجب الإفصاح والتنحي أو إدارة التهديد وفق المعايير.","ref":"معايير التدقيق الداخلي العالمية IIA — الموضوعية وتضارب المصالح"},{"id":11,"cat":"مشتريات وعطاءات","catkey":"مشتريات وعطاءات","apt":false,"q":"فاتورة بقيمة 12,000 دينار خُصم منها 5٪ غرامة تأخير. صافي المستحق هو:","opts":["11,600 دينار","11,400 دينار","12,600 دينار","10,800 دينار"],"a":1,"exp":"غرامة التأخير 600 دينار، والصافي 12,000 − 600 = 11,400 دينار.","ref":"حساب مالي تطبيقي على بنود العقد وغرامات التأخير"},{"id":12,"cat":"كفايات كمية","catkey":"كفايات كمية","apt":true,"q":"إذا زادت مصروفات مشروع من 80 ألفًا إلى 92 ألف دينار، فما نسبة الزيادة؟","opts":["10٪","12٪","15٪","20٪"],"a":2,"exp":"الزيادة 12 ألفًا، ونسبتها 12 ÷ 80 × 100 = 15٪.","ref":"قدرات كمية — النسبة المئوية"},{"id":13,"cat":"كفايات لفظية","catkey":"كفايات لفظية","apt":true,"q":"علاقة «مدقق : ملاحظة» تشبه علاقة:","opts":["سائق : طريق","كاتب : مكتب","مهندس : مبنى","طبيب : تشخيص"],"a":3,"exp":"المدقق ينتج ملاحظة رقابية كما ينتج الطبيب تشخيصًا بعد الفحص.","ref":"قدرات لفظية — التناظر"},{"id":14,"cat":"كفايات منطقية","catkey":"كفايات منطقية","apt":true,"q":"كل معاملة معتمدة موقعة، وهذه المعاملة غير موقعة. النتيجة المنطقية:","opts":["ليست معتمدة وفق القاعدة","هي معتمدة حتمًا","قيمتها كبيرة وفق المعطيات الواردة في السؤال","تحتاج عطاء جديدًا"],"a":0,"exp":"نفي التوقيع ينفي الاعتماد بحسب القاعدة المعطاة.","ref":"قدرات منطقية — الاستنتاج"},{"id":15,"cat":"كفايات سلوكية","catkey":"كفايات سلوكية","apt":true,"q":"ضغطت عليك إدارة تنفيذية لحذف ملاحظة موثقة قبل رفع التقرير. التصرف الصحيح:","opts":["حذفها حفاظًا على العلاقة وفق قنوات العمل الرسمية","التمسك بالملاحظة الموثقة ورفعها بالقنوات الرسمية","تأجيل التقرير دون سبب وفق قنوات العمل الرسمية","تسريبها لوسائل الإعلام وفق قنوات العمل الرسمية"],"a":1,"exp":"الاستقلالية والموضوعية تقتضيان عدم حذف نتيجة مدعومة بالأدلة، مع الرفع عبر القنوات الرسمية.","ref":"معايير IIA — الاستقلالية والموضوعية وأخلاقيات المهنة"}];
+const META={"slug": "energy-auditor-sample", "name": "مدقق مالي — وزارة الطاقة والثروة المعدنية", "kind": "عينة مجانية", "total": 15, "exam": 15, "minutes": 15, "spec": 11, "apt": 4, "motif": "admin", "cats": ["رقابة داخلية", "تدقيق مالي", "مشتريات وعطاءات", "طاقة ومعادن", "مخاطر وحوكمة", "كفايات كمية", "كفايات لفظية", "كفايات منطقية", "كفايات سلوكية"]};
+let mode='study',idx=0,answers={},timer=null,left=0,list=QS;
+const $=id=>document.getElementById(id);
+$('cats').innerHTML=META.cats.map(c=>'<span class="chip"></span>').join('');
+[...$('cats').children].forEach((el,i)=>el.textContent=META.cats[i]);
+function count(el,to){const s=performance.now();const f=t=>{const p=Math.min(1,(t-s)/900);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+count($('n1'),META.total);count($('n2'),META.exam);count($('n3'),META.minutes);
+try{const {animate}=await import('https://cdn.jsdelivr.net/npm/motion@12/+esm');animate('.hero',{opacity:[0,1],y:[20,0]},{type:'spring',stiffness:110,damping:19});animate('.mode',{opacity:[0,1],y:[16,0]},{delay:i=>.08+i*.07,type:'spring',stiffness:130,damping:20})}catch(e){}
+try{await import('https://esm.sh/number-flow')}catch(e){}
+function setNav(k){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.nav===k))}
+function show(id,nav){['home','quiz','result','list'].forEach(x=>$(x).classList.toggle('hidden',x!==id));setNav(nav||'home')}
+window.goHome=()=>{clearInterval(timer);show('home','home')};
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function pick(pool,n){if(n>=pool.length)return shuffle(pool);const by={};pool.forEach(q=>{(by[q.cat]=by[q.cat]||[]).push(q)});Object.values(by).forEach(v=>v.sort(()=>Math.random()-.5));const cats=shuffle(Object.keys(by));let out=[],i=0;while(out.length<n){let added=false;for(const c of cats){if(by[c][i]){out.push(by[c][i]);added=true;if(out.length===n)break}}if(!added)break;i++}return shuffle(out)}
+window.startStudy=()=>{mode='study';list=QS;idx=0;answers={};clearInterval(timer);$('quiz').dataset.mode='study';$('timer').textContent='وضع الدراسة';show('quiz','study');render()};
+window.startExam=()=>{mode='exam';idx=0;answers={};$('quiz').dataset.mode='exam';
+ if(QS.length<=15)list=shuffle(QS);else{const spec=QS.filter(q=>!q.apt),apt=QS.filter(q=>q.apt);list=shuffle([...pick(spec,Math.min(META.spec,spec.length)),...pick(apt,Math.min(META.apt,apt.length))]);if(list.length<META.exam)list=shuffle([...list,...pick(QS.filter(q=>!list.includes(q)),META.exam-list.length)])}
+ left=META.minutes*60;show('quiz','exam');render();clearInterval(timer);
+ const tick=()=>{const m=String(Math.floor(left/60)).padStart(2,'0'),s=String(left%60).padStart(2,'0');$('timer').textContent=m+':'+s};
+ tick();timer=setInterval(()=>{left--;tick();if(left<=0)finish()},1000)};
+function favs(){try{return JSON.parse(localStorage.getItem('exregrad-favs-'+META.slug)||'[]')}catch(e){return[]}}
+window.toggleFav=()=>{let f=favs();const id=list[idx].id;f=f.includes(id)?f.filter(x=>x!==id):[...f,id];localStorage.setItem('exregrad-favs-'+META.slug,JSON.stringify(f));renderFav()};
+function renderFav(){const on=favs().includes(list[idx].id);$('favBtn').classList.toggle('on',on);$('favBtn').textContent=on?'محفوظة في المفضلة':'حفظ في المفضلة'}
+function render(){const q=list[idx],chosen=answers[q.id];
+ $('pos').textContent='سؤال '+(idx+1)+' من '+list.length+' — '+q.cat;
+ $('prog').style.width=((idx+1)/list.length*100)+'%';$('qtext').textContent=q.q;renderFav();
+ const opts=$('opts');opts.innerHTML='';
+ q.opts.forEach((o,i)=>{const b=document.createElement('button');b.className='opt';b.onclick=()=>answer(i);const l=document.createElement('span');l.className='letter';l.textContent='أبجد'[i];const s=document.createElement('span');s.textContent=o;b.append(l,s);opts.append(b)});
+ $('prevBtn').disabled=idx===0;
+ $('nextBtn').innerHTML=(idx===list.length-1?(mode==='exam'?'إنهاء الامتحان':'عرض النتيجة'):'التالي')+' <span class="arrow" aria-hidden="true">→</span>';
+ $('nextBtn').disabled=mode==='study'&&chosen===undefined;
+ if(mode==='exam'&&chosen!==undefined)opts.children[chosen].classList.add('selected');
+ if(mode==='study'&&chosen!==undefined)markStudy(chosen);else $('feedback').innerHTML=''}
+function markStudy(i){const q=list[idx];[...$('opts').children].forEach((b,j)=>{b.classList.toggle('correct',j===q.a);b.classList.toggle('wrong',j===i&&j!==q.a)});
+ const f=document.createElement('div');f.className='feedback';const b=document.createElement('b');b.textContent=i===q.a?'إجابة صحيحة':'إجابة غير صحيحة';f.append(b,document.createElement('br'),document.createTextNode(q.exp));
+ if(q.ref){const r=document.createElement('p');r.className='ref';r.textContent='المرجع: '+q.ref;f.append(r)}
+ $('feedback').replaceChildren(f)}
+window.answer=i=>{const q=list[idx];if(mode==='study'&&answers[q.id]!==undefined)return;answers[q.id]=i;
+ if(mode==='exam'){[...$('opts').children].forEach((b,j)=>b.classList.toggle('selected',j===i));return}
+ markStudy(i);$('nextBtn').disabled=false};
+window.nextQ=()=>{if(idx<list.length-1){idx++;render()}else finish()};
+window.prevQ=()=>{if(idx>0){idx--;render()}};
+function weakHtml(){const by={};list.forEach(q=>{by[q.cat]=by[q.cat]||[0,0];by[q.cat][1]++;if(answers[q.id]===q.a)by[q.cat][0]++});
+ return Object.entries(by).map(([c,v])=>'<div class="weakrow"><div class="row"><b></b><span>'+v[0]+' من '+v[1]+'</span></div><div class="bar" style="margin:8px 0 0"><i style="width:'+(v[0]/v[1]*100)+'%"></i></div></div>').join('')}
+function fillWeak(el){el.innerHTML='<h2 style="margin-top:20px">تحليل الضعف محورًا محورًا</h2>'+weakHtml();const cats=[...new Set(list.map(q=>q.cat))];[...el.querySelectorAll('.weakrow b')].forEach((b,i)=>b.textContent=cats[i])}
+function finish(){clearInterval(timer);const ok=list.filter(q=>answers[q.id]===q.a).length;$('score').textContent=ok+' من '+list.length+' — '+Math.round(ok/list.length*100)+'٪';fillWeak($('weak'));show('result','home')}
+window.showWeak=()=>{$('listTitle').textContent='تحليل الضعف';if(Object.keys(answers).length)fillWeak($('listBody'));else $('listBody').innerHTML='<p class="empty">حل أولًا، وسيظهر تحليلك هنا محورًا محورًا.</p>';show('list','home')};
+window.showFav=()=>{const f=favs();$('listTitle').textContent='المفضلة';const body=$('listBody');body.innerHTML='';
+ if(!f.length)body.innerHTML='<p class="empty">لا أسئلة محفوظة بعد. اضغط «حفظ في المفضلة» أثناء الحل.</p>';
+ else QS.filter(q=>f.includes(q.id)).forEach(q=>{const d=document.createElement('div');d.className='favitem';d.draggable=true;const p=document.createElement('p');p.className='q';p.textContent=q.q;const e=document.createElement('p');e.textContent=q.exp;d.append(p,e);body.append(d)});
+ show('list','fav')};
+</script></body></html>
