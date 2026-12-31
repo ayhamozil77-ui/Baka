@@ -78,7 +78,7 @@ h1{font-size:clamp(26px,6.4vw,38px);font-weight:700;line-height:1.45;margin:8px 
 .card{background:var(--card);border:1px solid var(--line2);border-radius:var(--r-card);padding:24px;margin-top:16px}
 .card h2{font-size:19px;font-weight:700;margin-bottom:8px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.chip{font-size:13px;font-weight:500;color:var(--muted);border:1px solid var(--line2);border-radius:var(--r-pill);padding:5px 13px}
+.chip{font:inherit;cursor:pointer;text-align:right;display:inline-flex;align-items:center;gap:8px;background:rgba(201,162,39,.08)}button.chip:hover,button.chip:focus-visible{border-color:var(--gold,#c9a227);color:var(--text,#fff);outline:none}.chip .cat-count{font-size:11px;font-weight:700;color:#07111f;background:var(--gold,#c9a227);border-radius:999px;padding:2px 8px;white-space:nowrap}.chip .cat-state{font-size:11px;opacity:.85;white-space:nowrap}.backrow{display:flex;justify-content:flex-start;margin-bottom:10px}.backbtn{font:inherit;cursor:pointer}.chip{font-size:13px;font-weight:500;color:var(--muted);border:1px solid var(--line2);border-radius:var(--r-pill);padding:5px 13px}
 .note{margin-top:16px;padding-top:16px;border-top:1px solid var(--line2);font-size:14px;color:var(--faint)}
 .note a{color:var(--gold2);font-weight:600;text-decoration:none}
 
@@ -211,7 +211,7 @@ button.chip{font:inherit;cursor:pointer;text-align:right;display:inline-flex;ali
 button.chip:hover,button.chip:focus-visible{border-color:var(--gold,#c9a227);color:var(--text,#fff);outline:none;transform:translateY(-1px)}
 .chip .cat-count{font-size:11px;font-weight:700;color:#07111f;background:var(--gold,#c9a227);border-radius:999px;padding:2px 8px;white-space:nowrap}
 .chip .cat-state{font-size:11px;opacity:.85;white-space:nowrap}
-.backrow{display:flex;justify-content:flex-start;margin-bottom:10px}
+.backrow{display:flex;justify-content:space-between;gap:10px;margin-bottom:10px}
 .backbtn{font:inherit;cursor:pointer}
 </style></head><body>
 <header><div class="brand"><span class="mark">E</span><span><b>Exregrad</b><small>امتحانات تنافسية ودعم أكاديمي</small></span></div><span class="beta">التطبيق الكامل</span></header>
@@ -229,7 +229,7 @@ button.chip:hover,button.chip:focus-visible{border-color:var(--gold,#c9a227);col
 </div>
 <div class="card"><h2>محاور التطبيق — اضغط أي محور لدراسة أسئلته</h2><div class="chips" id="cats"></div><p class="note">تدريب غير رسمي، وليس أسئلة الامتحان الرسمية. للاستفسار واتساب <a href="https://wa.me/962780380449">0780380449</a></p></div>
 </section>
-<section id="quiz" class="hidden"><div class="backrow"><button class="pill save backbtn" onclick="goHome()" aria-label="رجوع إلى محاور التطبيق">← رجوع للمحاور</button></div><div class="qhead"><span class="pill" id="pos"></span><span class="pill timer" id="timer"></span><button class="pill save" id="favBtn" onclick="toggleFav()"></button></div><div class="bar"><i id="prog"></i></div>
+<section id="quiz" class="hidden"><div class="backrow"><button class="pill save backbtn" onclick="goHome()" aria-label="رجوع إلى محاور التطبيق">← رجوع للمحاور</button><button class="pill save backbtn" id="restartBtn" onclick="restartFromFirst()" aria-label="بدء الدراسة من الأول">بدء من الأول</button></div><div class="qhead"><span class="pill" id="pos"></span><span class="pill timer" id="timer"></span><button class="pill save" id="favBtn" onclick="toggleFav()"></button></div><div class="bar"><i id="prog"></i></div>
 <div class="card" style="margin-top:0"><p class="q" id="qtext"></p><div class="opts" id="opts"></div><div id="feedback"></div></div>
 <div class="quiznav" aria-label="التنقل بين الأسئلة"><button class="btn btn-primary" id="nextBtn" onclick="nextQ()" aria-label="السؤال التالي">التالي <span class="arrow" aria-hidden="true">→</span></button><button class="btn btn-ghost" id="prevBtn" onclick="prevQ()" aria-label="السؤال السابق"><span class="arrow" aria-hidden="true">←</span> السابق</button></div></section>
 <section id="result" class="hidden"><div class="card" style="margin-top:0"><p class="eyebrow">نتيجتك</p><p class="score" id="score"></p><div id="weak"></div></div><div style="display:grid;gap:12px;margin-top:16px"><button class="btn btn-primary" onclick="restartStudy()">إعادة الدراسة</button><button class="btn btn-ghost" onclick="goHome()">الرئيسية</button></div></section>
@@ -245,6 +245,11 @@ let mode='study',idx=0,answers={},timer=null,left=0,list=QS,currentCat=null;
 const $=id=>document.getElementById(id);
 function renderCats(){const box=$('cats');box.innerHTML='';META.cats.forEach(c=>{const qs=QS.filter(q=>q.cat===c);const done=qs.filter(q=>answers[q.id]!==undefined).length;const b=document.createElement('button');b.type='button';b.className='chip';b.setAttribute('aria-label','دراسة أسئلة محور '+c+'، '+qs.length+' سؤال');const name=document.createElement('span');name.textContent=c;const count=document.createElement('span');count.className='cat-count';count.textContent=qs.length+' سؤال';const state=document.createElement('span');state.className='cat-state';state.textContent=done?('حللت '+done+' من '+qs.length):'اضغط للدراسة';b.append(name,count,state);b.onclick=()=>startCatStudy(c);box.append(b)})}
 renderCats();
+function posKey(cat){return 'exregrad-pos-'+META.slug+'-'+(cat||'__all')}
+function savePos(){if(mode!=='study')return;try{localStorage.setItem(posKey(currentCat),JSON.stringify({idx,answers}))}catch(e){}}
+function loadPos(cat){try{const d=JSON.parse(localStorage.getItem(posKey(cat))||'null');if(d&&Number.isInteger(d.idx))return d}catch(e){}return null}
+function clearPos(cat){try{localStorage.removeItem(posKey(cat))}catch(e){}}
+window.restartFromFirst=()=>{clearPos(currentCat);idx=0;answers={};savePos();render()};
 function count(el,to){const s=performance.now();const f=t=>{const p=Math.min(1,(t-s)/900);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
 count($('n1'),META.total);count($('n2'),META.exam);count($('n3'),META.minutes);
 try{const {animate}=await import('https://cdn.jsdelivr.net/npm/motion@12/+esm');animate('.hero',{opacity:[0,1],y:[20,0]},{type:'spring',stiffness:110,damping:19});animate('.mode',{opacity:[0,1],y:[16,0]},{delay:i=>.08+i*.07,type:'spring',stiffness:130,damping:20})}catch(e){}
@@ -254,9 +259,9 @@ function show(id,nav){['home','quiz','result','list'].forEach(x=>$(x).classList.
 window.goHome=()=>{clearInterval(timer);renderCats();show('home','home')};
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function pick(pool,n){if(n>=pool.length)return shuffle(pool);const by={};pool.forEach(q=>{(by[q.cat]=by[q.cat]||[]).push(q)});Object.values(by).forEach(v=>v.sort(()=>Math.random()-.5));const cats=shuffle(Object.keys(by));let out=[],i=0;while(out.length<n){let added=false;for(const c of cats){if(by[c][i]){out.push(by[c][i]);added=true;if(out.length===n)break}}if(!added)break;i++}return shuffle(out)}
-window.startStudy=()=>{mode='study';currentCat=null;list=QS;idx=0;answers={};clearInterval(timer);$('quiz').dataset.mode='study';$('timer').textContent='وضع الدراسة — كل الأسئلة';show('quiz','study');render()};
-window.startCatStudy=c=>{const qs=QS.filter(q=>q.cat===c);if(!qs.length)return;mode='study';currentCat=c;list=qs;idx=0;answers={};clearInterval(timer);$('quiz').dataset.mode='study';$('timer').textContent='دراسة محور: '+c;show('quiz','study');render()};
-window.restartStudy=()=>{if(currentCat)startCatStudy(currentCat);else startStudy()};
+window.startStudy=()=>{mode='study';currentCat=null;list=QS;const saved=loadPos(null);idx=saved?Math.min(saved.idx,list.length-1):0;answers=saved?(saved.answers||{}):{};clearInterval(timer);$('quiz').dataset.mode='study';$('timer').textContent='وضع الدراسة — كل الأسئلة';show('quiz','study');render()};
+window.startCatStudy=c=>{const qs=QS.filter(q=>q.cat===c);if(!qs.length)return;mode='study';currentCat=c;list=qs;const saved=loadPos(c);idx=saved?Math.min(saved.idx,list.length-1):0;answers=saved?(saved.answers||{}):{};clearInterval(timer);$('quiz').dataset.mode='study';$('timer').textContent='دراسة محور: '+c;show('quiz','study');render()};
+window.restartStudy=()=>{clearPos(currentCat);if(currentCat)startCatStudy(currentCat);else startStudy()};
 window.startExam=()=>{mode='exam';currentCat=null;idx=0;answers={};$('quiz').dataset.mode='exam';
  if(QS.length<=15)list=shuffle(QS);else{const spec=QS.filter(q=>!q.apt),apt=QS.filter(q=>q.apt);list=shuffle([...pick(spec,Math.min(META.spec,spec.length)),...pick(apt,Math.min(META.apt,apt.length))]);if(list.length<META.exam)list=shuffle([...list,...pick(QS.filter(q=>!list.includes(q)),META.exam-list.length)])}
  left=META.minutes*60;show('quiz','exam');render();clearInterval(timer);
@@ -265,7 +270,7 @@ window.startExam=()=>{mode='exam';currentCat=null;idx=0;answers={};$('quiz').dat
 function favs(){try{return JSON.parse(localStorage.getItem('exregrad-favs-'+META.slug)||'[]')}catch(e){return[]}}
 window.toggleFav=()=>{let f=favs();const id=list[idx].id;f=f.includes(id)?f.filter(x=>x!==id):[...f,id];localStorage.setItem('exregrad-favs-'+META.slug,JSON.stringify(f));renderFav()};
 function renderFav(){const on=favs().includes(list[idx].id);$('favBtn').classList.toggle('on',on);$('favBtn').textContent=on?'محفوظة في المفضلة':'حفظ في المفضلة'}
-function render(){const q=list[idx],chosen=answers[q.id];
+function render(){savePos();const rb=$('restartBtn');if(rb)rb.style.display=mode==='study'?'':'none';const q=list[idx],chosen=answers[q.id];
  $('pos').textContent='سؤال '+(idx+1)+' من '+list.length+' — '+q.cat;
  $('prog').style.width=((idx+1)/list.length*100)+'%';$('qtext').textContent=q.q;renderFav();
  const opts=$('opts');opts.innerHTML='';
@@ -279,7 +284,7 @@ function markStudy(i){const q=list[idx];[...$('opts').children].forEach((b,j)=>{
  const f=document.createElement('div');f.className='feedback';const b=document.createElement('b');b.textContent=i===q.a?'إجابة صحيحة':'إجابة غير صحيحة';f.append(b,document.createElement('br'),document.createTextNode(q.exp));
  if(q.ref){const r=document.createElement('p');r.className='ref';r.textContent='المرجع: '+q.ref;f.append(r)}
  $('feedback').replaceChildren(f)}
-window.answer=i=>{const q=list[idx];if(mode==='study'&&answers[q.id]!==undefined)return;answers[q.id]=i;
+window.answer=i=>{const q=list[idx];if(mode==='study'&&answers[q.id]!==undefined)return;answers[q.id]=i;savePos();
  if(mode==='exam'){[...$('opts').children].forEach((b,j)=>b.classList.toggle('selected',j===i));return}
  markStudy(i);$('nextBtn').disabled=false};
 window.nextQ=()=>{if(idx<list.length-1){idx++;render()}else finish()};
@@ -287,7 +292,7 @@ window.prevQ=()=>{if(idx>0){idx--;render()}};
 function weakHtml(){const by={};list.forEach(q=>{by[q.cat]=by[q.cat]||[0,0];by[q.cat][1]++;if(answers[q.id]===q.a)by[q.cat][0]++});
  return Object.entries(by).map(([c,v])=>'<div class="weakrow"><div class="row"><b></b><span>'+v[0]+' من '+v[1]+'</span></div><div class="bar" style="margin:8px 0 0"><i style="width:'+(v[0]/v[1]*100)+'%"></i></div></div>').join('')}
 function fillWeak(el){el.innerHTML='<h2 style="margin-top:20px">تحليل الضعف محورًا محورًا</h2>'+weakHtml();const cats=[...new Set(list.map(q=>q.cat))];[...el.querySelectorAll('.weakrow b')].forEach((b,i)=>b.textContent=cats[i])}
-function finish(){clearInterval(timer);const ok=list.filter(q=>answers[q.id]===q.a).length;$('score').textContent=ok+' من '+list.length+' — '+Math.round(ok/list.length*100)+'٪';fillWeak($('weak'));show('result','home')}
+function finish(){clearInterval(timer);if(mode==='study')clearPos(currentCat);const ok=list.filter(q=>answers[q.id]===q.a).length;$('score').textContent=ok+' من '+list.length+' — '+Math.round(ok/list.length*100)+'٪';fillWeak($('weak'));show('result','home')}
 window.showWeak=()=>{$('listTitle').textContent='تحليل الضعف';if(Object.keys(answers).length)fillWeak($('listBody'));else $('listBody').innerHTML='<p class="empty">حل أولًا، وسيظهر تحليلك هنا محورًا محورًا.</p>';show('list','home')};
 window.showFav=()=>{const f=favs();$('listTitle').textContent='المفضلة';const body=$('listBody');body.innerHTML='';
  if(!f.length)body.innerHTML='<p class="empty">لا أسئلة محفوظة بعد. اضغط «حفظ في المفضلة» أثناء الحل.</p>';
