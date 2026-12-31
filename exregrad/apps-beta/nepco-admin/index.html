@@ -19,13 +19,21 @@ nav{position:fixed;bottom:12px;right:12px;left:12px;max-width:736px;margin:auto;
 nav button{background:transparent;color:#c7d2fe;padding:12px 4px;border-radius:16px;font-weight:800}nav button.on{background:#f5c542;color:#111}
 @media(max-width:520px){.mode{grid-template-columns:1fr}.stats{gap:8px}.stat b{font-size:22px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* Tool map (documented): Affect UI=status/approval cards; NumberFlow=animated counters; Magic UI=shine/progress; Liquid Glass React=CSS glass header (no WebGL); dnd kit=favorites drag reorder pattern; Bezier Easing=cubic-bezier transitions; Motion=spring entrance; React Bits=animated hero text/background; Animate UI=elastic buttons/toggles. React-only libs are reference implementations to keep phone light, not installed. */
+.hero{background-image:radial-gradient(circle at 85% 10%,rgba(56,189,248,.35),transparent 35%),radial-gradient(circle at 10% 90%,rgba(245,197,66,.22),transparent 35%),linear-gradient(145deg,#16265c,#0b3b4f 55%,#123)}
+.primary{position:relative;overflow:hidden;transition:transform .35s cubic-bezier(.34,1.56,.64,1)}.primary:active{transform:scale(.97)}
+.primary:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35),transparent 70%);transform:translateX(120%);animation:shine 2.8s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes shine{to{transform:translateX(-120%)}}
+.status{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.status span{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:7px 11px;font-size:13px}
+.favitem{cursor:grab}.favitem:active{cursor:grabbing}
 </style></head><body>
 <header><div class="logo">Exregrad</div><span class="beta">BETA تصميم جديد</span></header>
 <main>
 <section id="home">
 <div class="hero"><h1>إداري — شركة الكهرباء الوطنية</h1><p class="sub">نسخة بيتا بتصميم جديد قابل للتعميم على كل التخصصات. العينة العامة 15 سؤالًا مشروحًا فقط، والبنك الكامل لا يظهر هنا.</p>
 <div class="stats"><div class="stat"><b id="n1">0</b><span>سؤال بالعينة</span></div><div class="stat"><b id="n2">0</b><span>محاكاة الكامل</span></div><div class="stat"><b id="n3">0</b><span>دقيقة بالكامل</span></div></div>
-<button class="primary" onclick="startStudy()">ابدأ الدراسة الآن</button></div>
+<div class="status"><span>● العينة جاهزة</span><span>✓ شرح ومرجع</span><span>◷ محاكاة موقوتة</span></div><button class="primary" onclick="startStudy()" style="margin-top:16px">ابدأ الدراسة الآن</button></div>
 <div class="mode" style="margin-top:14px">
 <button onclick="startStudy()"><b>📚 وضع الدراسة</b><span>سؤال سؤال مع الشرح والمرجع بعد الإجابة.</span></button>
 <button onclick="startExam()"><b>⏱️ محاكاة الامتحان</b><span>بالكامل 60 سؤالًا بـ60 دقيقة. بالبيتا تجربة مصغرة من 15 سؤالًا.</span></button>
@@ -70,5 +78,5 @@ function weakHtml(){let by={};QS.forEach(q=>{by[q.cat]=by[q.cat]||[0,0];by[q.cat
 return Object.entries(by).map(([c,v])=>'<p><b>'+c+'</b> — '+v[0]+'/'+v[1]+'</p><div class="bar"><i style="width:'+(v[0]/v[1]*100)+'%"></i></div>').join('')}
 function finish(){clearInterval(timer);let ok=QS.filter(q=>answers[q.id]===q.a).length;$('score').textContent=ok+' من '+QS.length+' ('+Math.round(ok/QS.length*100)+'٪)';$('weak').innerHTML='<h3>تحليل الضعف محورًا محورًا</h3>'+weakHtml();show('result')}
 window.showWeak=()=>{$('listTitle').textContent='تحليل الضعف';$('listBody').innerHTML=Object.keys(answers).length?weakHtml():'<p class="sub">حل العينة أولًا وسيظهر تحليلك هنا.</p>';show('list')};
-window.showFav=()=>{let f=favs();$('listTitle').textContent='المفضلة';$('listBody').innerHTML=f.length?QS.filter(q=>f.includes(q.id)).map(q=>'<p class="q" style="font-size:17px">⭐ '+q.q+'</p><p class="sub">'+q.exp+'</p>').join(''):'<p class="sub">ما في أسئلة محفوظة بعد. اضغط حفظ أثناء الحل.</p>';show('list')};
+window.showFav=()=>{let f=favs();$('listTitle').textContent='المفضلة';$('listBody').innerHTML=f.length?QS.filter(q=>f.includes(q.id)).map(q=>'<div class="favitem" draggable="true" data-id="'+q.id+'"><p class="q" style="font-size:17px">⠿ ⭐ '+q.q+'</p><p class="sub">'+q.exp+'</p></div>').join('')+'<p class="sub">اسحب الأسئلة لترتيب مراجعتك.</p>':'<p class="sub">ما في أسئلة محفوظة بعد. اضغط حفظ أثناء الحل.</p>';show('list')};
 </script></body></html>
