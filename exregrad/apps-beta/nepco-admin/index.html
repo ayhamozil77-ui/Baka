@@ -140,6 +140,52 @@ nav button.on{background:linear-gradient(180deg,var(--gold2),var(--gold));color:
  .card{padding:20px}
  .q{font-size:19px}
 }
+
+/* beta4: صفحة واحدة على الهاتف — خط أصغر متناسق دون تمرير في الحالة العادية */
+html,body{height:100dvh;overflow:hidden}
+body{display:flex;flex-direction:column}
+header{flex:none;padding:8px 16px}
+.mark{width:30px;height:30px;font-size:15px;border-radius:9px}
+.brand b{font-size:16px}.brand small{font-size:10px}
+main{flex:1;min-height:0;width:100%;padding:10px 12px 86px;display:flex;flex-direction:column}
+main>section{min-height:0}
+#home{display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.hero{padding:16px 18px 14px;border-radius:20px}
+.eyebrow{font-size:11px}h1{font-size:clamp(21px,3.4dvh,27px);line-height:1.35;margin:4px 0 5px}
+.lead{font-size:13.5px;line-height:1.6}
+.stats{gap:8px;margin:12px 0 10px}.stat{padding:8px 4px 7px;border-radius:13px}
+.stat b{font-size:21px;line-height:1.25}.stat span{font-size:11px}
+.btn{min-height:48px;font-size:15.5px;border-radius:13px}
+.modes{gap:8px;margin-top:0}.mode{padding:11px 12px;border-radius:16px}
+.mode .ic{width:30px;height:30px;border-radius:9px;margin-bottom:6px}
+.mode b{font-size:14.5px;line-height:1.4}.mode span{font-size:11.5px;line-height:1.55}
+#home .card{padding:12px 14px;margin-top:0;border-radius:16px}
+#home .card h2{font-size:15px;margin-bottom:2px}.chips{gap:5px;margin-top:7px}
+.chip{font-size:11px;padding:3px 9px}.note{margin-top:8px;padding-top:8px;font-size:11.5px;line-height:1.6}
+#quiz{display:flex;flex-direction:column;min-height:0}
+.qhead{flex:none;gap:6px}.pill{font-size:11.5px;padding:3px 10px}
+.bar{flex:none;height:5px;margin:8px 0}
+#quiz .card{flex:1;min-height:0;overflow:hidden;padding:14px 14px 12px;border-radius:18px;display:flex;flex-direction:column}
+.q{font-size:clamp(15.5px,2.35dvh,18px);line-height:1.6;font-weight:600}
+.opts{margin-top:10px;gap:7px}
+.opt{gap:9px;padding:9px 11px;border-radius:13px;font-size:clamp(13px,1.95dvh,15px);line-height:1.5;align-items:center}
+.opt .letter{width:25px;height:25px;border-radius:8px;font-size:12.5px;margin-top:0}
+.feedback{margin-top:9px;padding:9px 11px;border-radius:13px;font-size:13px;line-height:1.55}
+.feedback .ref{margin-top:4px;font-size:11.5px}
+.next{flex:none;margin-top:8px}
+#result,#list{display:flex;flex-direction:column;min-height:0}
+#result .card,#list .card{flex:1;min-height:0;overflow:auto;padding:16px;border-radius:18px}
+.score{font-size:27px}.weakrow{margin-top:10px}.weakrow .row{font-size:13.5px}
+.favitem{padding:10px 0}.favitem .q{font-size:14px}.favitem p{font-size:13px;line-height:1.6}
+nav{bottom:8px;right:10px;left:10px;padding:5px;border-radius:17px}
+nav button{padding:6px 2px;font-size:11.5px;gap:1px;border-radius:12px}
+nav svg{width:18px;height:18px}
+@media(max-height:700px){
+ .lead{display:none}.mode span{display:none}.mode .ic{margin-bottom:4px}
+ #home .card .note{display:none}.stats{margin:9px 0 8px}
+ .q{font-size:15px}.opt{padding:7px 10px;font-size:12.8px}
+ .feedback{font-size:12.3px;line-height:1.45}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
