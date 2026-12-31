@@ -1,54 +1,288 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>exregrad | معاينة محاسبة – 15 سؤال</title>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07111f"><title>Exregrad — معاينة محاسبة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,'Segoe UI',Tahoma,Arial,sans-serif;background:linear-gradient(160deg,#062a3a,#0b4f5c 55%,#0e7c86);color:#102a33;min-height:100vh}
-.wrap{max-width:720px;margin:auto;padding:18px 14px 40px}
-header{text-align:center;color:#fff;padding:18px 0 8px}.logo{font-size:44px;font-weight:900;color:#2dd4bf;line-height:1}.brand{font-size:28px;font-weight:800;letter-spacing:1px}
-.badge{display:inline-block;background:#f5c451;color:#5b4300;font-weight:800;border-radius:999px;padding:6px 16px;margin-top:10px}
-.card{background:#fff;border-radius:20px;padding:22px;box-shadow:0 18px 45px rgba(0,0,0,.28);margin-top:16px}
-.bar{height:10px;background:#e2eef0;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#0e7c86,#2dd4bf);transition:.3s}
-.meta{display:flex;justify-content:space-between;color:#52707a;font-weight:700;margin:12px 0}.cat{color:#0e7c86}
-h1{font-size:21px;line-height:1.7;margin:8px 0 18px}
-.opt{display:block;width:100%;text-align:right;background:#f4f9fa;border:2px solid #d7e7ea;border-radius:14px;padding:14px 16px;margin:10px 0;font-size:17px;cursor:pointer;font-family:inherit}
-.opt:hover{border-color:#0e7c86}.opt.ok{background:#e6f7ee;border-color:#1da35c}.opt.bad{background:#fdecec;border-color:#d64545}.opt:disabled{cursor:default;color:#102a33}
-.exp{display:none;background:#fff8e6;border:1px solid #f0d48a;border-radius:14px;padding:14px;line-height:1.8;margin-top:14px}
-.next{display:none;width:100%;margin-top:16px;background:#0e7c86;color:#fff;border:0;border-radius:14px;padding:15px;font-size:18px;font-weight:800;cursor:pointer;font-family:inherit}
-.score{text-align:center}.score b{font-size:56px;color:#0e7c86}
-a.wa{display:block;text-align:center;background:#1da35c;color:#fff;text-decoration:none;border-radius:14px;padding:15px;font-size:18px;font-weight:800;margin-top:14px}
-.note{color:#52707a;line-height:1.8;text-align:center}
-</style></head><body><div class="wrap">
-<header><div class="logo">✕</div><div class="brand">exregrad</div><div class="badge">نسخة معاينة – 15 سؤال محاسبة</div></header>
-<div class="card" id="quiz">
-<div class="bar"><i id="bar" style="width:0%"></i></div>
-<div class="meta"><span id="prog"></span><span class="cat" id="cat"></span><span id="sc"></span></div>
-<h1 id="q"></h1><div id="opts"></div><div class="exp" id="exp"></div>
-<button class="next" id="next" onclick="nextQ()">السؤال التالي</button>
+/* Exregrad Arabic Identity v1 — ثابتة + طبقة تخصص
+   الخط: IBM Plex Sans Arabic فقط. الأوزان: 400 نص، 500 ثانوي، 600 عناوين فرعية/أزرار، 700 عناوين/أرقام.
+   الأدوات: Motion (فعلي CDN) + NumberFlow (محاولة + بديل) + Bézier Easing (فعلي)؛
+   Affect/Magic/Animate/Liquid Glass/dnd/React Bits = مرجع تنفيذ خفيف موثق، لا React مثقل للهاتف. */
+:root{
+ --ink:#07111f;--surface:#0c1a2e;--card:#0f2138;--card2:#122842;
+ --gold:#c9a227;--gold2:#e6c96a;--gold-ink:#1a1405;
+ --teal:#2bb3a3;--text:#f5f1e6;--muted:#a7b3c4;--faint:#7e8da3;
+ --line:rgba(201,162,39,.22);--line2:rgba(255,255,255,.08);
+ --ok:#2f9e6e;--bad:#c7504a;
+ --r-card:20px;--r-btn:14px;--r-pill:999px;
+ --ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.4,.64,1);
+ --font:"IBM Plex Sans Arabic",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);font-weight:400;background:var(--ink);color:var(--text);line-height:1.8;-webkit-font-smoothing:antialiased}
+button{font-family:var(--font);cursor:pointer;border:0;background:none;color:inherit}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:3px;border-radius:8px}
+
+/* الهيدر الزجاجي */
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;
+ padding:14px 20px;background:rgba(7,17,31,.72);backdrop-filter:blur(18px) saturate(150%);
+ border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px}
+.mark{width:34px;height:34px;border:1.5px solid var(--gold);border-radius:10px;display:grid;place-items:center;color:var(--gold2);font-weight:700;font-size:17px}
+.brand b{font-size:18px;font-weight:700;letter-spacing:.2px}
+.brand small{display:block;font-size:11px;font-weight:500;color:var(--muted);line-height:1.3}
+.beta{font-size:12px;font-weight:600;color:var(--gold2);border:1px solid var(--line);border-radius:var(--r-pill);padding:4px 12px}
+
+main{max-width:720px;margin:0 auto;padding:24px 16px 120px}
+section{animation:rise .5s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hidden{display:none!important}
+
+/* الهيرو + طبقة التخصص (إداري/طاقة: خطوط دائرة رفيعة + برق هندسي) */
+.hero{position:relative;overflow:hidden;background:linear-gradient(160deg,var(--card2),var(--surface) 70%);
+ border:1px solid var(--line);border-radius:24px;padding:32px 24px 28px}
+.hero:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+ background:
+  radial-gradient(420px 220px at 88% -10%,rgba(201,162,39,.16),transparent 65%),
+  repeating-linear-gradient(90deg,transparent 0 47px,rgba(255,255,255,.025) 47px 48px),
+  repeating-linear-gradient(0deg,transparent 0 47px,rgba(255,255,255,.025) 47px 48px)}
+.hero>*{position:relative}
+.eyebrow{font-size:13px;font-weight:600;color:var(--gold2);letter-spacing:.4px}
+h1{font-size:clamp(26px,6.4vw,38px);font-weight:700;line-height:1.45;margin:8px 0 10px}
+.lead{font-size:16px;color:var(--muted);max-width:34em}
+.spec-motif{position:absolute;top:22px;left:22px;color:rgba(230,201,106,.55)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0 20px}
+.stat{background:rgba(7,17,31,.45);border:1px solid var(--line2);border-radius:16px;padding:16px 6px 12px;text-align:center}
+.stat b{display:block;font-size:28px;font-weight:700;line-height:1.3;color:var(--gold2);font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;font-weight:500;color:var(--muted)}
+
+/* الأزرار */
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:58px;
+ border-radius:var(--r-btn);font-size:17px;font-weight:600;transition:transform .25s var(--spring),box-shadow .25s var(--ease)}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:linear-gradient(180deg,var(--gold2),var(--gold));color:var(--gold-ink);box-shadow:0 10px 28px rgba(201,162,39,.22)}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.btn svg{flex:none}
+
+/* بطاقات الأوضاع */
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.mode{text-align:right;background:var(--card);border:1px solid var(--line2);border-radius:var(--r-card);
+ padding:20px;transition:transform .3s var(--spring),border-color .3s var(--ease)}
+.mode:active{transform:scale(.98)}
+.mode .ic{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center;color:var(--gold2);margin-bottom:12px}
+.mode b{display:block;font-size:17px;font-weight:600;line-height:1.5}
+.mode span{font-size:14px;color:var(--muted);line-height:1.75}
+
+.card{background:var(--card);border:1px solid var(--line2);border-radius:var(--r-card);padding:24px;margin-top:16px}
+.card h2{font-size:19px;font-weight:700;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{font-size:13px;font-weight:500;color:var(--muted);border:1px solid var(--line2);border-radius:var(--r-pill);padding:5px 13px}
+.note{margin-top:16px;padding-top:16px;border-top:1px solid var(--line2);font-size:14px;color:var(--faint)}
+.note a{color:var(--gold2);font-weight:600;text-decoration:none}
+
+/* السؤال */
+.qhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pill{font-size:13px;font-weight:600;color:var(--muted);border:1px solid var(--line2);border-radius:var(--r-pill);padding:5px 13px;background:var(--surface)}
+.pill.timer{color:var(--gold2);border-color:var(--line);font-variant-numeric:tabular-nums}
+.pill.save{margin-inline-start:auto;display:inline-flex;align-items:center;gap:6px;transition:transform .25s var(--spring)}
+.pill.save.on{color:var(--gold2);border-color:var(--gold)}
+.bar{height:6px;background:rgba(255,255,255,.07);border-radius:var(--r-pill);overflow:hidden;margin:16px 0}
+.bar i{display:block;height:100%;border-radius:var(--r-pill);background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .55s var(--ease)}
+.q{font-size:20px;font-weight:600;line-height:1.9}
+.opts{margin-top:20px;display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:right;background:var(--surface);
+ border:1px solid var(--line2);border-radius:16px;padding:16px;font-size:16px;line-height:1.8;
+ transition:border-color .25s var(--ease),background .25s var(--ease),transform .25s var(--spring)}
+.opt:active{transform:scale(.99)}
+.opt .letter{flex:none;width:30px;height:30px;border-radius:9px;border:1px solid var(--line);display:grid;place-items:center;font-size:14px;font-weight:700;color:var(--gold2);margin-top:2px}
+.opt.correct{border-color:var(--ok);background:rgba(47,158,110,.12)}
+.opt.correct .letter{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:rgba(199,80,74,.1)}
+.opt.wrong .letter{background:var(--bad);border-color:var(--bad);color:#fff}
+.feedback{margin-top:18px;border:1px solid rgba(43,179,163,.35);background:rgba(43,179,163,.08);border-radius:16px;padding:18px}
+.feedback b{font-weight:700}
+.feedback .ref{margin-top:10px;font-size:13px;color:var(--faint)}
+.feedback .ref b{color:var(--muted);font-weight:600}
+.next{margin-top:16px}
+
+/* النتيجة والقوائم */
+.score{font-size:34px;font-weight:700;color:var(--gold2);line-height:1.4}
+.weakrow{margin-top:16px}
+.weakrow .row{display:flex;justify-content:space-between;font-size:15px;font-weight:500}
+.weakrow .row b{font-weight:600}
+.favitem{padding:16px 0;border-bottom:1px solid var(--line2);cursor:grab}
+.favitem:last-of-type{border-bottom:0}
+.favitem .q{font-size:16px}
+.favitem p{color:var(--muted);font-size:15px;margin-top:6px}
+.empty{color:var(--muted)}
+
+/* التنقل السفلي */
+nav{position:fixed;bottom:14px;right:14px;left:14px;z-index:20;max-width:692px;margin:0 auto;
+ display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:6px;border-radius:20px;
+ background:rgba(9,22,40,.78);backdrop-filter:blur(20px) saturate(150%);border:1px solid var(--line)}
+nav button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 2px;border-radius:14px;
+ font-size:13px;font-weight:600;color:var(--muted);transition:background .3s var(--ease),color .3s var(--ease)}
+nav button.on{background:linear-gradient(180deg,var(--gold2),var(--gold));color:var(--gold-ink)}
+
+@media(max-width:520px){
+ main{padding:18px 14px 118px}
+ .hero{padding:26px 20px 24px}
+ .modes{grid-template-columns:1fr 1fr;gap:10px}
+ .mode{padding:16px}
+ .mode span{font-size:13px}
+ .stat b{font-size:24px}
+ .card{padding:20px}
+ .q{font-size:19px}
+}
+
+/* beta4: صفحة واحدة على الهاتف — خط أصغر متناسق دون تمرير في الحالة العادية */
+html,body{height:100dvh;overflow:hidden}
+body{display:flex;flex-direction:column}
+header{flex:none;padding:8px 16px}
+.mark{width:30px;height:30px;font-size:15px;border-radius:9px}
+.brand b{font-size:16px}.brand small{font-size:10px}
+main{flex:1;min-height:0;width:100%;padding:10px 12px 86px;display:flex;flex-direction:column}
+main>section{min-height:0}
+#home{display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.hero{padding:16px 18px 14px;border-radius:20px}
+.eyebrow{font-size:11px}h1{font-size:clamp(21px,3.4dvh,27px);line-height:1.35;margin:4px 0 5px}
+.lead{font-size:13.5px;line-height:1.6}
+.stats{gap:8px;margin:12px 0 10px}.stat{padding:8px 4px 7px;border-radius:13px}
+.stat b{font-size:21px;line-height:1.25}.stat span{font-size:11px}
+.btn{min-height:48px;font-size:15.5px;border-radius:13px}
+.modes{gap:8px;margin-top:0}.mode{padding:11px 12px;border-radius:16px}
+.mode .ic{width:30px;height:30px;border-radius:9px;margin-bottom:6px}
+.mode b{font-size:14.5px;line-height:1.4}.mode span{font-size:11.5px;line-height:1.55}
+#home .card{padding:12px 14px;margin-top:0;border-radius:16px}
+#home .card h2{font-size:15px;margin-bottom:2px}.chips{gap:5px;margin-top:7px}
+.chip{font-size:11px;padding:3px 9px}.note{margin-top:8px;padding-top:8px;font-size:11.5px;line-height:1.6}
+#quiz{display:flex;flex-direction:column;min-height:0}
+.qhead{flex:none;gap:6px}.pill{font-size:11.5px;padding:3px 10px}
+.bar{flex:none;height:5px;margin:8px 0}
+#quiz .card{flex:1;min-height:0;overflow:hidden;padding:14px 14px 12px;border-radius:18px;display:flex;flex-direction:column}
+.q{font-size:clamp(15.5px,2.35dvh,18px);line-height:1.6;font-weight:600}
+.opts{margin-top:10px;gap:7px}
+.opt{gap:9px;padding:9px 11px;border-radius:13px;font-size:clamp(13px,1.95dvh,15px);line-height:1.5;align-items:center}
+.opt .letter{width:25px;height:25px;border-radius:8px;font-size:12.5px;margin-top:0}
+.feedback{margin-top:9px;padding:9px 11px;border-radius:13px;font-size:13px;line-height:1.55}
+.feedback .ref{margin-top:4px;font-size:11.5px}
+.next{flex:none;margin-top:8px}
+#result,#list{display:flex;flex-direction:column;min-height:0}
+#result .card,#list .card{flex:1;min-height:0;overflow:auto;padding:16px;border-radius:18px}
+.score{font-size:27px}.weakrow{margin-top:10px}.weakrow .row{font-size:13.5px}
+.favitem{padding:10px 0}.favitem .q{font-size:14px}.favitem p{font-size:13px;line-height:1.6}
+nav{bottom:8px;right:10px;left:10px;padding:5px;border-radius:17px}
+nav button{padding:6px 2px;font-size:11.5px;gap:1px;border-radius:12px}
+nav svg{width:18px;height:18px}
+@media(max-height:700px){
+ .lead{display:none}.mode span{display:none}.mode .ic{margin-bottom:4px}
+ #home .card .note{display:none}.stats{margin:9px 0 8px}
+ .q{font-size:15px}.opt{padding:7px 10px;font-size:12.8px}
+ .feedback{font-size:12.3px;line-height:1.45}
+}
+
+/* beta6: التالي يمين، السابق يسار */
+#quiz .card{padding:13px 13px 11px}
+#quiz .opts{flex:1;min-height:0;grid-template-rows:repeat(4,minmax(0,1fr))}
+#quiz .opt{min-height:0;height:100%}
+#quiz[data-mode="exam"] .q{font-size:clamp(16px,2.45dvh,19px)}
+#quiz[data-mode="exam"] .opt{font-size:clamp(13.5px,2.05dvh,15.5px);padding:10px 12px}
+#quiz[data-mode="exam"] .pill.timer{font-size:15px;font-weight:700;padding:4px 14px;min-width:76px;text-align:center}
+.opt.selected{border-color:var(--gold);background:rgba(201,162,39,.14);box-shadow:inset 0 0 0 1px var(--gold)}
+.opt.selected .letter{background:var(--gold);border-color:var(--gold);color:var(--gold-ink)}
+.quiznav{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:9px}
+.quiznav .btn{min-height:50px;font-size:16px}
+.quiznav .arrow{font-size:21px;line-height:1;font-weight:700}
+.quiznav .btn:disabled{opacity:.38;cursor:not-allowed;box-shadow:none}
+@media(max-height:700px){
+ #quiz .card{padding:11px}
+ #quiz[data-mode="exam"] .q{font-size:15.5px;line-height:1.5}
+ #quiz[data-mode="exam"] .opt{font-size:13px;padding:7px 10px;line-height:1.45}
+ .quiznav .btn{min-height:46px;font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+.q,.opt,.feedback{overflow-wrap:anywhere}
+#quiz .card{overflow-y:auto}
+[dir="ltr"]{text-align:left}
+</style></head><body>
+<header><div class="brand"><span class="mark">E</span><span><b>Exregrad</b><small>امتحانات تنافسية ودعم أكاديمي</small></span></div><span class="beta">عينة مجانية</span></header>
+<main>
+<section id="home"><div class="hero">
+<svg class="spec-motif" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10m6 10V4m6 16v-8m4 8H2"/><path d="m4 7 6-3 6 5 4-4"/></svg>
+<p class="eyebrow">تطبيق تخصص — عينة مجانية</p><h1>معاينة محاسبة</h1><p class="lead">ابدأ بعينة 15 سؤالًا مشروحًا بمرجعه، ثم جرّب محاكاة الامتحان.</p>
+<div class="stats"><div class="stat"><b id="n1">0</b><span>سؤال بالعينة</span></div><div class="stat"><b id="n2">0</b><span>سؤال بالمحاكاة</span></div><div class="stat"><b id="n3">0</b><span>دقيقة بالمحاكاة</span></div></div>
+<button class="btn btn-primary" onclick="startStudy()">ابدأ الدراسة الآن</button></div>
+<div class="modes">
+<button class="mode" onclick="startStudy()"><span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13Z"/></svg></span><b>وضع الدراسة</b><span>سؤالًا سؤالًا، مع الشرح والمرجع بعد كل إجابة.</span></button>
+<button class="mode" onclick="startExam()"><span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></span><b>محاكاة الامتحان</b><span>15 سؤالًا بـ15 دقيقة، بتركيبة التخصص والكفايات.</span></button>
+<button class="mode" onclick="showFav()"><span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9L12 3.5Z"/></svg></span><b>المفضلة</b><span>أسئلتك المحفوظة وأخطاؤك جاهزة للمراجعة.</span></button>
+<button class="mode" onclick="showWeak()"><span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg></span><b>تحليل الضعف</b><span>نتيجتك محورًا محورًا لتعرف أين تركز.</span></button>
 </div>
-<div class="card score" id="done" style="display:none">
-<h1>انتهت المعاينة</h1><b id="final"></b>
-<p class="note">هذه معاينة من 15 سؤالاً. النسخة الكاملة فيها <b>500 سؤال</b> مع شرح لكل سؤال وامتحان تجريبي 60 سؤالاً بـ60 دقيقة وتحليل نقاط الضعف.</p>
-<a class="wa" href="https://wa.me/962780380449">اطلب النسخة الكاملة واتساب 0780380449</a>
-<button class="next" style="display:block" onclick="location.reload()">إعادة المعاينة</button>
-</div></div>
-<script>
-const Q=[{"cat": "محاسبة مالية", "q": "أي مما يلي يعبّر بشكل صحيح عن المعادلة المحاسبية الأساسية؟", "o": ["الأصول + الالتزامات = حقوق الملكية", "الأصول = الالتزامات + حقوق الملكية", "الأصول = الالتزامات − حقوق الملكية", "حقوق الملكية = الأصول + الالتزامات"], "a": 1, "e": "كل ما تملكه المنشأة (الأصول) مموّل إما من الدائنين (الالتزامات) أو من الملاك (حقوق الملكية)، ولذلك يتساوى طرفا المعادلة دائماً."}, {"cat": "محاسبة مالية", "q": "اشترت شركة معدات بمبلغ 12,000 دينار، عمرها الإنتاجي 6 سنوات وبدون قيمة متبقية. ما قسط الاستهلاك السنوي بطريقة القسط الثابت؟", "o": ["1,500 دينار", "2,400 دينار", "3,000 دينار", "2,000 دينار"], "a": 3, "e": "قسط الاستهلاك = (التكلفة − القيمة المتبقية) ÷ العمر الإنتاجي = 12,000 ÷ 6 = 2,000 دينار سنوياً."}, {"cat": "محاسبة تكاليف", "q": "تتكون التكلفة الأولية (Prime Cost) من:", "o": ["المواد المباشرة + الأجور المباشرة", "الأجور المباشرة + التكاليف الصناعية غير المباشرة", "المواد المباشرة + التكاليف الصناعية غير المباشرة", "المواد غير المباشرة + الأجور غير المباشرة"], "a": 0, "e": "التكلفة الأولية هي مجموع التكاليف المباشرة القابلة للتتبع للمنتج: المواد المباشرة والأجور المباشرة."}, {"cat": "محاسبة إدارية", "q": "يُباع منتج بسعر 25 ديناراً للوحدة، وتكاليفه المتغيرة 15 ديناراً للوحدة، وإجمالي التكاليف الثابتة 60,000 دينار. ما نقطة التعادل بالوحدات؟", "o": ["4,000 وحدة", "2,400 وحدة", "6,000 وحدة", "1,500 وحدة"], "a": 2, "e": "هامش المساهمة للوحدة = 25 − 15 = 10 دنانير. نقطة التعادل = 60,000 ÷ 10 = 6,000 وحدة."}, {"cat": "تدقيق", "q": "أي مما يلي يُعد عادةً أكثر أدلة التدقيق موثوقية؟", "o": ["إفادات الإدارة الشفوية", "المستندات الداخلية المعدّة دون رقابة", "الملاحظة العابرة أثناء الزيارة", "المصادقات الخارجية المستقلة"], "a": 3, "e": "الأدلة الواردة من مصادر خارجية مستقلة، مثل مصادقات البنوك والعملاء، أكثر موثوقية من الأدلة الداخلية أو إفادات الإدارة."}, {"cat": "ضرائب", "q": "ما النسبة العامة لضريبة المبيعات العامة في الأردن؟", "o": ["16٪", "10٪", "5٪", "20٪"], "a": 0, "e": "النسبة العامة لضريبة المبيعات في الأردن هي 16٪، مع وجود نسب خاصة وسلع معفاة أو خاضعة لنسبة الصفر وفق القانون."}, {"cat": "محاسبة حكومية", "q": "تمتد السنة المالية في المملكة الأردنية الهاشمية من:", "o": ["1 نيسان إلى 31 آذار", "1 تموز إلى 30 حزيران", "1 كانون الثاني إلى 31 كانون الأول", "1 تشرين الأول إلى 30 أيلول"], "a": 2, "e": "السنة المالية الحكومية في الأردن هي السنة الميلادية نفسها، من 1 كانون الثاني حتى 31 كانون الأول."}, {"cat": "موازنات", "q": "الجهة الحكومية المسؤولة أساساً عن إعداد الموازنة العامة للدولة في الأردن هي:", "o": ["البنك المركزي الأردني", "دائرة الموازنة العامة", "ديوان المحاسبة", "دائرة ضريبة الدخل والمبيعات"], "a": 1, "e": "دائرة الموازنة العامة، التابعة لوزارة المالية، هي الجهة المسؤولة عن إعداد مشروع الموازنة العامة للدولة."}, {"cat": "تحليل مالي", "q": "إذا كانت الأصول المتداولة 90,000 دينار والالتزامات المتداولة 45,000 دينار، فما نسبة التداول؟", "o": ["0.5 مرة", "1.5 مرة", "2.5 مرة", "2 مرة"], "a": 3, "e": "نسبة التداول = الأصول المتداولة ÷ الالتزامات المتداولة = 90,000 ÷ 45,000 = 2 مرة."}, {"cat": "معايير دولية", "q": "وفق معيار المحاسبة الدولي IAS 2، أي صيغة لتكلفة المخزون غير مسموح بها؟", "o": ["الوارد أخيراً صادر أولاً LIFO", "الوارد أولاً صادر أولاً FIFO", "المتوسط المرجح", "التحديد المحدد للتكلفة"], "a": 0, "e": "يحظر IAS 2 استخدام طريقة الوارد أخيراً صادر أولاً (LIFO)، ويسمح بـFIFO والمتوسط المرجح والتحديد المحدد."}, {"cat": "معايير دولية", "q": "يعتمد معيار IFRS 15 للاعتراف بالإيراد من العقود مع العملاء على نموذج من:", "o": ["ثلاث خطوات", "أربع خطوات", "خمس خطوات", "سبع خطوات"], "a": 2, "e": "نموذج IFRS 15 خمس خطوات: تحديد العقد، تحديد التزامات الأداء، تحديد سعر المعاملة، توزيعه، ثم الاعتراف بالإيراد عند الوفاء بالالتزام."}, {"cat": "قدرات كمية", "q": "إذا كان سعر سلعة 80 ديناراً وطُبّق عليها خصم 15٪، فما السعر بعد الخصم؟", "o": ["65 ديناراً", "68 ديناراً", "70 ديناراً", "72 ديناراً"], "a": 1, "e": "قيمة الخصم = 80 × 15٪ = 12 ديناراً، والسعر بعد الخصم = 80 − 12 = 68 ديناراً."}, {"cat": "قدرات كمية", "q": "ما العدد التالي في المتتالية: 3 ، 6 ، 12 ، 24 ، ... ؟", "o": ["36", "42", "48", "30"], "a": 2, "e": "كل حد يساوي الحد السابق مضروباً في 2، إذن الحد التالي = 24 × 2 = 48."}, {"cat": "قدرات منطقية", "q": "إذا كان كل المحاسبين يجيدون الأرقام، وكان سامر محاسباً، فالنتيجة المنطقية هي:", "o": ["سامر لا يجيد الأرقام", "لا يمكن الاستنتاج", "كل من يجيد الأرقام محاسب", "سامر يجيد الأرقام"], "a": 3, "e": "بما أن سامر ينتمي إلى فئة المحاسبين، وكل أفراد هذه الفئة يجيدون الأرقام، فإن سامر يجيد الأرقام حتماً."}, {"cat": "لغة عربية", "q": "ما إعراب كلمة «اجتهاداً» في جملة: «اجتهد الطالبُ اجتهاداً كبيراً»؟", "o": ["مفعول مطلق منصوب", "حال منصوبة", "مفعول به منصوب", "تمييز منصوب"], "a": 0, "e": "«اجتهاداً» مصدر من جنس الفعل «اجتهد» ذُكر لتوكيده، فهو مفعول مطلق منصوب وعلامة نصبه الفتحة."}];
-let i=0,score=0,answered=false;
+<div class="card"><h2>محاور التطبيق</h2><div class="chips" id="cats"></div><p class="note">تدريب غير رسمي، وليس أسئلة الامتحان الرسمية. للاستفسار واتساب <a href="https://wa.me/962780380449">0780380449</a></p></div>
+</section>
+<section id="quiz" class="hidden"><div class="qhead"><span class="pill" id="pos"></span><span class="pill timer" id="timer"></span><button class="pill save" id="favBtn" onclick="toggleFav()"></button></div><div class="bar"><i id="prog"></i></div>
+<div class="card" style="margin-top:0"><p class="q" id="qtext"></p><div class="opts" id="opts"></div><div id="feedback"></div></div>
+<div class="quiznav" aria-label="التنقل بين الأسئلة"><button class="btn btn-primary" id="nextBtn" onclick="nextQ()" aria-label="السؤال التالي">التالي <span class="arrow" aria-hidden="true">→</span></button><button class="btn btn-ghost" id="prevBtn" onclick="prevQ()" aria-label="السؤال السابق"><span class="arrow" aria-hidden="true">←</span> السابق</button></div></section>
+<section id="result" class="hidden"><div class="card" style="margin-top:0"><p class="eyebrow">نتيجتك</p><p class="score" id="score"></p><div id="weak"></div></div><div style="display:grid;gap:12px;margin-top:16px"><button class="btn btn-primary" onclick="startStudy()">إعادة الدراسة</button><button class="btn btn-ghost" onclick="goHome()">الرئيسية</button></div></section>
+<section id="list" class="hidden"><div class="card" style="margin-top:0"><h2 id="listTitle"></h2><div id="listBody"></div></div><button class="btn btn-ghost" style="margin-top:16px" onclick="goHome()">رجوع</button></section>
+</main>
+<nav id="nav">
+<button data-nav="home" class="on" onclick="goHome()">الرئيسية</button><button data-nav="study" onclick="startStudy()">دراسة</button><button data-nav="exam" onclick="startExam()">امتحان</button><button data-nav="fav" onclick="showFav()">مفضلة</button>
+</nav>
+<script type="module">
+const QS=[{"id":1,"cat":"محاسبة مالية","catkey":"محاسبة مالية","apt":false,"q":"أي مما يلي يعبّر بشكل صحيح عن المعادلة المحاسبية الأساسية؟","opts":["الأصول + الالتزامات = حقوق الملكية","الأصول = الالتزامات + حقوق الملكية","الأصول = الالتزامات − حقوق الملكية","حقوق الملكية = الأصول + الالتزامات"],"a":1,"exp":"كل ما تملكه المنشأة (الأصول) مموّل إما من الدائنين (الالتزامات) أو من الملاك (حقوق الملكية)، ولذلك يتساوى طرفا المعادلة دائماً.","ref":""},{"id":2,"cat":"محاسبة مالية","catkey":"محاسبة مالية","apt":false,"q":"اشترت شركة معدات بمبلغ 12,000 دينار، عمرها الإنتاجي 6 سنوات وبدون قيمة متبقية. ما قسط الاستهلاك السنوي بطريقة القسط الثابت؟","opts":["1,500 دينار","2,400 دينار","3,000 دينار","2,000 دينار"],"a":3,"exp":"قسط الاستهلاك = (التكلفة − القيمة المتبقية) ÷ العمر الإنتاجي = 12,000 ÷ 6 = 2,000 دينار سنوياً.","ref":""},{"id":3,"cat":"محاسبة تكاليف","catkey":"محاسبة تكاليف","apt":false,"q":"تتكون التكلفة الأولية (Prime Cost) من:","opts":["المواد المباشرة + الأجور المباشرة","الأجور المباشرة + التكاليف الصناعية غير المباشرة","المواد المباشرة + التكاليف الصناعية غير المباشرة","المواد غير المباشرة + الأجور غير المباشرة"],"a":0,"exp":"التكلفة الأولية هي مجموع التكاليف المباشرة القابلة للتتبع للمنتج: المواد المباشرة والأجور المباشرة.","ref":""},{"id":4,"cat":"محاسبة إدارية","catkey":"محاسبة إدارية","apt":false,"q":"يُباع منتج بسعر 25 ديناراً للوحدة، وتكاليفه المتغيرة 15 ديناراً للوحدة، وإجمالي التكاليف الثابتة 60,000 دينار. ما نقطة التعادل بالوحدات؟","opts":["4,000 وحدة","2,400 وحدة","6,000 وحدة","1,500 وحدة"],"a":2,"exp":"هامش المساهمة للوحدة = 25 − 15 = 10 دنانير. نقطة التعادل = 60,000 ÷ 10 = 6,000 وحدة.","ref":""},{"id":5,"cat":"تدقيق","catkey":"تدقيق","apt":false,"q":"أي مما يلي يُعد عادةً أكثر أدلة التدقيق موثوقية؟","opts":["إفادات الإدارة الشفوية","المستندات الداخلية المعدّة دون رقابة","الملاحظة العابرة أثناء الزيارة","المصادقات الخارجية المستقلة"],"a":3,"exp":"الأدلة الواردة من مصادر خارجية مستقلة، مثل مصادقات البنوك والعملاء، أكثر موثوقية من الأدلة الداخلية أو إفادات الإدارة.","ref":""},{"id":6,"cat":"ضرائب","catkey":"ضرائب","apt":false,"q":"ما النسبة العامة لضريبة المبيعات العامة في الأردن؟","opts":["16٪","10٪","5٪","20٪"],"a":0,"exp":"النسبة العامة لضريبة المبيعات في الأردن هي 16٪، مع وجود نسب خاصة وسلع معفاة أو خاضعة لنسبة الصفر وفق القانون.","ref":""},{"id":7,"cat":"محاسبة حكومية","catkey":"محاسبة حكومية","apt":false,"q":"تمتد السنة المالية في المملكة الأردنية الهاشمية من:","opts":["1 نيسان إلى 31 آذار","1 تموز إلى 30 حزيران","1 كانون الثاني إلى 31 كانون الأول","1 تشرين الأول إلى 30 أيلول"],"a":2,"exp":"السنة المالية الحكومية في الأردن هي السنة الميلادية نفسها، من 1 كانون الثاني حتى 31 كانون الأول.","ref":""},{"id":8,"cat":"موازنات","catkey":"موازنات","apt":false,"q":"الجهة الحكومية المسؤولة أساساً عن إعداد الموازنة العامة للدولة في الأردن هي:","opts":["البنك المركزي الأردني","دائرة الموازنة العامة","ديوان المحاسبة","دائرة ضريبة الدخل والمبيعات"],"a":1,"exp":"دائرة الموازنة العامة، التابعة لوزارة المالية، هي الجهة المسؤولة عن إعداد مشروع الموازنة العامة للدولة.","ref":""},{"id":9,"cat":"تحليل مالي","catkey":"تحليل مالي","apt":false,"q":"إذا كانت الأصول المتداولة 90,000 دينار والالتزامات المتداولة 45,000 دينار، فما نسبة التداول؟","opts":["0.5 مرة","1.5 مرة","2.5 مرة","2 مرة"],"a":3,"exp":"نسبة التداول = الأصول المتداولة ÷ الالتزامات المتداولة = 90,000 ÷ 45,000 = 2 مرة.","ref":""},{"id":10,"cat":"معايير دولية","catkey":"معايير دولية","apt":false,"q":"وفق معيار المحاسبة الدولي IAS 2، أي صيغة لتكلفة المخزون غير مسموح بها؟","opts":["الوارد أخيراً صادر أولاً LIFO","الوارد أولاً صادر أولاً FIFO","المتوسط المرجح","التحديد المحدد للتكلفة"],"a":0,"exp":"يحظر IAS 2 استخدام طريقة الوارد أخيراً صادر أولاً (LIFO)، ويسمح بـFIFO والمتوسط المرجح والتحديد المحدد.","ref":""},{"id":11,"cat":"معايير دولية","catkey":"معايير دولية","apt":false,"q":"يعتمد معيار IFRS 15 للاعتراف بالإيراد من العقود مع العملاء على نموذج من:","opts":["ثلاث خطوات","أربع خطوات","خمس خطوات","سبع خطوات"],"a":2,"exp":"نموذج IFRS 15 خمس خطوات: تحديد العقد، تحديد التزامات الأداء، تحديد سعر المعاملة، توزيعه، ثم الاعتراف بالإيراد عند الوفاء بالالتزام.","ref":""},{"id":12,"cat":"قدرات كمية","catkey":"قدرات كمية","apt":false,"q":"إذا كان سعر سلعة 80 ديناراً وطُبّق عليها خصم 15٪، فما السعر بعد الخصم؟","opts":["65 ديناراً","68 ديناراً","70 ديناراً","72 ديناراً"],"a":1,"exp":"قيمة الخصم = 80 × 15٪ = 12 ديناراً، والسعر بعد الخصم = 80 − 12 = 68 ديناراً.","ref":""},{"id":13,"cat":"قدرات كمية","catkey":"قدرات كمية","apt":false,"q":"ما العدد التالي في المتتالية: 3 ، 6 ، 12 ، 24 ، ... ؟","opts":["36","42","48","30"],"a":2,"exp":"كل حد يساوي الحد السابق مضروباً في 2، إذن الحد التالي = 24 × 2 = 48.","ref":""},{"id":14,"cat":"قدرات منطقية","catkey":"قدرات منطقية","apt":false,"q":"إذا كان كل المحاسبين يجيدون الأرقام، وكان سامر محاسباً، فالنتيجة المنطقية هي:","opts":["سامر لا يجيد الأرقام","لا يمكن الاستنتاج","كل من يجيد الأرقام محاسب","سامر يجيد الأرقام"],"a":3,"exp":"بما أن سامر ينتمي إلى فئة المحاسبين، وكل أفراد هذه الفئة يجيدون الأرقام، فإن سامر يجيد الأرقام حتماً.","ref":""},{"id":15,"cat":"لغة عربية","catkey":"لغة عربية","apt":false,"q":"ما إعراب كلمة «اجتهاداً» في جملة: «اجتهد الطالبُ اجتهاداً كبيراً»؟","opts":["مفعول مطلق منصوب","حال منصوبة","مفعول به منصوب","تمييز منصوب"],"a":0,"exp":"«اجتهاداً» مصدر من جنس الفعل «اجتهد» ذُكر لتوكيده، فهو مفعول مطلق منصوب وعلامة نصبه الفتحة.","ref":""}];
+const META={"slug": "accounting-preview", "name": "معاينة محاسبة", "kind": "عينة مجانية", "total": 15, "exam": 15, "minutes": 15, "spec": 11, "apt": 4, "motif": "finance", "cats": ["محاسبة مالية", "محاسبة تكاليف", "محاسبة إدارية", "تدقيق", "ضرائب", "محاسبة حكومية", "موازنات", "تحليل مالي", "معايير دولية", "قدرات كمية", "قدرات منطقية", "لغة عربية"]};
+let mode='study',idx=0,answers={},timer=null,left=0,list=QS;
 const $=id=>document.getElementById(id);
-function render(){answered=false;const x=Q[i];
-$('bar').style.width=(i/Q.length*100)+'%';
-$('prog').textContent='السؤال '+(i+1)+' من '+Q.length;
-$('cat').textContent=x.cat;$('sc').textContent='النتيجة: '+score;
-$('q').textContent=x.q;$('exp').style.display='none';$('next').style.display='none';
-$('opts').innerHTML=x.o.map((t,j)=>'<button class="opt" onclick="pick('+j+',this)">'+t+'</button>').join('');}
-function pick(j,btn){if(answered)return;answered=true;const x=Q[i];
-document.querySelectorAll('.opt').forEach((b,k)=>{b.disabled=true;if(k===x.a)b.classList.add('ok');});
-if(j===x.a){score++;}else{btn.classList.add('bad');}
-$('sc').textContent='النتيجة: '+score;
-$('exp').innerHTML='<b>'+(j===x.a?'إجابة صحيحة. ':'الإجابة الصحيحة مظللة بالأخضر. ')+'</b>'+x.e;
-$('exp').style.display='block';
-$('next').textContent=i===Q.length-1?'عرض النتيجة':'السؤال التالي';
-$('next').style.display='block';}
-function nextQ(){i++;if(i>=Q.length){$('quiz').style.display='none';$('done').style.display='block';$('final').textContent=score+' / '+Q.length;}else render();}
-render();
+$('cats').innerHTML=META.cats.map(c=>'<span class="chip"></span>').join('');
+[...$('cats').children].forEach((el,i)=>el.textContent=META.cats[i]);
+function count(el,to){const s=performance.now();const f=t=>{const p=Math.min(1,(t-s)/900);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+count($('n1'),META.total);count($('n2'),META.exam);count($('n3'),META.minutes);
+try{const {animate}=await import('https://cdn.jsdelivr.net/npm/motion@12/+esm');animate('.hero',{opacity:[0,1],y:[20,0]},{type:'spring',stiffness:110,damping:19});animate('.mode',{opacity:[0,1],y:[16,0]},{delay:i=>.08+i*.07,type:'spring',stiffness:130,damping:20})}catch(e){}
+try{await import('https://esm.sh/number-flow')}catch(e){}
+function setNav(k){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.nav===k))}
+function show(id,nav){['home','quiz','result','list'].forEach(x=>$(x).classList.toggle('hidden',x!==id));setNav(nav||'home')}
+window.goHome=()=>{clearInterval(timer);show('home','home')};
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function pick(pool,n){if(n>=pool.length)return shuffle(pool);const by={};pool.forEach(q=>{(by[q.cat]=by[q.cat]||[]).push(q)});Object.values(by).forEach(v=>v.sort(()=>Math.random()-.5));const cats=shuffle(Object.keys(by));let out=[],i=0;while(out.length<n){let added=false;for(const c of cats){if(by[c][i]){out.push(by[c][i]);added=true;if(out.length===n)break}}if(!added)break;i++}return shuffle(out)}
+window.startStudy=()=>{mode='study';list=QS;idx=0;answers={};clearInterval(timer);$('quiz').dataset.mode='study';$('timer').textContent='وضع الدراسة';show('quiz','study');render()};
+window.startExam=()=>{mode='exam';idx=0;answers={};$('quiz').dataset.mode='exam';
+ if(QS.length<=15)list=shuffle(QS);else{const spec=QS.filter(q=>!q.apt),apt=QS.filter(q=>q.apt);list=shuffle([...pick(spec,Math.min(META.spec,spec.length)),...pick(apt,Math.min(META.apt,apt.length))]);if(list.length<META.exam)list=shuffle([...list,...pick(QS.filter(q=>!list.includes(q)),META.exam-list.length)])}
+ left=META.minutes*60;show('quiz','exam');render();clearInterval(timer);
+ const tick=()=>{const m=String(Math.floor(left/60)).padStart(2,'0'),s=String(left%60).padStart(2,'0');$('timer').textContent=m+':'+s};
+ tick();timer=setInterval(()=>{left--;tick();if(left<=0)finish()},1000)};
+function favs(){try{return JSON.parse(localStorage.getItem('exregrad-favs-'+META.slug)||'[]')}catch(e){return[]}}
+window.toggleFav=()=>{let f=favs();const id=list[idx].id;f=f.includes(id)?f.filter(x=>x!==id):[...f,id];localStorage.setItem('exregrad-favs-'+META.slug,JSON.stringify(f));renderFav()};
+function renderFav(){const on=favs().includes(list[idx].id);$('favBtn').classList.toggle('on',on);$('favBtn').textContent=on?'محفوظة في المفضلة':'حفظ في المفضلة'}
+function render(){const q=list[idx],chosen=answers[q.id];
+ $('pos').textContent='سؤال '+(idx+1)+' من '+list.length+' — '+q.cat;
+ $('prog').style.width=((idx+1)/list.length*100)+'%';$('qtext').textContent=q.q;renderFav();
+ const opts=$('opts');opts.innerHTML='';
+ q.opts.forEach((o,i)=>{const b=document.createElement('button');b.className='opt';b.onclick=()=>answer(i);const l=document.createElement('span');l.className='letter';l.textContent='أبجد'[i];const s=document.createElement('span');s.textContent=o;b.append(l,s);opts.append(b)});
+ $('prevBtn').disabled=idx===0;
+ $('nextBtn').innerHTML=(idx===list.length-1?(mode==='exam'?'إنهاء الامتحان':'عرض النتيجة'):'التالي')+' <span class="arrow" aria-hidden="true">→</span>';
+ $('nextBtn').disabled=mode==='study'&&chosen===undefined;
+ if(mode==='exam'&&chosen!==undefined)opts.children[chosen].classList.add('selected');
+ if(mode==='study'&&chosen!==undefined)markStudy(chosen);else $('feedback').innerHTML=''}
+function markStudy(i){const q=list[idx];[...$('opts').children].forEach((b,j)=>{b.classList.toggle('correct',j===q.a);b.classList.toggle('wrong',j===i&&j!==q.a)});
+ const f=document.createElement('div');f.className='feedback';const b=document.createElement('b');b.textContent=i===q.a?'إجابة صحيحة':'إجابة غير صحيحة';f.append(b,document.createElement('br'),document.createTextNode(q.exp));
+ if(q.ref){const r=document.createElement('p');r.className='ref';r.textContent='المرجع: '+q.ref;f.append(r)}
+ $('feedback').replaceChildren(f)}
+window.answer=i=>{const q=list[idx];if(mode==='study'&&answers[q.id]!==undefined)return;answers[q.id]=i;
+ if(mode==='exam'){[...$('opts').children].forEach((b,j)=>b.classList.toggle('selected',j===i));return}
+ markStudy(i);$('nextBtn').disabled=false};
+window.nextQ=()=>{if(idx<list.length-1){idx++;render()}else finish()};
+window.prevQ=()=>{if(idx>0){idx--;render()}};
+function weakHtml(){const by={};list.forEach(q=>{by[q.cat]=by[q.cat]||[0,0];by[q.cat][1]++;if(answers[q.id]===q.a)by[q.cat][0]++});
+ return Object.entries(by).map(([c,v])=>'<div class="weakrow"><div class="row"><b></b><span>'+v[0]+' من '+v[1]+'</span></div><div class="bar" style="margin:8px 0 0"><i style="width:'+(v[0]/v[1]*100)+'%"></i></div></div>').join('')}
+function fillWeak(el){el.innerHTML='<h2 style="margin-top:20px">تحليل الضعف محورًا محورًا</h2>'+weakHtml();const cats=[...new Set(list.map(q=>q.cat))];[...el.querySelectorAll('.weakrow b')].forEach((b,i)=>b.textContent=cats[i])}
+function finish(){clearInterval(timer);const ok=list.filter(q=>answers[q.id]===q.a).length;$('score').textContent=ok+' من '+list.length+' — '+Math.round(ok/list.length*100)+'٪';fillWeak($('weak'));show('result','home')}
+window.showWeak=()=>{$('listTitle').textContent='تحليل الضعف';if(Object.keys(answers).length)fillWeak($('listBody'));else $('listBody').innerHTML='<p class="empty">حل أولًا، وسيظهر تحليلك هنا محورًا محورًا.</p>';show('list','home')};
+window.showFav=()=>{const f=favs();$('listTitle').textContent='المفضلة';const body=$('listBody');body.innerHTML='';
+ if(!f.length)body.innerHTML='<p class="empty">لا أسئلة محفوظة بعد. اضغط «حفظ في المفضلة» أثناء الحل.</p>';
+ else QS.filter(q=>f.includes(q.id)).forEach(q=>{const d=document.createElement('div');d.className='favitem';d.draggable=true;const p=document.createElement('p');p.className='q';p.textContent=q.q;const e=document.createElement('p');e.textContent=q.exp;d.append(p,e);body.append(d)});
+ show('list','fav')};
 </script></body></html>
