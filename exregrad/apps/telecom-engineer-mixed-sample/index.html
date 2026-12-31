@@ -78,7 +78,7 @@ h1{font-size:clamp(26px,6.4vw,38px);font-weight:700;line-height:1.45;margin:8px 
 .card{background:var(--card);border:1px solid var(--line2);border-radius:var(--r-card);padding:24px;margin-top:16px}
 .card h2{font-size:19px;font-weight:700;margin-bottom:8px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.chip{font:inherit;cursor:pointer;text-align:right;display:inline-flex;align-items:center;gap:8px;background:rgba(201,162,39,.08)}button.chip:hover,button.chip:focus-visible{border-color:var(--gold,#c9a227);color:var(--text,#fff);outline:none}.chip .cat-count{font-size:11px;font-weight:700;color:#07111f;background:var(--gold,#c9a227);border-radius:999px;padding:2px 8px;white-space:nowrap}.chip .cat-state{font-size:11px;opacity:.85;white-space:nowrap}.backrow{display:flex;justify-content:flex-start;margin-bottom:10px}.backbtn{font:inherit;cursor:pointer}.chip{font-size:13px;font-weight:500;color:var(--muted);border:1px solid var(--line2);border-radius:var(--r-pill);padding:5px 13px}
+.chip{font:inherit;cursor:pointer;text-align:right;display:inline-flex;align-items:center;gap:8px;background:rgba(201,162,39,.08)}button.chip:hover,button.chip:focus-visible{border-color:var(--gold,#c9a227);color:var(--text,#fff);outline:none}.chip .cat-count{font-size:11px;font-weight:700;color:#07111f;background:var(--gold,#c9a227);border-radius:999px;padding:2px 8px;white-space:nowrap}.chip .cat-state{font-size:11px;opacity:.85;white-space:nowrap}.backrow{display:flex;justify-content:space-between;gap:10px;margin-bottom:10px}.backbtn{font:inherit;cursor:pointer}.chip{font-size:13px;font-weight:500;color:var(--muted);border:1px solid var(--line2);border-radius:var(--r-pill);padding:5px 13px}
 .note{margin-top:16px;padding-top:16px;border-top:1px solid var(--line2);font-size:14px;color:var(--faint)}
 .note a{color:var(--gold2);font-weight:600;text-decoration:none}
 
@@ -207,10 +207,13 @@ nav svg{width:18px;height:18px}
 .q,.opt,.feedback{overflow-wrap:anywhere}
 #quiz .card{overflow-y:auto}
 [dir="ltr"]{text-align:left}
-button.chip{font:inherit;cursor:pointer;text-align:right;display:inline-flex;align-items:center;gap:8px;background:rgba(201,162,39,.08);transition:.2s}
-button.chip:hover,button.chip:focus-visible{border-color:var(--gold,#c9a227);color:var(--text,#fff);outline:none;transform:translateY(-1px)}
-.chip .cat-count{font-size:11px;font-weight:700;color:#07111f;background:var(--gold,#c9a227);border-radius:999px;padding:2px 8px;white-space:nowrap}
-.chip .cat-state{font-size:11px;opacity:.85;white-space:nowrap}
+.chips{display:flex;flex-direction:column;flex-wrap:nowrap;gap:8px}
+button.chip{font:inherit;cursor:pointer;text-align:right;display:flex;width:100%;box-sizing:border-box;align-items:center;gap:10px;background:rgba(201,162,39,.08);border-radius:14px;padding:12px 14px;transition:.2s}
+button.chip:hover,button.chip:focus-visible{border-color:var(--gold,#c9a227);color:var(--text,#fff);outline:none}
+.chip .cat-name{flex:1 1 auto;min-width:0;font-weight:600;color:var(--text,#fff);line-height:1.55;overflow-wrap:anywhere}
+.chip .cat-count{flex:0 0 auto;min-width:66px;text-align:center;font-size:11px;font-weight:700;color:#07111f;background:var(--gold,#c9a227);border-radius:999px;padding:4px 8px;white-space:nowrap}
+.chip .cat-state{flex:0 0 auto;font-size:11px;opacity:.8;white-space:nowrap}
+@media(max-width:420px){button.chip{gap:8px;padding:11px 12px}.chip .cat-count{min-width:58px}.chip .cat-state{font-size:10px}}
 .backrow{display:flex;justify-content:space-between;gap:10px;margin-bottom:10px}
 .backbtn{font:inherit;cursor:pointer}
 </style></head><body>
@@ -243,7 +246,7 @@ const QS=[{"id":2,"cat":"تنظيم قطاع الاتصالات وجودة ال�
 const META={"slug": "telecom-engineer-mixed-sample", "name": "مهندس اتصالات — تخصص إنجليزي وكفايات عربي", "kind": "عينة مجانية", "total": 15, "exam": 15, "minutes": 15, "spec": 11, "apt": 4, "motif": "engineering", "cats": ["تنظيم قطاع الاتصالات وجودة الخدمة", "اتصالات خلوية ولاسلكية", "ألياف ضوئية ونقل بصري", "ترددات راديوية وهوائيات وطيف", "شبكات وبروتوكولات", "إشارات وأنظمة", "معالجة إشارة رقمية وتضمين", "أمن الشبكات والمعلومات", "أقمار وميكروويف وتقنيات ناشئة", "قدرات كمية", "قدرات لفظية", "قدرات منطقية وسلوكية", "لغة عربية وإنجليزية"]};
 let mode='study',idx=0,answers={},timer=null,left=0,list=QS,currentCat=null;
 const $=id=>document.getElementById(id);
-function renderCats(){const box=$('cats');box.innerHTML='';META.cats.forEach(c=>{const qs=QS.filter(q=>q.cat===c);const done=qs.filter(q=>answers[q.id]!==undefined).length;const b=document.createElement('button');b.type='button';b.className='chip';b.setAttribute('aria-label','دراسة أسئلة محور '+c+'، '+qs.length+' سؤال');const name=document.createElement('span');name.textContent=c;const count=document.createElement('span');count.className='cat-count';count.textContent=qs.length+' سؤال';const state=document.createElement('span');state.className='cat-state';state.textContent=done?('حللت '+done+' من '+qs.length):'اضغط للدراسة';b.append(name,count,state);b.onclick=()=>startCatStudy(c);box.append(b)})}
+function renderCats(){const box=$('cats');box.innerHTML='';META.cats.forEach(c=>{const qs=QS.filter(q=>q.cat===c);const done=qs.filter(q=>answers[q.id]!==undefined).length;const b=document.createElement('button');b.type='button';b.className='chip';b.setAttribute('aria-label','دراسة أسئلة محور '+c+'، '+qs.length+' سؤال');const name=document.createElement('span');name.className='cat-name';name.textContent=c;const count=document.createElement('span');count.className='cat-count';count.textContent=qs.length+' سؤال';const state=document.createElement('span');state.className='cat-state';state.textContent=done?('حللت '+done+' من '+qs.length):'اضغط للدراسة';b.append(name,count,state);b.onclick=()=>startCatStudy(c);box.append(b)})}
 renderCats();
 function posKey(cat){return 'exregrad-pos-'+META.slug+'-'+(cat||'__all')}
 function savePos(){if(mode!=='study')return;try{localStorage.setItem(posKey(currentCat),JSON.stringify({idx,answers}))}catch(e){}}
