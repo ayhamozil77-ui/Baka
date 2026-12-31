@@ -73,9 +73,25 @@ footer b{color:#fff}.disc{font-size:14px;margin-top:14px;color:#9db8b0}
 .float a{display:flex;align-items:center;gap:9px;background:var(--wa);color:#fff;font-weight:900;padding:14px 22px;border-radius:999px;box-shadow:0 12px 30px rgba(0,0,0,.25)}
 .float svg{width:24px;height:24px}
 @media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}.cmp{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.toolbar{top:64px}}
+
+/* UI motion layer 2026-12-31: Motion/NumberFlow/Magic-inspired, vanilla lightweight */
+:root{--spring:cubic-bezier(.22,1.36,.36,1);--ease:cubic-bezier(.22,1,.36,1)}
+header{background:rgba(246,248,247,.72);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 1px 0 rgba(255,255,255,.65) inset,0 10px 30px rgba(7,42,38,.06)}
+#scrollProgress{position:fixed;top:0;right:0;height:3px;width:0;background:linear-gradient(90deg,var(--gold),var(--teal));z-index:99;transition:width .12s linear}
+.btn,.nav a.cta,.chip,.card a,.wa-float{transition:transform .45s var(--spring),box-shadow .35s var(--ease),background .25s}
+.btn:hover,.nav a.cta:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 14px 30px rgba(7,42,38,.22)}
+.btn:active,.nav a.cta:active,.chip:active{transform:scale(.96)}
+.card{transition:transform .55s var(--spring),box-shadow .4s var(--ease),border-color .3s}
+.card:hover{transform:translateY(-5px);box-shadow:0 20px 42px rgba(7,42,38,.13);border-color:rgba(11,110,93,.35)}
+.stat{transition:transform .55s var(--spring),background .3s}.stat:hover{transform:translateY(-4px) scale(1.02);background:rgba(255,255,255,.12)}
+.stat b{font-variant-numeric:tabular-nums}
+.reveal{opacity:0;transform:translateY(22px) scale(.985)}
+.reveal.in{opacity:1;transform:none;transition:opacity .7s var(--ease),transform .8s var(--spring)}
+.chip{transition:transform .45s var(--spring),background .25s,color .25s}.chip:hover{transform:translateY(-2px)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
-<body>
+<body><div id="scrollProgress"></div>
 <header><div class="wrap nav">
   <a class="logo" href="#"><i>E</i><span>Exregrad<small>امتحانات تنافسية ودعم أكاديمي</small></span></a>
   <a class="cta" href="https://wa.me/962780380449?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%B9%D9%8A%D9%86%D8%A9%2015%20%D8%B3%D8%A4%D8%A7%D9%84%20%D9%85%D8%B4%D8%B1%D9%88%D8%AD%D8%A9" target="_blank" rel="noopener">اطلب عينة مجانًا</a>
@@ -90,10 +106,10 @@ footer b{color:#fff}.disc{font-size:14px;margin-top:14px;color:#9db8b0}
     <a class="btn btn-ghost" href="https://wa.me/962780380449" target="_blank" rel="noopener">واتساب: 0780380449</a>
   </div>
   <div class="stats">
-    <div class="stat"><b>500+</b><span>سؤال مشروح بكل بنك</span></div>
+    <div class="stat"><b data-count="500" data-suffix="+">0+</b><span>سؤال مشروح بكل بنك</span></div>
     <div class="stat"><b>مدى الحياة</b><span>اشتراكك ما بينتهي</span></div>
-    <div class="stat"><b>60/60</b><span>محاكاة امتحان بوقت حقيقي</span></div>
-    <div class="stat"><b>15</b><span>سؤال عينة مجانية مشروحة</span></div>
+    <div class="stat"><b data-count="60" data-suffix="/60">0/60</b><span>محاكاة امتحان بوقت حقيقي</span></div>
+    <div class="stat"><b data-count="15">0</b><span>سؤال عينة مجانية مشروحة</span></div>
   </div>
 </div></div>
 
@@ -191,6 +207,25 @@ document.getElementById("chips").addEventListener("click",function(e){
   document.querySelectorAll(".chip").forEach(function(c){c.setAttribute("aria-pressed",c===b?"true":"false")});render();
 });
 render();
+</script>
+
+<script>
+(function(){
+ var bar=document.getElementById('scrollProgress');
+ addEventListener('scroll',function(){var h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+ var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ document.querySelectorAll('[data-count]').forEach(function(el){
+   var target=+el.dataset.count,suffix=el.dataset.suffix||'';
+   if(reduced){el.textContent=target+suffix;return}
+   var start=null;
+   function step(t){if(!start)start=t;var p=Math.min((t-start)/1200,1);var e=1-Math.pow(1-p,4);el.textContent=Math.round(target*e)+suffix;if(p<1)requestAnimationFrame(step)}
+   requestAnimationFrame(step);
+ });
+ if(!reduced && 'IntersectionObserver' in window){
+   var io=new IntersectionObserver(function(es){es.forEach(function(e,i){if(e.isIntersecting){setTimeout(function(){e.target.classList.add('in')},Math.min(i*45,180));io.unobserve(e.target)}})},{threshold:.08});
+   document.querySelectorAll('.card,.stat,.cmp>div,.step').forEach(function(el){el.classList.add('reveal');io.observe(el)});
+ }
+})();
 </script>
 </body>
 </html>
