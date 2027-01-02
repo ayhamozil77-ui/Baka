@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07111f"><title>Exregrad — دكتور صيدلي — وزارة الصحة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Exregrad Arabic Identity v1 — ثابتة + طبقة تخصص
+   الخط: IBM Plex Sans Arabic فقط. الأوزان: 400 نص، 500 ثانوي، 600 عناوين فرعية/أزرار، 700 عناوين/أرقام.
+   الأدوات: Motion (فعلي CDN) + NumberFlow (محاولة + بديل) + Bézier Easing (فعلي)؛
+   Affect/Magic/Animate/Liquid Glass/dnd/React Bits = مرجع تنفيذ خفيف موثق، لا React مثقل للهاتف. */
+:root{
+ --ink:#07111f;--surface:#0c1a2e;--card:#0f2138;--card2:#122842;
+ --gold:#c9a227;--gold2:#e6c96a;--gold-ink:#1a1405;
+ --teal:#2bb3a3;--text:#f5f1e6;--muted:#a7b3c4;--faint:#7e8da3;
+ --line:rgba(201,162,39,.22);--line2:rgba(255,255,255,.08);
+ --ok:#2f9e6e;--bad:#c7504a;
+ --r-card:20px;--r-btn:14px;--r-pill:999px;
+ --ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.4,.64,1);
+ --font:"IBM Plex Sans Arabic",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);font-weight:400;background:var(--ink);color:var(--text);line-height:1.8;-webkit-font-smoothing:antialiased}
+button{font-family:var(--font);cursor:pointer;border:0;background:none;color:inherit}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:3px;border-radius:8px}
+
+/* الهيدر الزجاجي */
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;
+ padding:14px 20px;background:rgba(7,17,31,.72);backdrop-filter:blur(18px) saturate(150%);
+ border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px}
+.mark{width:34px;height:34px;border:1.5px solid var(--gold);border-radius:10px;display:grid;place-items:center;color:var(--gold2);font-weight:700;font-size:17px}
+.brand b{font-size:18px;font-weight:700;letter-spacing:.2px}
+.brand small{display:block;font-size:11px;font-weight:500;color:var(--muted);line-height:1.3}
+.beta{font-size:12px;font-weight:600;color:var(--gold2);border:1px solid var(--line);border-radius:var(--r-pill);padding:4px 12px}
+
+main{max-width:720px;margin:0 auto;padding:24px 16px 120px}
+section{animation:rise .5s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hidden{display:none!important}
+
+/* الهيرو + طبقة التخصص (إداري/طاقة: خطوط دائرة رفيعة + برق هندسي) */
+.hero{position:relative;overflow:hidden;background:linear-gradient(160deg,var(--card2),var(--surface) 70%);
+ border:1px solid var(--line);border-radius:24px;padding:32px 24px 28px}
+.hero:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+ background:
+  radial-gradient(420px 220px at 88% -10%,rgba(201,162,39,.16),transparent 65%),
+  repeating-linear-gradient(90deg,transparent 0 47px,rgba(255,255,255,.025) 47px 48px),
+  repeating-linear-gradient(0deg,transparent 0 47px,rgba(255,255,255,.025) 47px 48px)}
+.hero>*{position:relative}
+.eyebrow{font-size:13px;font-weight:600;color:var(--gold2);letter-spacing:.4px}
+h1{font-size:clamp(26px,6.4vw,38px);font-weight:700;line-height:1.45;margin:8px 0 10px}
+.lead{font-size:16px;color:var(--muted);max-width:34em}
+.spec-motif{position:absolute;top:22px;left:22px;color:rgba(230,201,106,.55)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0 20px}
+.stat{background:rgba(7,17,31,.45);border:1px solid var(--line2);border-radius:16px;padding:16px 6px 12px;text-align:center}
+.stat b{display:block;font-size:28px;font-weight:700;line-height:1.3;color:var(--gold2);font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;font-weight:500;color:var(--muted)}
+
+/* الأزرار */
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:58px;
+ border-radius:var(--r-btn);font-size:17px;font-weight:600;transition:transform .25s var(--spring),box-shadow .25s var(--ease)}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:linear-gradient(180deg,var(--gold2),var(--gold));color:var(--gold-ink);box-shadow:0 10px 28px rgba(201,162,39,.22)}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.btn svg{flex:none}
+
+/* بطاقات الأوضاع */
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.mode{text-align:right;background:var(--card);border:1px solid var(--line2);border-radius:var(--r-card);
+ padding:20px;transition:transform .3s var(--spring),border-color .3s var(--ease)}
+.mode:active{transform:scale(.98)}
+.mode .ic{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center;color:var(--gold2);margin-bottom:12px}
+.mode b{display:block;font-size:17px;font-weight:600;line-height:1.5}
+.mode span{font-size:14px;color:var(--muted);line-height:1.75}
+
+.card{background:var(--card);border:1px solid var(--line2);border-radius:var(--r-card);padding:24px;margin-top:16px}
+.card h2{font-size:19px;font-weight:700;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{font:inherit;cursor:pointer;text-align:right;display:inline-flex;align-items:center;gap:8px;background:rgba(201,162,39,.08)}button.chip:hover,button.chip:focus-visible{border-color:var(--gold,#c9a227);color:var(--text,#fff);outline:none}.chip .cat-count{font-size:11px;font-weight:700;color:#07111f;background:var(--gold,#c9a227);border-radius:999px;padding:2px 8px;white-space:nowrap}.chip .cat-state{font-size:11px;opacity:.85;white-space:nowrap}.backrow{display:flex;justify-content:space-between;gap:10px;margin-bottom:10px}.backbtn{font:inherit;cursor:pointer}.chip{font-size:13px;font-weight:500;color:var(--muted);border:1px solid var(--line2);border-radius:var(--r-pill);padding:5px 13px}
+.note{margin-top:16px;padding-top:16px;border-top:1px solid var(--line2);font-size:14px;color:var(--faint)}
+.note a{color:var(--gold2);font-weight:600;text-decoration:none}
+
+/* السؤال */
+.qhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pill{font-size:13px;font-weight:600;color:var(--muted);border:1px solid var(--line2);border-radius:var(--r-pill);padding:5px 13px;background:var(--surface)}
+.pill.timer{color:var(--gold2);border-color:var(--line);font-variant-numeric:tabular-nums}
+.pill.save{margin-inline-start:auto;display:inline-flex;align-items:center;gap:6px;transition:transform .25s var(--spring)}
+.pill.save.on{color:var(--gold2);border-color:var(--gold)}
+.bar{height:6px;background:rgba(255,255,255,.07);border-radius:var(--r-pill);overflow:hidden;margin:16px 0}
+.bar i{display:block;height:100%;border-radius:var(--r-pill);background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .55s var(--ease)}
+.q{font-size:20px;font-weight:600;line-height:1.9}
+.opts{margin-top:20px;display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:right;background:var(--surface);
+ border:1px solid var(--line2);border-radius:16px;padding:16px;font-size:16px;line-height:1.8;
+ transition:border-color .25s var(--ease),background .25s var(--ease),transform .25s var(--spring)}
+.opt:active{transform:scale(.99)}
+.opt .letter{flex:none;width:30px;height:30px;border-radius:9px;border:1px solid var(--line);display:grid;place-items:center;font-size:14px;font-weight:700;color:var(--gold2);margin-top:2px}
+.opt.correct{border-color:var(--ok);background:rgba(47,158,110,.12)}
+.opt.correct .letter{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:rgba(199,80,74,.1)}
+.opt.wrong .letter{background:var(--bad);border-color:var(--bad);color:#fff}
+.feedback{margin-top:18px;border:1px solid rgba(43,179,163,.35);background:rgba(43,179,163,.08);border-radius:16px;padding:18px}
+.feedback b{font-weight:700}
+.feedback .ref{margin-top:10px;font-size:13px;color:var(--faint)}
+.feedback .ref b{color:var(--muted);font-weight:600}
+.next{margin-top:16px}
+
+/* النتيجة والقوائم */
+.score{font-size:34px;font-weight:700;color:var(--gold2);line-height:1.4}
+.weakrow{margin-top:16px}
+.weakrow .row{display:flex;justify-content:space-between;font-size:15px;font-weight:500}
+.weakrow .row b{font-weight:600}
+.favitem{padding:16px 0;border-bottom:1px solid var(--line2);cursor:grab}
+.favitem:last-of-type{border-bottom:0}
+.favitem .q{font-size:16px}
+.favitem p{color:var(--muted);font-size:15px;margin-top:6px}
+.empty{color:var(--muted)}
+
+/* التنقل السفلي */
+nav{position:fixed;bottom:14px;right:14px;left:14px;z-index:20;max-width:692px;margin:0 auto;
+ display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:6px;border-radius:20px;
+ background:rgba(9,22,40,.78);backdrop-filter:blur(20px) saturate(150%);border:1px solid var(--line)}
+nav button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 2px;border-radius:14px;
+ font-size:13px;font-weight:600;color:var(--muted);transition:background .3s var(--ease),color .3s var(--ease)}
+nav button.on{background:linear-gradient(180deg,var(--gold2),var(--gold));color:var(--gold-ink)}
+
+@media(max-width:520px){
+ main{padding:18px 14px 118px}
+ .hero{padding:26px 20px 24px}
+ .modes{grid-template-columns:1fr 1fr;gap:10px}
+ .mode{padding:16px}
+ .mode span{font-size:13px}
+ .stat b{font-size:24px}
+ .card{padding:20px}
+ .q{font-size:19px}
+}
+
+/* beta4: صفحة واحدة على الهاتف — خط أصغر متناسق دون تمرير في الحالة العادية */
+html,body{height:100dvh;overflow:hidden}
+body{display:flex;flex-direction:column}
+header{flex:none;padding:8px 16px}
+.mark{width:30px;height:30px;font-size:15px;border-radius:9px}
+.brand b{font-size:16px}.brand small{font-size:10px}
+main{flex:1;min-height:0;width:100%;padding:10px 12px 86px;display:flex;flex-direction:column}
+main>section{min-height:0}
+#home{display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.hero{padding:16px 18px 14px;border-radius:20px}
+.eyebrow{font-size:11px}h1{font-size:clamp(21px,3.4dvh,27px);line-height:1.35;margin:4px 0 5px}
+.lead{font-size:13.5px;line-height:1.6}
+.stats{gap:8px;margin:12px 0 10px}.stat{padding:8px 4px 7px;border-radius:13px}
+.stat b{font-size:21px;line-height:1.25}.stat span{font-size:11px}
+.btn{min-height:48px;font-size:15.5px;border-radius:13px}
+.modes{gap:8px;margin-top:0}.mode{padding:11px 12px;border-radius:16px}
+.mode .ic{width:30px;height:30px;border-radius:9px;margin-bottom:6px}
+.mode b{font-size:14.5px;line-height:1.4}.mode span{font-size:11.5px;line-height:1.55}
+#home .card{padding:12px 14px;margin-top:0;border-radius:16px}
+#home .card h2{font-size:15px;margin-bottom:2px}.chips{gap:5px;margin-top:7px}
+.chip{font-size:11px;padding:3px 9px}.note{margin-top:8px;padding-top:8px;font-size:11.5px;line-height:1.6}
+#quiz{display:flex;flex-direction:column;min-height:0}
+.qhead{flex:none;gap:6px}.pill{font-size:11.5px;padding:3px 10px}
+.bar{flex:none;height:5px;margin:8px 0}
+#quiz .card{flex:1;min-height:0;overflow:hidden;padding:14px 14px 12px;border-radius:18px;display:flex;flex-direction:column}
+.q{font-size:clamp(15.5px,2.35dvh,18px);line-height:1.6;font-weight:600}
+.opts{margin-top:10px;gap:7px}
+.opt{gap:9px;padding:9px 11px;border-radius:13px;font-size:clamp(13px,1.95dvh,15px);line-height:1.5;align-items:center}
+.opt .letter{width:25px;height:25px;border-radius:8px;font-size:12.5px;margin-top:0}
+.feedback{margin-top:9px;padding:9px 11px;border-radius:13px;font-size:13px;line-height:1.55}
+.feedback .ref{margin-top:4px;font-size:11.5px}
+.next{flex:none;margin-top:8px}
+#result,#list{display:flex;flex-direction:column;min-height:0}
+#result .card,#list .card{flex:1;min-height:0;overflow:auto;padding:16px;border-radius:18px}
+.score{font-size:27px}.weakrow{margin-top:10px}.weakrow .row{font-size:13.5px}
+.favitem{padding:10px 0}.favitem .q{font-size:14px}.favitem p{font-size:13px;line-height:1.6}
+nav{bottom:8px;right:10px;left:10px;padding:5px;border-radius:17px}
+nav button{padding:6px 2px;font-size:11.5px;gap:1px;border-radius:12px}
+nav svg{width:18px;height:18px}
+@media(max-height:700px){
+ .lead{display:none}.mode span{display:none}.mode .ic{margin-bottom:4px}
+ #home .card .note{display:none}.stats{margin:9px 0 8px}
+ .q{font-size:15px}.opt{padding:7px 10px;font-size:12.8px}
+ .feedback{font-size:12.3px;line-height:1.45}
+}
+
+/* beta6: التالي يمين، السابق يسار */
+#quiz .card{padding:13px 13px 11px}
+#quiz .opts{flex:1;min-height:0;grid-template-rows:repeat(4,minmax(0,1fr))}
+#quiz .opt{min-height:0;height:100%}
+#quiz[data-mode="exam"] .q{font-size:clamp(16px,2.45dvh,19px)}
+#quiz[data-mode="exam"] .opt{font-size:clamp(13.5px,2.05dvh,15.5px);padding:10px 12px}
+#quiz[data-mode="exam"] .pill.timer{font-size:15px;font-weight:700;padding:4px 14px;min-width:76px;text-align:center}
+.opt.selected{border-color:var(--gold);background:rgba(201,162,39,.14);box-shadow:inset 0 0 0 1px var(--gold)}
+.opt.selected .letter{background:var(--gold);border-color:var(--gold);color:var(--gold-ink)}
+.quiznav{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:9px}
+.quiznav .btn{min-height:50px;font-size:16px}
+.quiznav .arrow{font-size:21px;line-height:1;font-weight:700}
+.quiznav .btn:disabled{opacity:.38;cursor:not-allowed;box-shadow:none}
+@media(max-height:700px){
+ #quiz .card{padding:11px}
+ #quiz[data-mode="exam"] .q{font-size:15.5px;line-height:1.5}
+ #quiz[data-mode="exam"] .opt{font-size:13px;padding:7px 10px;line-height:1.45}
+ .quiznav .btn{min-height:46px;font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.chips{display:flex;flex-direction:column;flex-wrap:nowrap;gap:8px}button.chip{display:flex;width:100%;box-sizing:border-box;align-items:center;gap:10px;border-radius:14px;padding:12px 14px}.chip .cat-name{flex:1 1 auto;min-width:0;font-weight:600;color:var(--text,#fff);line-height:1.55;overflow-wrap:anywhere}.chip .cat-count{flex:0 0 auto;min-width:66px;text-align:center;padding:4px 8px}.chip .cat-state{flex:0 0 auto;white-space:nowrap}@media(max-width:420px){button.chip{gap:8px;padding:11px 12px}.chip .cat-count{min-width:58px}.chip .cat-state{font-size:10px}}
+#home{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding-bottom:4px}
+#home::-webkit-scrollbar{display:none}
+.hero,.modes,#home .card{flex:0 0 auto}
+.hero{min-height:350px;padding:30px 22px 24px;display:flex;flex-direction:column;justify-content:flex-start}
+.hero .spec-motif{top:18px;left:18px;width:42px;height:42px}
+.hero h1{font-size:clamp(32px,8.5vw,44px);line-height:1.5;margin:0 0 10px;padding-inline-end:56px;white-space:normal;overflow:visible;overflow-wrap:anywhere;text-wrap:balance}
+.hero .eyebrow{font-size:13px;margin:0 0 8px;padding-inline-end:56px;line-height:1.7}
+.hero .lead{display:block!important;font-size:15.5px;line-height:1.85;overflow:visible}
+.q,.opt,.feedback{overflow-wrap:anywhere;direction:ltr;text-align:left}
+.opt .letter{direction:rtl}
+.chip .cat-name{direction:ltr;text-align:left}
+#quiz .card{overflow-y:auto}
+.chips{display:flex;flex-direction:column;flex-wrap:nowrap;gap:8px}
+button.chip{font:inherit;cursor:pointer;text-align:right;display:flex;width:100%;box-sizing:border-box;align-items:center;gap:10px;background:rgba(201,162,39,.08);border-radius:14px;padding:12px 14px;transition:.2s}
+button.chip:hover,button.chip:focus-visible{border-color:var(--gold,#c9a227);color:var(--text,#fff);outline:none}
+.chip .cat-name{flex:1 1 auto;min-width:0;font-weight:600;color:var(--text,#fff);line-height:1.55;overflow-wrap:anywhere}
+.chip .cat-count{flex:0 0 auto;min-width:86px;text-align:center;font-size:11px;font-weight:700;color:#07111f;background:var(--gold,#c9a227);border-radius:999px;padding:4px 8px;white-space:nowrap}
+.chip .cat-state{flex:0 0 auto;font-size:11px;opacity:.8;white-space:nowrap}
+@media(max-width:420px){button.chip{gap:8px;padding:11px 12px}.chip .cat-count{min-width:74px}.chip .cat-state{font-size:10px}}
+.backrow{display:flex;justify-content:space-between;gap:10px;margin-bottom:10px}
+.backbtn{font:inherit;cursor:pointer}
+#home{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding-bottom:4px}
+#home::-webkit-scrollbar{display:none}
+.hero,.modes,#home .card{flex:0 0 auto}
+.hero{min-height:350px;padding:30px 22px 24px;display:flex;flex-direction:column;justify-content:flex-start}
+.hero .spec-motif{top:18px;left:18px;right:auto;width:42px;height:42px}
+.hero h1{font-size:clamp(30px,8vw,42px);line-height:1.35;margin:0 0 10px;padding-inline-end:56px;white-space:normal;overflow:visible;overflow-wrap:anywhere;text-wrap:balance}
+.hero .eyebrow{font-size:13px;margin:0 0 8px;padding-inline-end:56px;line-height:1.7}
+.hero .lead{display:block!important;font-size:15.5px;line-height:1.8;overflow:visible}
+.quiznav{display:flex;gap:10px}
+.quiznav .btn{flex:1}
+</style></head><body>
+<header><div class="brand"><span class="mark">E</span><span><b>Exregrad</b><small>امتحانات تنافسية ودعم أكاديمي</small></span></div><span class="beta">عينة مجانية</span></header>
+<main>
+<section id="home"><div class="hero">
+<svg class="spec-motif" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></svg>
+<h1>دكتور صيدلي — وزارة الصحة</h1><p class="eyebrow">عينة مجانية — تخصص إنجليزي — امتحان تنافسي</p><p class="lead">عينة مجانية من 15 سؤال تخصص إنجليزي مشروحًا بمرجع: العلاج الدوائي السريري، الإشراف على مضادات الميكروبات، الحركية الدوائية والحسابات، سلامة الدواء ومطابقة الأدوية، والأدلة والإحصاء. النسخة الكاملة قيد التجهيز ولم تُبنَ بعد. جرّب وضع الدراسة والتجريبي.</p>
+<div class="stats"><div class="stat"><b id="n1">0</b><span>سؤالًا في البنك</span></div><div class="stat"><b id="n2">0</b><span>سؤالًا في التجريبي</span></div><div class="stat"><b id="n3">0</b><span>دقيقة للتجريبي</span></div></div>
+<button class="btn btn-primary" onclick="startStudy()">ابدأ الدراسة الآن</button></div>
+<div class="modes">
+<button class="mode" onclick="startStudy()"><span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13Z"/></svg></span><b>وضع الدراسة</b><span>سؤالًا سؤالًا، مع الشرح والمرجع بعد كل إجابة.</span></button>
+<button class="mode" onclick="startExam()"><span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></span><b>امتحان تجريبي</b><span>15 سؤالًا في 15 دقيقة موزعة على المحاور.</span></button>
+<button class="mode" onclick="showFav()"><span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9L12 3.5Z"/></svg></span><b>المفضلة</b><span>أسئلتك المحفوظة جاهزة للمراجعة.</span></button>
+<button class="mode" onclick="showWeak()"><span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg></span><b>تحليل نقاط الضعف</b><span>نتيجتك محورًا محورًا لتعرف أين تركز.</span></button>
+</div>
+<div class="card"><h2>محاور التطبيق — اضغط أي محور لدراسة أسئلته</h2><div class="chips" id="cats"></div><p class="note">تدريبي مو رسمي — ليست أسئلة الامتحان الفعلية. واتساب <a href="https://wa.me/962780380449">0780380449</a></p></div>
+</section>
+<section id="quiz" class="hidden"><div class="backrow"><button class="pill save backbtn" onclick="goHome()">رجوع للمحاور</button><button class="pill save backbtn" id="restartBtn" onclick="restartFromFirst()">بدء من الأول</button></div><div class="qhead"><span class="pill" id="pos"></span><span class="pill timer" id="timer"></span><button class="pill save" id="favBtn" onclick="toggleFav()"></button></div><div class="bar"><i id="prog"></i></div>
+<div class="card" style="margin-top:0"><p class="q" id="qtext"></p><div class="opts" id="opts"></div><div id="feedback"></div></div>
+<div class="quiznav"><button class="btn btn-primary" id="nextBtn" onclick="nextQ()">التالي ←</button><button class="btn btn-ghost" id="prevBtn" onclick="prevQ()">→ السابق</button></div></section>
+<section id="result" class="hidden"><div class="card" style="margin-top:0"><p class="eyebrow">نتيجتك</p><p class="score" id="score"></p><div id="weak"></div></div><div style="display:grid;gap:12px;margin-top:16px"><button class="btn btn-primary" onclick="restartStudy()">ادرس من جديد</button><button class="btn btn-ghost" onclick="goHome()">الرئيسية</button></div></section>
+<section id="list" class="hidden"><div class="card" style="margin-top:0"><h2 id="listTitle"></h2><div id="listBody"></div></div><button class="btn btn-ghost" style="margin-top:16px" onclick="goHome()">رجوع</button></section>
+</main>
+<nav id="nav">
+<button data-nav="home" class="on" onclick="goHome()">الرئيسية</button><button data-nav="study" onclick="startStudy()">دراسة</button><button data-nav="exam" onclick="startExam()">تجريبي</button><button data-nav="fav" onclick="showFav()">المفضلة</button>
+</nav>
+<script>
+const QS=[{"id":1,"cat":"Clinical Pharmacotherapy","q":"A patient with low bleeding risk receives a mechanical mitral valve. Which long-term antithrombotic plan is most appropriate?","opts":["Warfarin to INR 2.0-3.0 without aspirin therapy","Apixaban alone at a standard treatment dose","Warfarin to INR 2.5-3.5 plus low-dose aspirin","Clopidogrel alone at a standard daily dose"],"a":2,"exp":"A mechanical mitral valve requires warfarin with a higher INR target of 2.5-3.5, usually with low-dose aspirin when bleeding risk allows. Direct oral anticoagulants are not substitutes for mechanical valves.","ref":"ACC/AHA Guideline for the Management of Patients With Valvular Heart Disease - mechanical valve anticoagulation"},{"id":2,"cat":"Clinical Pharmacotherapy","q":"A patient has potassium 7.1 mEq/L with peaked T waves on ECG. What is the first drug to give?","opts":["Intravenous calcium gluconate for membrane stabilization","Oral sodium polystyrene sulfonate for potassium removal now","Intravenous furosemide for urinary potassium excretion","Oral potassium binder for gastrointestinal elimination"],"a":0,"exp":"ECG changes in severe hyperkalemia require immediate cardiac membrane stabilization with intravenous calcium. Insulin-dextrose and potassium-removal therapies follow, but calcium acts first on the heart.","ref":"KDIGO Controversies Conference on potassium homeostasis and management of dyskalemia in kidney diseases - acute hyperkalemia"},{"id":3,"cat":"Clinical Pharmacotherapy","q":"Which beta-blocker has proven mortality benefit in chronic heart failure with reduced ejection fraction?","opts":["Atenolol once daily at a carefully renally adjusted dose","Metoprolol succinate extended-release once daily","Propranolol immediate-release three times daily","Sotalol twice daily with QT-interval monitoring"],"a":1,"exp":"Metoprolol succinate, carvedilol, and bisoprolol reduce mortality in HFrEF. Atenolol, propranolol, and sotalol are not guideline-directed substitutes for this indication.","ref":"ACC/AHA/HFSA Heart Failure Guideline - guideline-directed medical therapy"},{"id":4,"cat":"Antimicrobial Stewardship","q":"For serious MRSA infection treated with vancomycin, which AUC24 target is recommended?","opts":["200-300 mg.h/L assuming an MIC of 1 mg/L","300-400 mg.h/L assuming an MIC of 1 mg/L","600-800 mg.h/L assuming an MIC of 1 mg/L","400-600 mg.h/L assuming an MIC of 1 mg/L"],"a":3,"exp":"Current guidance targets an AUC24/MIC of 400-600 for serious MRSA infections, assuming a broth microdilution MIC of 1 mg/L, to balance efficacy and nephrotoxicity.","ref":"ASHP/IDSA/PIDS/SIDP Vancomycin Therapeutic Monitoring Guideline"},{"id":5,"cat":"Antimicrobial Stewardship","q":"Surgeons routinely continue prophylactic antibiotics for 48 hours after clean procedures. What is the best stewardship action?","opts":["Require preauthorization for every prophylactic antibiotic dose","Build an evidence-based prophylaxis guideline with order sets","Audit prophylaxis duration and send surgeons quarterly feedback","Restrict prophylaxis to one named agent on the formulary"],"a":1,"exp":"Sustainable stewardship combines an evidence-based local guideline, surgical leadership engagement, outcome feedback, and electronic order sets that default to stopping prophylaxis on time. Preauthorization, audit-feedback, or formulary restriction alone do not fix the default duration.","ref":"IDSA/SHEA Guidelines for Implementing an Antibiotic Stewardship Program"},{"id":6,"cat":"Antimicrobial Stewardship","q":"In the WHO AWaRe classification, which statement about the Reserve group is correct?","opts":["Reserve antibiotics are first choices for common community infections","Meropenem is a typical Reserve group antibiotic example","Reserve antibiotics are last-resort options for multidrug resistance","Reserve antibiotics need no monitoring or restriction policies"],"a":2,"exp":"Reserve antibiotics are last-resort options for confirmed or suspected multidrug-resistant infections and should be protected. Meropenem belongs to the Watch group, not Reserve.","ref":"WHO AWaRe Classification of Antibiotics; JFDA antibiotic classification and monitoring"},{"id":7,"cat":"Pharmacokinetics and Calculations","q":"A drug concentration falls from 16 mg/L at 2 hours to 8 mg/L at 8 hours after an IV bolus. What is its half-life?","opts":["3 hours, from the six-hour sampling interval","6 hours, because the concentration halves once","8 hours, from the time of the second sample","12 hours, because elimination is first-order here"],"a":1,"exp":"The concentration halves from 16 to 8 mg/L over the interval from 2 to 8 hours, so one half-life equals 6 hours.","ref":"Applied Clinical Pharmacokinetics - first-order elimination and half-life"},{"id":8,"cat":"Pharmacokinetics and Calculations","q":"How much 20% solution is needed with 5% solution to prepare 150 mL of 10% solution?","opts":["30 mL of the 20% solution in total","75 mL of the 20% solution in total","100 mL of the 20% solution in total","50 mL of the 20% solution in total"],"a":3,"exp":"By alligation, parts of 20% = 10-5 = 5 and parts of 5% = 20-10 = 10, a 1:2 ratio. One third of 150 mL is 50 mL of the 20% solution.","ref":"Pharmaceutical Calculations - alligation alternate method"},{"id":9,"cat":"Pharmacokinetics and Calculations","q":"Phenytoin dose is increased slightly near saturation. What happens to its serum concentration?","opts":["It rises disproportionately more than the dose increase","It rises in exact proportion to the small dose increase made","It falls because metabolism becomes fully saturated","It stays unchanged because absorption becomes limited"],"a":0,"exp":"Phenytoin follows saturable Michaelis-Menten kinetics, so near saturation a small dose increase can cause a disproportionately large rise in concentration and toxicity.","ref":"Applied Clinical Pharmacokinetics - nonlinear Michaelis-Menten kinetics"},{"id":10,"cat":"Medication Safety and Reconciliation","q":"What is the correct first step of medication reconciliation at hospital admission?","opts":["Copy the discharge list from the previous admission","Ask the patient only about newly prescribed hospital medicines","Obtain the best possible medication history from all sources","Stop every home medicine until the physician reviews"],"a":2,"exp":"Reconciliation starts with the best possible medication history, gathered from the patient, family, records, and community pharmacy, then compared with admission orders to resolve discrepancies.","ref":"Institute for Healthcare Improvement - medication reconciliation process"},{"id":11,"cat":"Medication Safety and Reconciliation","q":"A patient on dabigatran presents with life-threatening intracranial bleeding. Which reversal agent is specific?","opts":["Protamine sulfate given by slow intravenous infusion over minutes","Idarucizumab given by intravenous infusion or injection","Andexanet alfa given as a bolus then infusion","Vitamin K given by slow intravenous infusion"],"a":1,"exp":"Idarucizumab is the specific monoclonal antibody fragment that reverses dabigatran. Protamine reverses heparin, andexanet targets factor Xa inhibitors, and vitamin K reverses warfarin.","ref":"Dabigatran and idarucizumab prescribing information - reversal of anticoagulation"},{"id":12,"cat":"Medication Safety and Reconciliation","q":"Which bedside practice, performed immediately before starting a high-alert intravenous insulin infusion, best reduces harm?","opts":["Independent double-check of dose, pump settings, and patient","Pharmacist verification of the order before the first dose given","Smart-pump drug library with hard dose and rate limits","Standard insulin concentration for all adult infusions"],"a":0,"exp":"Immediately before starting, an independent double-check of the patient, dose, concentration, and pump programming catches programming errors at the bedside. Pharmacist verification, smart-pump limits, and standard concentrations are important system safeguards, but they are not the bedside check itself.","ref":"Institute for Safe Medication Practices - high-alert medications and insulin safety"},{"id":13,"cat":"Evidence and Statistics","q":"A trial reports an odds ratio of 0.70 with a 95% confidence interval of 0.50-0.98. How is this interpreted?","opts":["No association, because the interval includes the value one","A significant increase in odds of the outcome measured","An imprecise result that cannot be interpreted at all","A statistically significant lower odds of the outcome"],"a":3,"exp":"The interval excludes 1.0, so the result is statistically significant at the 5% level, and an odds ratio below 1 means lower odds of the outcome in the treated group.","ref":"Clinical epidemiology - odds ratios and confidence intervals"},{"id":14,"cat":"Evidence and Statistics","q":"An outcome falls from 10% with control to 6% with treatment. What is the number needed to treat?","opts":["4 patients treated to prevent one outcome event","25 patients treated to prevent one outcome event","16 patients treated to prevent one outcome event","40 patients treated to prevent one outcome event"],"a":1,"exp":"Absolute risk reduction is 10% minus 6% = 4%, or 0.04. Number needed to treat = 1 / 0.04 = 25 patients.","ref":"Clinical epidemiology - absolute risk reduction and number needed to treat"},{"id":15,"cat":"Clinical Pharmacotherapy","q":"A critically ill patient with septic shock and acute kidney injury starts continuous renal replacement therapy. How should the colistin loading dose be handled?","opts":["Omit the loading dose because of kidney failure","Reduce the loading dose by half for safety","Give the full loading dose without renal reduction","Delay colistin until renal function fully recovers"],"a":2,"exp":"The loading dose fills the volume of distribution and is not reduced for renal impairment or CRRT; maintenance doses are then adjusted to clearance and the extracorporeal circuit.","ref":"International Consensus Guidelines for the Optimal Use of the Polymyxins"}];
+const META={"slug": "pharmd-moh-sample", "total": 15, "exam": 15, "minutes": 15, "cats": ["Clinical Pharmacotherapy", "Antimicrobial Stewardship", "Pharmacokinetics and Calculations", "Medication Safety and Reconciliation", "Evidence and Statistics"], "quota": null};
+let mode='study',idx=0,answers={},timer=null,left=0,list=QS,currentCat=null;
+const $=id=>document.getElementById(id);
+function renderCats(){const box=$('cats');box.innerHTML='';META.cats.forEach(c=>{const qs=QS.filter(q=>q.cat===c);const done=qs.filter(q=>answers[q.id]!==undefined).length;const b=document.createElement('button');b.type='button';b.className='chip';const name=document.createElement('span');name.className='cat-name';name.textContent=c;const count=document.createElement('span');count.className='cat-count';count.textContent=qs.length+' سؤالًا';const state=document.createElement('span');state.className='cat-state';state.textContent=done?('حللت '+done+' من '+qs.length):'اضغط للدراسة';b.append(name,count,state);b.onclick=()=>startCatStudy(c);box.append(b)})}
+renderCats();
+function posKey(cat){return 'exregrad-pos-'+META.slug+'-'+(cat||'__all')}
+function savePos(){if(mode!=='study')return;try{localStorage.setItem(posKey(currentCat),JSON.stringify({idx,answers}))}catch(e){}}
+function loadPos(cat){try{const d=JSON.parse(localStorage.getItem(posKey(cat))||'null');if(d&&Number.isInteger(d.idx))return d}catch(e){}return null}
+function clearPos(cat){try{localStorage.removeItem(posKey(cat))}catch(e){}}
+window.restartFromFirst=()=>{clearPos(currentCat);idx=0;answers={};savePos();render()};
+function count(el,to){const s=performance.now();const f=t=>{const p=Math.min(1,(t-s)/900);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+count($('n1'),META.total);count($('n2'),META.exam);count($('n3'),META.minutes);
+function setNav(k){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.nav===k))}
+function show(id,nav){['home','quiz','result','list'].forEach(x=>$(x).classList.toggle('hidden',x!==id));setNav(nav||'home')}
+window.goHome=()=>{clearInterval(timer);renderCats();show('home','home')};
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function pick(pool,n){if(META.quota){let out=[];for(const c of META.cats){out.push(...shuffle(pool.filter(q=>q.cat===c)).slice(0,META.quota[c]||0))}return shuffle(out).slice(0,n)}
+ const by={};pool.forEach(q=>{(by[q.cat]=by[q.cat]||[]).push(q)});Object.values(by).forEach(v=>v.sort(()=>Math.random()-.5));const cats=shuffle(Object.keys(by));let out=[],i=0;while(out.length<n){let added=false;for(const c of cats){if(by[c][i]){out.push(by[c][i]);added=true;if(out.length===n)break}}if(!added)break;i++}return shuffle(out)}
+window.startStudy=()=>{mode='study';currentCat=null;list=QS;const saved=loadPos(null);idx=saved?Math.min(saved.idx,list.length-1):0;answers=saved?(saved.answers||{}):{};clearInterval(timer);$('timer').textContent='وضع الدراسة — كل الأسئلة';show('quiz','study');render()};
+window.startCatStudy=c=>{const qs=QS.filter(q=>q.cat===c);if(!qs.length)return;mode='study';currentCat=c;list=qs;const saved=loadPos(c);idx=saved?Math.min(saved.idx,list.length-1):0;answers=saved?(saved.answers||{}):{};clearInterval(timer);$('timer').textContent='محور: '+c;show('quiz','study');render()};
+window.restartStudy=()=>{clearPos(currentCat);if(currentCat)startCatStudy(currentCat);else startStudy()};
+window.startExam=()=>{mode='exam';currentCat=null;idx=0;answers={};list=pick(QS,META.exam);left=META.minutes*60;show('quiz','exam');render();clearInterval(timer);
+ const tick=()=>{const m=String(Math.floor(left/60)).padStart(2,'0'),s=String(left%60).padStart(2,'0');$('timer').textContent=m+':'+s};
+ tick();timer=setInterval(()=>{left--;tick();if(left<=0)finish()},1000)};
+function favs(){try{return JSON.parse(localStorage.getItem('exregrad-favs-'+META.slug)||'[]')}catch(e){return[]}}
+window.toggleFav=()=>{let f=favs();const id=list[idx].id;f=f.includes(id)?f.filter(x=>x!==id):[...f,id];localStorage.setItem('exregrad-favs-'+META.slug,JSON.stringify(f));renderFav()};
+function renderFav(){const on=favs().includes(list[idx].id);$('favBtn').classList.toggle('on',on);$('favBtn').textContent=on?'محفوظ':'حفظ'}
+function render(){savePos();const rb=$('restartBtn');if(rb)rb.style.display=mode==='study'?'':'none';const q=list[idx],chosen=answers[q.id];
+ $('pos').textContent='سؤال '+(idx+1)+' من '+list.length+' — '+q.cat;
+ $('prog').style.width=((idx+1)/list.length*100)+'%';$('qtext').textContent=q.q;renderFav();
+ const opts=$('opts');opts.innerHTML='';
+ q.opts.forEach((o,i)=>{const b=document.createElement('button');b.className='opt';b.onclick=()=>answer(i);const l=document.createElement('span');l.className='letter';l.textContent='أبجد'[i];const s=document.createElement('span');s.textContent=o;b.append(l,s);opts.append(b)});
+ $('prevBtn').disabled=idx===0;
+ $('nextBtn').textContent=(idx===list.length-1?(mode==='exam'?'إنهاء الامتحان':'عرض النتيجة'):'التالي')+' ←';
+ $('nextBtn').disabled=mode==='study'&&chosen===undefined;
+ if(mode==='exam'&&chosen!==undefined)opts.children[chosen].classList.add('selected');
+ if(mode==='study'&&chosen!==undefined)markStudy(chosen);else $('feedback').innerHTML=''}
+function markStudy(i){const q=list[idx];[...$('opts').children].forEach((b,j)=>{b.classList.toggle('correct',j===q.a);b.classList.toggle('wrong',j===i&&j!==q.a)});
+ const f=document.createElement('div');f.className='feedback';const b=document.createElement('b');b.textContent=i===q.a?'إجابة صحيحة':'إجابة غير صحيحة';f.append(b,document.createElement('br'),document.createTextNode(q.exp));
+ if(q.ref){const r=document.createElement('p');r.className='ref';r.textContent='المرجع: '+q.ref;f.append(r)}
+ $('feedback').replaceChildren(f)}
+window.answer=i=>{const q=list[idx];if(mode==='study'&&answers[q.id]!==undefined)return;answers[q.id]=i;savePos();
+ if(mode==='exam'){[...$('opts').children].forEach((b,j)=>b.classList.toggle('selected',j===i));return}
+ markStudy(i);$('nextBtn').disabled=false};
+window.nextQ=()=>{if(idx<list.length-1){idx++;render()}else finish()};
+window.prevQ=()=>{if(idx>0){idx--;render()}};
+function weakHtml(){const by={};list.forEach(q=>{by[q.cat]=by[q.cat]||[0,0];by[q.cat][1]++;if(answers[q.id]===q.a)by[q.cat][0]++});
+ return Object.entries(by).map(([c,v])=>'<div class="weakrow"><div class="row"><b></b><span>'+v[0]+' من '+v[1]+'</span></div><div class="bar" style="margin:8px 0 0"><i style="width:'+(v[0]/v[1]*100)+'%"></i></div></div>').join('')}
+function fillWeak(el){el.innerHTML='<h2 style="margin-top:20px">تحليل نقاط الضعف حسب المحور</h2>'+weakHtml();const cats=[...new Set(list.map(q=>q.cat))];[...el.querySelectorAll('.weakrow b')].forEach((b,i)=>b.textContent=cats[i])}
+function finish(){clearInterval(timer);if(mode==='study')clearPos(currentCat);const ok=list.filter(q=>answers[q.id]===q.a).length;$('score').textContent=ok+' من '+list.length+' — '+Math.round(ok/list.length*100)+'%';fillWeak($('weak'));show('result','home')}
+window.showWeak=()=>{$('listTitle').textContent='تحليل نقاط الضعف';if(Object.keys(answers).length)fillWeak($('listBody'));else $('listBody').innerHTML='<p class="empty">أجب أولًا وسيظهر تحليلك محورًا محورًا هنا.</p>';show('list','home')};
+window.showFav=()=>{const f=favs();$('listTitle').textContent='المفضلة';const body=$('listBody');body.innerHTML='';
+ if(!f.length)body.innerHTML='<p class="empty">لا أسئلة محفوظة بعد. اضغط حفظ أثناء الإجابة.</p>';
+ else QS.filter(q=>f.includes(q.id)).forEach(q=>{const d=document.createElement('div');d.className='favitem';const p=document.createElement('p');p.className='q';p.textContent=q.q;const e=document.createElement('p');e.textContent=q.exp;d.append(p,e);body.append(d)});
+ show('list','fav')};
+</script></body></html>
