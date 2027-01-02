@@ -240,7 +240,7 @@ button.chip:hover,button.chip:focus-visible{border-color:var(--gold,#c9a227);col
 <main>
 <section id="home"><div class="hero">
 <svg class="spec-motif" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></svg>
-<h1>صيدلي — وزارة الصحة</h1><p class="eyebrow">عينة مجانية — تخصص إنجليزي — امتحان تنافسي</p><p class="lead">عينة مجانية من 15 سؤال تخصص إنجليزي مشروحًا بمرجع بمستوى صيدلي بكالوريوس: الصيدلانيات والأشكال الدوائية، الحسابات الصيدلانية، علم الأدوية وإرشاد المريض، سلامة الصرف والتخزين، وممارسة الصيدلة والقانون. النسخة الكاملة قيد التجهيز ولم تُبنَ بعد. جرّب وضع الدراسة والتجريبي.</p>
+<h1>صيدلي — وزارة الصحة</h1><p class="eyebrow">عينة مجانية — تخصص إنجليزي — امتحان تنافسي</p><p class="lead">عينة مجانية من 15 سؤال تخصص إنجليزي مشروحًا بمرجع بمستوى صيدلي بكالوريوس، موزعة على محاور التخصص الخمسة. العينة تخصص فقط ولا تشمل أسئلة القدرات والكفايات. النسخة الكاملة جاهزة: 500 سؤال (350 تخصص إنجليزي + 150 قدرات وكفايات). جرّب وضع الدراسة والتجريبي.</p>
 <div class="stats"><div class="stat"><b id="n1">0</b><span>سؤالًا في البنك</span></div><div class="stat"><b id="n2">0</b><span>سؤالًا في التجريبي</span></div><div class="stat"><b id="n3">0</b><span>دقيقة للتجريبي</span></div></div>
 <button class="btn btn-primary" onclick="startStudy()">ابدأ الدراسة الآن</button></div>
 <div class="modes">
@@ -291,7 +291,7 @@ window.toggleFav=()=>{let f=favs();const id=list[idx].id;f=f.includes(id)?f.filt
 function renderFav(){const on=favs().includes(list[idx].id);$('favBtn').classList.toggle('on',on);$('favBtn').textContent=on?'محفوظ':'حفظ'}
 function render(){savePos();const rb=$('restartBtn');if(rb)rb.style.display=mode==='study'?'':'none';const q=list[idx],chosen=answers[q.id];
  $('pos').textContent='سؤال '+(idx+1)+' من '+list.length+' — '+q.cat;
- $('prog').style.width=((idx+1)/list.length*100)+'%';$('qtext').textContent=q.q;renderFav();
+ $('prog').style.width=((idx+1)/list.length*100)+'%';$('qtext').textContent=q.q;const ar=/[؀-ۿ]/.test(q.q);$('qtext').style.direction=ar?'rtl':'ltr';$('qtext').style.textAlign=ar?'right':'left';$('opts').style.direction=ar?'rtl':'ltr';$('feedback').style.direction=ar?'rtl':'ltr';$('feedback').style.textAlign=ar?'right':'left';renderFav();
  const opts=$('opts');opts.innerHTML='';
  q.opts.forEach((o,i)=>{const b=document.createElement('button');b.className='opt';b.onclick=()=>answer(i);const l=document.createElement('span');l.className='letter';l.textContent='أبجد'[i];const s=document.createElement('span');s.textContent=o;b.append(l,s);opts.append(b)});
  $('prevBtn').disabled=idx===0;
