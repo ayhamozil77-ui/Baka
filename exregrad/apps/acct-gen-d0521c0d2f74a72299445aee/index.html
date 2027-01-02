@@ -232,6 +232,14 @@ button.chip:hover,button.chip:focus-visible{border-color:var(--gold,#c9a227);col
 .hero h1{font-size:clamp(32px,8.5vw,44px);line-height:1.5;margin:0 0 10px;padding-inline-end:56px;white-space:normal;overflow:visible;overflow-wrap:anywhere;text-wrap:balance}
 .hero .eyebrow{font-size:13px;margin:0 0 8px;padding-inline-end:56px;line-height:1.7}
 .hero .lead{display:block!important;font-size:15.5px;line-height:1.85;overflow:visible}
+
+/* fix 2027-01-02: long options must grow, never overlap */
+#quiz .card{overflow-y:auto}
+#quiz .opts{flex:none;min-height:auto;grid-template-rows:none;grid-auto-rows:auto;align-content:start}
+#quiz .opt{height:auto;min-height:52px;align-items:flex-start;overflow:visible}
+#quiz .opt>span:last-child{flex:1 1 auto;min-width:0;overflow-wrap:anywhere;word-break:normal;line-height:1.65}
+#quiz .opt .letter{flex:none;margin-top:1px}
+#quiz .feedback{flex:none}
 </style></head><body>
 <header><div class="brand"><span class="mark">E</span><span><b>Exregrad</b><small>امتحانات تنافسية ودعم أكاديمي</small></span></div><span class="beta">التطبيق الكامل</span></header>
 <main>
