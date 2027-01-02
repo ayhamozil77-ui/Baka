@@ -240,7 +240,7 @@ button.chip:hover,button.chip:focus-visible{border-color:var(--gold,#c9a227);col
 <main>
 <section id="home"><div class="hero">
 <svg class="spec-motif" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></svg>
-<h1>دكتور صيدلي — وزارة الصحة</h1><p class="eyebrow">عينة مجانية — تخصص إنجليزي — امتحان تنافسي</p><p class="lead">عينة مجانية من 15 سؤال تخصص إنجليزي مشروحًا بمرجع: العلاج الدوائي السريري، الإشراف على مضادات الميكروبات، الحركية الدوائية والحسابات، سلامة الدواء ومطابقة الأدوية، والأدلة والإحصاء. النسخة الكاملة قيد التجهيز ولم تُبنَ بعد. جرّب وضع الدراسة والتجريبي.</p>
+<h1>دكتور صيدلي — وزارة الصحة</h1><p class="eyebrow">عينة مجانية — تخصص إنجليزي فقط — امتحان تنافسي</p><p class="lead">عينة مجانية من 15 سؤال تخصص إنجليزي مشروحًا بمرجع، وهي من قسم التخصص فقط ولا تمثل قسم القدرات والكفايات. النسخة الكاملة جاهزة: 500 سؤال — 350 تخصصًا إنجليزيًا سريريًا + 150 قدرات وكفايات. جرّب وضع الدراسة والتجريبي.</p>
 <div class="stats"><div class="stat"><b id="n1">0</b><span>سؤالًا في البنك</span></div><div class="stat"><b id="n2">0</b><span>سؤالًا في التجريبي</span></div><div class="stat"><b id="n3">0</b><span>دقيقة للتجريبي</span></div></div>
 <button class="btn btn-primary" onclick="startStudy()">ابدأ الدراسة الآن</button></div>
 <div class="modes">
@@ -265,7 +265,7 @@ const QS=[{"id":1,"cat":"Clinical Pharmacotherapy","q":"A patient with low bleed
 const META={"slug": "pharmd-moh-sample", "total": 15, "exam": 15, "minutes": 15, "cats": ["Clinical Pharmacotherapy", "Antimicrobial Stewardship", "Pharmacokinetics and Calculations", "Medication Safety and Reconciliation", "Evidence and Statistics"], "quota": null};
 let mode='study',idx=0,answers={},timer=null,left=0,list=QS,currentCat=null;
 const $=id=>document.getElementById(id);
-function renderCats(){const box=$('cats');box.innerHTML='';META.cats.forEach(c=>{const qs=QS.filter(q=>q.cat===c);const done=qs.filter(q=>answers[q.id]!==undefined).length;const b=document.createElement('button');b.type='button';b.className='chip';const name=document.createElement('span');name.className='cat-name';name.textContent=c;const count=document.createElement('span');count.className='cat-count';count.textContent=qs.length+' سؤالًا';const state=document.createElement('span');state.className='cat-state';state.textContent=done?('حللت '+done+' من '+qs.length):'اضغط للدراسة';b.append(name,count,state);b.onclick=()=>startCatStudy(c);box.append(b)})}
+function renderCats(){const box=$('cats');box.innerHTML='';META.cats.forEach(c=>{const qs=QS.filter(q=>q.cat===c);const done=qs.filter(q=>answers[q.id]!==undefined).length;const b=document.createElement('button');b.type='button';b.className='chip';const name=document.createElement('span');name.className='cat-name';name.textContent=c;name.dir='auto';const count=document.createElement('span');count.className='cat-count';count.textContent=qs.length+' سؤالًا';const state=document.createElement('span');state.className='cat-state';state.textContent=done?('حللت '+done+' من '+qs.length):'اضغط للدراسة';b.append(name,count,state);b.onclick=()=>startCatStudy(c);box.append(b)})}
 renderCats();
 function posKey(cat){return 'exregrad-pos-'+META.slug+'-'+(cat||'__all')}
 function savePos(){if(mode!=='study')return;try{localStorage.setItem(posKey(currentCat),JSON.stringify({idx,answers}))}catch(e){}}
@@ -291,16 +291,16 @@ window.toggleFav=()=>{let f=favs();const id=list[idx].id;f=f.includes(id)?f.filt
 function renderFav(){const on=favs().includes(list[idx].id);$('favBtn').classList.toggle('on',on);$('favBtn').textContent=on?'محفوظ':'حفظ'}
 function render(){savePos();const rb=$('restartBtn');if(rb)rb.style.display=mode==='study'?'':'none';const q=list[idx],chosen=answers[q.id];
  $('pos').textContent='سؤال '+(idx+1)+' من '+list.length+' — '+q.cat;
- $('prog').style.width=((idx+1)/list.length*100)+'%';$('qtext').textContent=q.q;renderFav();
+ $('prog').style.width=((idx+1)/list.length*100)+'%';$('qtext').textContent=q.q;const isAr=/[؀-ۿ]/.test(q.q);$('qtext').dir=isAr?'rtl':'ltr';$('qtext').style.textAlign=isAr?'right':'left';renderFav();
  const opts=$('opts');opts.innerHTML='';
- q.opts.forEach((o,i)=>{const b=document.createElement('button');b.className='opt';b.onclick=()=>answer(i);const l=document.createElement('span');l.className='letter';l.textContent='أبجد'[i];const s=document.createElement('span');s.textContent=o;b.append(l,s);opts.append(b)});
+ q.opts.forEach((o,i)=>{const b=document.createElement('button');b.className='opt';b.dir=isAr?'rtl':'ltr';b.style.textAlign=isAr?'right':'left';b.onclick=()=>answer(i);const l=document.createElement('span');l.className='letter';l.textContent='أبجد'[i];const s=document.createElement('span');s.textContent=o;b.append(l,s);opts.append(b)});
  $('prevBtn').disabled=idx===0;
  $('nextBtn').textContent=(idx===list.length-1?(mode==='exam'?'إنهاء الامتحان':'عرض النتيجة'):'التالي')+' ←';
  $('nextBtn').disabled=mode==='study'&&chosen===undefined;
  if(mode==='exam'&&chosen!==undefined)opts.children[chosen].classList.add('selected');
  if(mode==='study'&&chosen!==undefined)markStudy(chosen);else $('feedback').innerHTML=''}
 function markStudy(i){const q=list[idx];[...$('opts').children].forEach((b,j)=>{b.classList.toggle('correct',j===q.a);b.classList.toggle('wrong',j===i&&j!==q.a)});
- const f=document.createElement('div');f.className='feedback';const b=document.createElement('b');b.textContent=i===q.a?'إجابة صحيحة':'إجابة غير صحيحة';f.append(b,document.createElement('br'),document.createTextNode(q.exp));
+ const f=document.createElement('div');f.className='feedback';f.dir=/[؀-ۿ]/.test(q.exp)?'rtl':'ltr';f.style.textAlign=f.dir==='rtl'?'right':'left';const b=document.createElement('b');b.textContent=i===q.a?'إجابة صحيحة':'إجابة غير صحيحة';f.append(b,document.createElement('br'),document.createTextNode(q.exp));
  if(q.ref){const r=document.createElement('p');r.className='ref';r.textContent='المرجع: '+q.ref;f.append(r)}
  $('feedback').replaceChildren(f)}
 window.answer=i=>{const q=list[idx];if(mode==='study'&&answers[q.id]!==undefined)return;answers[q.id]=i;savePos();
