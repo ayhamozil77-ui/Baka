@@ -234,6 +234,14 @@ button.chip:hover,button.chip:focus-visible{border-color:var(--gold,#c9a227);col
 .opt{text-align:left}
 .quiznav{display:flex;gap:10px}
 .quiznav .btn{flex:1}
+
+/* fix 2027-01-02: long options must grow, never overlap */
+#quiz .card{overflow-y:auto}
+#quiz .opts{flex:none;min-height:auto;grid-template-rows:none;grid-auto-rows:auto;align-content:start}
+#quiz .opt{height:auto;min-height:52px;align-items:flex-start;overflow:visible}
+#quiz .opt>span:last-child{flex:1 1 auto;min-width:0;overflow-wrap:anywhere;word-break:normal;line-height:1.65}
+#quiz .opt .letter{flex:none;margin-top:1px}
+#quiz .feedback{flex:none}
 </style></head><body>
 <header><div class="brand"><span class="mark">E</span><span><b>Exregrad</b><small>امتحانات تنافسية ودعم أكاديمي</small></span></div><span class="beta">Full app</span></header>
 <main>
